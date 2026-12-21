@@ -58,11 +58,11 @@ h1, h2, h3, .logo {
     z-index: 100;
 }
 
-/* Expande o cabeçalho para aproveitar melhor a largura do desktop */
+/* Expande o cabeçalho para 100% da largura e joga os botões para os cantos */
 .header .container {
-    max-width: 1440px;
-    width: 100%;
-    padding: 0 40px;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 32px !important;
 }
 
 .header-content {
@@ -79,7 +79,7 @@ h1, h2, h3, .logo {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 32px;
+    gap: 28px;
     flex-wrap: nowrap;
 }
 
@@ -131,7 +131,7 @@ h1, h2, h3, .logo {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 28px;
+    gap: 24px;
     flex-wrap: nowrap;
 }
 
@@ -2068,7 +2068,7 @@ html, body {
 @media (max-width: 900px) {
     .container,
     .header .container {
-        padding: 0 16px;
+        padding: 0 16px !important;
     }
 
     .top-bar {
