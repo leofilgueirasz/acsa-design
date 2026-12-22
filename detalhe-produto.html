@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="img/favicon_acsa.png">
-<link rel="apple-touch-icon" href="img/favicon_acsa.png">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produto | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
@@ -118,7 +118,7 @@
                 <div class="action-buttons-stack">
                     <button type="button" id="btn-comprar-agora" class="btn-primary btn-buy-direct" onclick="comprarAgora()">Comprar Agora</button>
                     <button type="button" id="btn-adicionar-sacola" class="btn-outline btn-add-cart" onclick="adicionarSacola()">Adicionar ao Carrinho</button>
-                    <button type="button" class="btn-outline" style="width: 100%; font-size: 11px; border-color: var(--accent-gold); color: var(--text-dark);" onclick="gerarOrcamentoProduto()">Gerar Orçamento em PDF (Esta Medida)</button>
+                    <button type="button" id="btn-orcamento-pdf" class="btn-outline" style="width: 100%; font-size: 11px; border-color: var(--accent-gold); color: var(--text-dark); display: none;" onclick="gerarOrcamentoProduto()">Gerar Orçamento em PDF (Esta Medida)</button>
                 </div>
 
                 <!-- Cálculo de Frete Multi-Transportadoras ou Retirada na Loja -->
@@ -217,20 +217,34 @@
         </section>
     </main>
 
+    <!-- Rodapé Padronizado -->
     <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <div class="logo">ACSA <span>DESIGN</span></div>
-                <p>Home • Baby</p>
-            </div>
-            <div class="footer-links">
-                <a href="home.html">Acsa Home</a>
-                <a href="baby.html">Acsa Baby</a>
-                <a href="marca.html">A Marca</a>
-                <a href="login.html">Minha Conta</a>
-            </div>
-            <div class="footer-copy">
-                <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img">
+                        <img src="logo-acsa.png" alt="Acsa Design">
+                    </a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+
+                <div class="footer-social-center">
+                    <span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                    <div class="footer-legal-links">
+                        <a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
+                        <a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
+                    </div>
+                </div>
             </div>
         </div>
     </footer>
@@ -495,7 +509,6 @@
             if (!track) return;
 
             const catalogo = getCatalogo().filter(p => p.id !== produtoSalvo.id);
-            // Prioriza produtos complementares da mesma linha ou categorias diferentes para agregar venda
             const mesmaLinha = catalogo.filter(p => p.linha === produtoSalvo.linha);
             const outrasLinhas = catalogo.filter(p => p.linha !== produtoSalvo.linha);
             const listaOrdenada = [...mesmaLinha, ...outrasLinhas];
@@ -600,7 +613,6 @@
             if (mediaEl) mediaEl.innerText = media;
             if (totalTextoEl) totalTextoEl.innerText = `Baseado em ${lista.length} avaliações de clientes`;
 
-            // Preenche automaticamente o nome se o cliente estiver logado
             const userLogado = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
             const nomeInput = document.getElementById('rev-nome');
             if (userLogado && nomeInput && !nomeInput.value) {
@@ -635,6 +647,6 @@
         });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/supabase-config.js"></script>
+    <script src="/supabase-config.js"></script>
 </body>
 </html>
