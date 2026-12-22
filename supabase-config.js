@@ -4,12 +4,13 @@
 const SUPABASE_URL = 'https://mgrdlpvlrahbhceuewyd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_fkYaV2p9A1cJQS21uWsUYg_QEwwEm7P';
 
-// Inicializa o cliente Supabase (usando a biblioteca carregada no HTML)
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Inicializa o cliente Supabase e expõe no window para o login.html encontrar
+window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabaseClient;
 
-// --- LOGIN SOCIAL (Google, Apple e Facebook) ---
+// --- LOGIN SOCIAL (Google e Facebook) ---
 async function loginComProvedor(provedor) {
-    // provedor pode ser: 'google', 'apple' ou 'facebook'
+    // provedor pode ser: 'google' ou 'facebook'
     const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: provedor,
         options: {
