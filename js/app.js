@@ -1653,3 +1653,28 @@ document.addEventListener('DOMContentLoaded', () => {
     redirecionarLinksCatalogo();
     renderPaginaCatalogoCompleto();
 });
+
+// ==========================================
+// 15. VISIBILIDADE DO BOTÃO "GERAR ORÇAMENTO EM PDF"
+//     (VISÍVEL APENAS PARA ADMIN E VENDEDOR)
+// ==========================================
+function controlarVisibilidadeBotaoOrcamentoPDF() {
+    const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
+    const podeGerarPDF = Boolean(user && (user.perfil === 'admin' || user.perfil === 'vendedor'));
+
+    document.querySelectorAll('button, a').forEach(el => {
+        const texto = (el.textContent || '').toUpperCase();
+        if (texto.includes('ORÇAMENTO EM PDF') || texto.includes('ORCAMENTO EM PDF')) {
+            el.style.display = podeGerarPDF ? '' : 'none';
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    controlarVisibilidadeBotaoOrcamentoPDF();
+
+    const pdfObserver = new MutationObserver(() => {
+        controlarVisibilidadeBotaoOrcamentoPDF();
+    });
+    pdfObserver.observe(document.body, { childList: true, subtree: true });
+});
