@@ -4,39 +4,164 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Política de Privacidade | Acsa Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
-            color: #222;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            background: #fafafa;
+        :root {
+            --bg: #ffffff;
+            --surface: #fafafa;
+            --text: #111111;
+            --muted: #555555;
+            --border: #e5e5e5;
+            --accent: #b8962e;
         }
-        h1 { font-size: 1.8rem; margin-bottom: 10px; }
-        h2 { font-size: 1.2rem; margin-top: 25px; }
-        a { color: #000; text-decoration: underline; }
-        .back { display: inline-block; margin-bottom: 20px; font-weight: 500; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.75;
+            color: var(--text);
+            background: var(--surface);
+            margin: 0;
+            padding: 40px 20px 80px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: 48px 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .back {
+            display: inline-block;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back:hover { color: var(--text); text-decoration: underline; }
+        header {
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 20px;
+            margin-bottom: 32px;
+        }
+        h1 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+        .meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0;
+        }
+        h2 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin: 36px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        p, li { font-size: 0.96rem; color: #222; }
+        ul { padding-left: 22px; margin: 10px 0 16px; }
+        li { margin-bottom: 6px; }
+        .callout {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 0.93rem;
+        }
+        a { color: var(--text); }
+        footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 28px 20px; }
+            h1 { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
-    <a href="/" class="back">← Voltar para a loja</a>
-    <h1>Política de Privacidade</h1>
-    <p>Última atualização: Dezembro de 2026</p>
+    <div class="container">
+        <a href="/" class="back">← Voltar para a loja</a>
+        <header>
+            <h1>Política de Privacidade e Proteção de Dados</h1>
+            <p class="meta"><strong>Acsa Design</strong> (acsadesign.com.br) &nbsp;|&nbsp; Última atualização: Dezembro de 2026 &nbsp;|&nbsp; Canal de Privacidade: <a href="mailto:contato@acsadesign.com.br">contato@acsadesign.com.br</a></p>
+        </header>
 
-    <p>A <strong>Acsa Design</strong> (acsadesign.com.br) respeita a sua privacidade e está comprometida em proteger os dados pessoais coletados em nosso site, em conformidade com a Lei Geral de Proteção de Dados (LGPD).</p>
+        <p>A <strong>Acsa Design</strong> valoriza a transparência e a segurança das informações de seus clientes e visitantes. Esta Política de Privacidade explica, de forma clara e objetiva, como coletamos, utilizamos, armazenamos, compartilhamos e protegemos seus dados pessoais no site <strong>acsadesign.com.br</strong>, em total conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais — LGPD (Lei nº 13.709/2018)</strong> e o <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>.</p>
 
-    <h2>1. Dados que coletamos</h2>
-    <p>Quando você cria uma conta, entra com Google ou Facebook, salva produtos favoritos ou realiza um pedido, podemos coletar seu nome, endereço de e-mail, foto de perfil (quando fornecida pelo provedor de login) e dados necessários para entrega.</p>
+        <h2>1. Quais Dados Coletamos</h2>
+        <p>Coletamos apenas os dados estritamente necessários para a prestação dos nossos serviços e cumprimento de obrigações legais:</p>
+        <ul>
+            <li><strong>Dados de cadastro e autenticação:</strong> nome completo, endereço de e-mail, foto de perfil (quando fornecida voluntariamente pelo login social via Google ou Facebook) e identificador de usuário;</li>
+            <li><strong>Dados para pedidos, faturamento e entrega:</strong> CPF (quando necessário para emissão de nota fiscal e envio), telefone/WhatsApp de contato e endereço completo de entrega;</li>
+            <li><strong>Dados de navegação e técnicos:</strong> endereço IP, tipo de navegador, páginas acessadas, data e hora de acesso (registros exigidos pelo art. 15 do Marco Civil da Internet).</li>
+        </ul>
 
-    <h2>2. Como usamos seus dados</h2>
-    <p>Seus dados são utilizados exclusivamente para: autenticar seu acesso à sua conta, salvar sua lista de favoritos, processar pedidos, calcular fretes e prestar suporte ao cliente.</p>
+        <h2>2. Finalidade e Base Legal do Tratamento</h2>
+        <p>Seus dados pessoais são tratados com base nas hipóteses previstas no artigo 7º da LGPD:</p>
+        <ul>
+            <li><strong>Execução de contrato ou procedimentos preliminares:</strong> autenticar seu acesso à conta, salvar lista de favoritos, processar pedidos, calcular fretes e realizar entregas;</li>
+            <li><strong>Cumprimento de obrigação legal ou regulatória:</strong> emissão de documentos fiscais, atendimento a órgãos fiscalizadores e guarda de registros de acesso exigidos por lei;</li>
+            <li><strong>Legítimo interesse:</strong> prevenção a fraudes, segurança da plataforma e melhoria da experiência de navegação;</li>
+            <li><strong>Consentimento:</strong> envio de comunicações promocionais ou newsletters, quando expressamente autorizado pelo usuário (com opção de cancelamento a qualquer momento).</li>
+        </ul>
 
-    <h2>3. Armazenamento e segurança</h2>
-    <p>Não vendemos nem compartilhamos seus dados pessoais com terceiros para fins de marketing. As informações são armazenadas de forma segura em provedores de nuvem com criptografia e controle de acesso.</p>
+        <h2>3. Compartilhamento de Dados com Terceiros</h2>
+        <p>A Acsa Design <strong>não vende, aluga nem comercializa</strong> seus dados pessoais. O compartilhamento ocorre exclusivamente com parceiros essenciais para a operação da loja, todos sujeitos a obrigações de confidencialidade e segurança:</p>
+        <ul>
+            <li><strong>Provedores de autenticação e nuvem:</strong> Google, Facebook, Supabase e Vercel, utilizados para hospedagem segura, banco de dados e login social;</li>
+            <li><strong>Meios de pagamento:</strong> instituições financeiras e gateways de pagamento responsáveis por processar transações via PIX ou cartão de crédito;</li>
+            <li><strong>Logística e transporte:</strong> Correios, transportadoras e plataformas de cotação de frete (como Melhor Envio), para entrega dos pedidos;</li>
+            <li><strong>Autoridades públicas:</strong> apenas quando houver determinação legal ou ordem judicial.</li>
+        </ul>
 
-    <h2>4. Seus direitos e exclusão de dados</h2>
-    <p>Você pode solicitar a atualização ou exclusão completa dos seus dados e da sua conta a qualquer momento entrando em contato pelo nosso e-mail de suporte: <strong>contato@acsadesign.com.br</strong>.</p>
+        <h2>4. Cookies e Tecnologias de Rastreamento</h2>
+        <p>Utilizamos cookies essenciais para o funcionamento adequado do site (como manter sua sessão ativa, salvar itens no carrinho e lembrar suas preferências). Você pode gerenciar ou bloquear cookies diretamente nas configurações do seu navegador; entretanto, a desativação de cookies essenciais pode limitar algumas funcionalidades da loja.</p>
+
+        <h2>5. Armazenamento, Segurança e Prazo de Retenção</h2>
+        <ul>
+            <li>Adotamos medidas técnicas e administrativas de segurança, incluindo criptografia em trânsito (<strong>HTTPS/TLS</strong>), controle de acesso ao banco de dados e autenticação segura.</li>
+            <li>Os dados pessoais são mantidos apenas pelo período necessário para cumprir as finalidades descritas nesta Política ou pelo prazo exigido por obrigações legais, fiscais e contábeis. Encerrada a necessidade, os dados serão excluídos ou anonimizados de forma segura.</li>
+        </ul>
+
+        <h2>6. Seus Direitos como Titular de Dados (Art. 18 da LGPD)</h2>
+        <div class="callout">
+            Você pode exercer seus direitos previstos na LGPD a qualquer momento e sem custos, enviando um e-mail para <a href="mailto:contato@acsadesign.com.br"><strong>contato@acsadesign.com.br</strong></a>.
+        </div>
+        <ul>
+            <li>Confirmar a existência do tratamento dos seus dados;</li>
+            <li>Acessar seus dados pessoais armazenados por nós;</li>
+            <li>Solicitar a correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+            <li>Revogar o consentimento previamente concedido;</li>
+            <li><strong>Solicitar a exclusão completa da sua conta e dos seus dados pessoais</strong> (incluindo dados associados ao login via Google ou Facebook), ressalvados os dados que precisem ser mantidos por obrigação legal.</li>
+        </ul>
+
+        <h2>7. Atualizações desta Política e Contato</h2>
+        <p>Esta Política de Privacidade poderá ser atualizada periodicamente para refletir mudanças legais ou operacionais. Recomendamos consultá-la sempre que desejar.</p>
+        <p>Para dúvidas, solicitações ou exercício de direitos relacionados à privacidade, entre em contato com o nosso canal oficial de atendimento: <a href="mailto:contato@acsadesign.com.br"><strong>contato@acsadesign.com.br</strong></a>.</p>
+
+        <footer>
+            <span>© 2026 Acsa Design. Todos os direitos reservados.</span>
+            <span><a href="/termos">Termos de Serviço</a> &nbsp;•&nbsp; <a href="/">Página inicial</a></span>
+        </footer>
+    </div>
 </body>
 </html>
