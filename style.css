@@ -397,7 +397,7 @@ h1, h2, h3, .logo {
 /* Rodapé */
 .footer {
     border-top: 1px solid var(--border-gray);
-    padding: 48px 0;
+    padding: 48px 0 0 0;
     background-color: var(--bg-soft);
 }
 
@@ -2320,7 +2320,7 @@ html, body {
     }
 
     .footer {
-        padding: 36px 0 84px 0;
+        padding: 36px 0 0 0;
     }
 
     .footer-content {
@@ -2425,6 +2425,65 @@ html, body {
     }
 
     .footer-copy {
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   FAIXA EXPANDIDA DE BOTÕES LEGAIS NO RODAPÉ
+========================================== */
+.footer-legal-bar {
+    width: 100%;
+    border-top: 1px solid var(--border-gray);
+    margin-top: 32px;
+    padding: 20px 32px 76px;
+    background-color: var(--bg-soft);
+}
+
+.footer-legal-inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-legal-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    background: var(--bg-main);
+    border: 1px solid var(--text-dark);
+    padding: 11px 28px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    white-space: nowrap;
+}
+
+.footer-legal-btn:hover {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--text-dark);
+}
+
+@media (max-width: 900px) {
+    .footer-legal-bar {
+        padding: 20px 16px 84px;
+    }
+
+    .footer-legal-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .footer-legal-btn {
+        width: 100%;
         text-align: center;
     }
 }
