@@ -4,39 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termos de Serviço | Acsa Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
-            color: #222;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            background: #fafafa;
+        :root {
+            --bg: #ffffff;
+            --surface: #fafafa;
+            --text: #111111;
+            --muted: #555555;
+            --border: #e5e5e5;
+            --accent: #b8962e;
         }
-        h1 { font-size: 1.8rem; margin-bottom: 10px; }
-        h2 { font-size: 1.2rem; margin-top: 25px; }
-        a { color: #000; text-decoration: underline; }
-        .back { display: inline-block; margin-bottom: 20px; font-weight: 500; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.75;
+            color: var(--text);
+            background: var(--surface);
+            margin: 0;
+            padding: 40px 20px 80px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: 48px 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .back {
+            display: inline-block;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back:hover { color: var(--text); text-decoration: underline; }
+        header {
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 20px;
+            margin-bottom: 32px;
+        }
+        h1 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+        .meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0;
+        }
+        h2 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin: 36px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        p, li { font-size: 0.96rem; color: #222; }
+        ul { padding-left: 22px; margin: 10px 0 16px; }
+        li { margin-bottom: 6px; }
+        .callout {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 0.93rem;
+        }
+        a { color: var(--text); }
+        footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 28px 20px; }
+            h1 { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
-    <a href="/" class="back">← Voltar para a loja</a>
-    <h1>Termos de Serviço</h1>
-    <p>Última atualização: Dezembro de 2026</p>
+    <div class="container">
+        <a href="/" class="back">← Voltar para a loja</a>
+        <header>
+            <h1>Termos de Serviço e Condições de Uso</h1>
+            <p class="meta"><strong>Acsa Design</strong> (acsadesign.com.br) &nbsp;|&nbsp; Última atualização: Dezembro de 2026 &nbsp;|&nbsp; Canal oficial: <a href="mailto:contato@acsadesign.com.br">contato@acsadesign.com.br</a></p>
+        </header>
 
-    <p>Ao acessar e utilizar o site <strong>acsadesign.com.br</strong>, você concorda com os termos e condições descritos abaixo.</p>
+        <p>Estes Termos de Serviço e Condições de Uso ("Termos") regulam o acesso e a utilização do site <strong>acsadesign.com.br</strong>, de titularidade da <strong>Acsa Design</strong>, bem como a aquisição de produtos, serviços e instalações oferecidos pela plataforma.</p>
+        <p>Ao navegar, cadastrar-se, autenticar-se via provedores externos (como Google ou Facebook) ou realizar um pedido em nosso site, você declara ter lido, compreendido e aceito integralmente estes Termos, bem como nossa <a href="/privacidade">Política de Privacidade</a>.</p>
 
-    <h2>1. Uso do site e conta do usuário</h2>
-    <p>Para utilizar recursos como lista de favoritos e acompanhamento de pedidos, você pode criar uma conta ou acessar via Google/Facebook. Você é responsável por manter a segurança do seu acesso.</p>
+        <h2>1. Base Legal Aplicável</h2>
+        <p>A relação estabelecida por meio deste site é regida pela legislação brasileira vigente, em especial:</p>
+        <ul>
+            <li><strong>Código de Defesa do Consumidor (CDC)</strong> — Lei nº 8.078/1990;</li>
+            <li><strong>Decreto do Comércio Eletrônico</strong> — Decreto nº 7.962/2013, que regulamenta as contratações realizadas pela internet;</li>
+            <li><strong>Marco Civil da Internet</strong> — Lei nº 12.965/2014;</li>
+            <li><strong>Lei Geral de Proteção de Dados Pessoais (LGPD)</strong> — Lei nº 13.709/2018;</li>
+            <li><strong>Código Civil Brasileiro</strong> — Lei nº 10.406/2002.</li>
+        </ul>
 
-    <h2>2. Produtos, preços e pedidos</h2>
-    <p>Os preços, descrições e disponibilidade dos produtos podem ser alterados sem aviso prévio. A confirmação do pedido ocorre após a aprovação do pagamento.</p>
+        <h2>2. Cadastro, Conta do Usuário e Login Social</h2>
+        <ul>
+            <li>As compras e solicitações de orçamento podem ser realizadas por pessoas maiores de 18 (dezoito) anos ou legalmente capazes, mediante o fornecimento de dados verdadeiros, completos e atualizados.</li>
+            <li>Para facilitar o acesso a recursos como lista de favoritos, histórico e acompanhamento de pedidos, o usuário poderá criar uma conta com e-mail e senha ou utilizar autenticação social (<strong>Google</strong> ou <strong>Facebook</strong>).</li>
+            <li>O usuário é integralmente responsável pela confidencialidade de suas credenciais de acesso e por todas as atividades realizadas em sua conta. Em caso de suspeita de uso não autorizado, deverá comunicar imediatamente pelo e-mail <a href="mailto:contato@acsadesign.com.br">contato@acsadesign.com.br</a>.</li>
+            <li>A Acsa Design reserva-se o direito de suspender ou cancelar contas que apresentem indícios de fraude, informações falsas, uso indevido da plataforma ou violação destes Termos.</li>
+        </ul>
 
-    <h2>3. Propriedade intelectual</h2>
-    <p>Todo o conteúdo visual, logotipos, imagens e textos presentes neste site pertencem à <strong>Acsa Design</strong> e não podem ser reproduzidos sem autorização.</p>
+        <h2>3. Produtos, Preços, Disponibilidade e Pedidos</h2>
+        <ul>
+            <li>Nos termos do Decreto nº 7.962/2013, a Acsa Design apresenta informações claras sobre as características essenciais dos produtos, preços, eventuais despesas adicionais (como frete), formas de pagamento e prazos estimados de entrega.</li>
+            <li>A inclusão de um produto no carrinho de compras não garante a reserva do item em estoque nem a manutenção do preço antes da conclusão do pedido.</li>
+            <li>A confirmação efetiva do pedido ocorre somente após a aprovação do pagamento pela instituição financeira ou intermediadora de pagamentos (como PIX ou cartão de crédito).</li>
+            <li>Eventuais erros evidentes de digitação ou divergências técnicas de preço serão comunicados ao cliente antes do faturamento, garantindo-se o direito de cancelamento com devolução integral dos valores eventualmente pagos.</li>
+        </ul>
 
-    <h2>4. Contato</h2>
-    <p>Em caso de dúvidas sobre estes termos, entre em contato pelo e-mail: <strong>contato@acsadesign.com.br</strong>.</p>
+        <h2>4. Pagamentos, Segurança e Antifraude</h2>
+        <p>Os pagamentos são processados por intermediadores especializados e certificados. A Acsa Design <strong>não armazena</strong> dados sensíveis de cartão de crédito em seus servidores. Pedidos sujeitos à análise antifraude poderão passar por confirmação adicional de dados para proteção tanto do comprador quanto da loja.</p>
+
+        <h2>5. Entregas, Prazos e Recebimento</h2>
+        <ul>
+            <li>O prazo de entrega passa a contar a partir da confirmação do pagamento e varia conforme o endereço de destino, a modalidade de frete escolhida e a disponibilidade do produto.</li>
+            <li>É responsabilidade do cliente fornecer o endereço de entrega correto e garantir que haja pessoa apta para receber o pedido no local.</li>
+            <li>Ao receber a encomenda, recomendamos conferir a integridade da embalagem e dos itens. Em caso de avaria aparente, violação do lacre ou divergência do produto, recuse o recebimento e entre em contato imediatamente pelo e-mail <a href="mailto:contato@acsadesign.com.br">contato@acsadesign.com.br</a>.</li>
+        </ul>
+
+        <h2>6. Direito de Arrependimento (7 Dias)</h2>
+        <div class="callout">
+            Em conformidade com o <strong>artigo 49 do Código de Defesa do Consumidor (Lei nº 8.078/1990)</strong> e o <strong>artigo 5º do Decreto nº 7.962/2013</strong>, o consumidor pode desistir da compra realizada fora do estabelecimento comercial no prazo de até <strong>7 (sete) dias corridos</strong> a contar do recebimento do produto.
+        </div>
+        <ul>
+            <li>Para exercer o direito de arrependimento, o cliente deve enviar solicitação para <a href="mailto:contato@acsadesign.com.br">contato@acsadesign.com.br</a> informando o número do pedido.</li>
+            <li>O produto deverá ser devolvido em sua embalagem original, sem indícios de uso indevido, acompanhado de acessórios, manuais e comprovante de compra.</li>
+            <li>Após o recebimento e conferência da devolução, a Acsa Design providenciará a restituição integral dos valores pagos, inclusive frete, solicitando o estorno junto à instituição financeira responsável pelo meio de pagamento utilizado.</li>
+        </ul>
+
+        <h2>7. Garantias, Trocas por Defeito e Vícios</h2>
+        <p>Nos termos dos <strong>artigos 18 e 26 do CDC</strong>, o cliente possui garantia legal contra defeitos de fabricação pelo prazo de:</p>
+        <ul>
+            <li><strong>30 (trinta) dias</strong> para produtos não duráveis;</li>
+            <li><strong>90 (noventa) dias</strong> para produtos duráveis, contados a partir da entrega efetiva do produto.</li>
+        </ul>
+        <p>Constatado o vício, a Acsa Design terá o prazo legal de até 30 (trinta) dias para saná-lo. Não sendo resolvido nesse prazo, o cliente poderá escolher entre a substituição do produto, a restituição integral do valor pago ou o abatimento proporcional do preço.</p>
+
+        <h2>8. Propriedade Intelectual</h2>
+        <p>Todo o conteúdo exibido em <strong>acsadesign.com.br</strong> — incluindo marca, logotipo, identidade visual, fotografias, ilustrações, textos, descrições, códigos e layout — é de propriedade exclusiva da <strong>Acsa Design</strong> ou de seus respectivos licenciantes, sendo protegido pela legislação de direitos autorais e propriedade industrial (Leis nº 9.610/1998 e nº 9.279/1996). É proibida a reprodução, cópia, distribuição ou uso comercial sem autorização prévia e por escrito.</p>
+
+        <h2>9. Conduta do Usuário e Limitação de Responsabilidade</h2>
+        <ul>
+            <li>É vedado utilizar o site para fins ilícitos, tentar obter acesso não autorizado a sistemas ou bancos de dados, inserir códigos maliciosos (vírus, bots, scripts automatizados) ou prejudicar o funcionamento da plataforma.</li>
+            <li>A Acsa Design não se responsabiliza por conteúdos, políticas ou compras realizadas em sites de terceiros acessados por links externos, nem por eventuais perfis falsos em redes sociais que utilizem indevidamente o nome da marca.</li>
+        </ul>
+
+        <h2>10. Proteção de Dados Pessoais</h2>
+        <p>O tratamento de dados pessoais coletados durante a navegação, cadastro ou compra segue rigorosamente a <strong>LGPD (Lei nº 13.709/2018)</strong>. Todos os detalhes sobre coleta, finalidade, armazenamento, cookies e direitos do titular estão descritos em nossa <a href="/privacidade">Política de Privacidade</a>.</p>
+
+        <h2>11. Alterações destes Termos</h2>
+        <p>Estes Termos poderão ser atualizados a qualquer tempo para refletir melhorias operacionais, novos recursos ou alterações legislativas. A versão vigente estará sempre disponível nesta página, com a respectiva data de atualização no topo do documento.</p>
+
+        <h2>12. Atendimento e Foro</h2>
+        <p>Para dúvidas, solicitações, exercício de direitos ou reclamações, utilize nosso canal oficial de atendimento: <a href="mailto:contato@acsadesign.com.br"><strong>contato@acsadesign.com.br</strong></a>.</p>
+        <p>Fica eleito o foro competente nos termos da legislação brasileira aplicável, resguardando-se o direito do consumidor de propor ações no foro de seu domicílio, conforme o artigo 101, inciso I, do Código de Defesa do Consumidor.</p>
+
+        <footer>
+            <span>© 2026 Acsa Design. Todos os direitos reservados.</span>
+            <span><a href="/privacidade">Política de Privacidade</a> &nbsp;•&nbsp; <a href="/">Página inicial</a></span>
+        </footer>
+    </div>
 </body>
 </html>
