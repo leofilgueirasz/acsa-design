@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Parceiros | ACSA DESIGN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">PARCEIROS CADASTRADOS TÊM CONDIÇÕES EXCLUSIVAS EM PROJETOS | ENVIAMOS PARA TODO O BRASIL</div>
+
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav-links" id="main-nav">
+                <a href="index.html">Início</a>
+                <a href="home.html">Acsa Home</a>
+                <a href="baby.html">Acsa Baby</a>
+                <a href="marca.html">A Marca</a>
+                <a href="favoritos.html">Minhas Listas</a>
+            </nav>
+            <a href="index.html" class="brand-logo"><img src="logo-acsa.png" alt="ACSA DESIGN"></a>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
+                <a href="login.html" class="icon-btn" id="header-auth-link">Entrar</a>
+                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <span class="subtitle">ARQUITETOS, DESIGNERS & ESPECIFICADORES</span>
+        <h1>Programa de Parceiros</h1>
+        <p>Condições exclusivas, atendimento consultivo e benefícios em projetos residenciais e comerciais com a Acsa Design.</p>
+    </section>
+
+    <main class="legal-page-main">
+        <section class="legal-card">
+            <h2>Vantagens para Parceiros Cadastrados</h2>
+            <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+                <li><strong>Descontos exclusivos:</strong> condições diferenciadas (10% OFF para arquitetos e designers homologados).</li>
+                <li><strong>Apoio técnico:</strong> cálculo exato de rolos, caixas e placas para o seu projeto.</li>
+                <li><strong>Atendimento prioritário:</strong> canal direto com nosso showroom em Icaraí, Niterói/RJ.</li>
+            </ul>
+        </section>
+
+        <section class="legal-card">
+            <h2>Solicitar Cadastro de Parceiro</h2>
+            <form id="form-parceiros" class="auth-form">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="parc-nome">Nome completo *</label>
+                        <input id="parc-nome" type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="parc-email">E-mail profissional *</label>
+                        <input id="parc-email" type="email" required>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="parc-tel">WhatsApp *</label>
+                        <input id="parc-tel" type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="parc-registro">CAU / ABD / CNPJ ou Instagram Profissional *</label>
+                        <input id="parc-registro" type="text" placeholder="Ex.: @seu.escritorio" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Enviar Solicitação</button>
+                <p id="parc-feedback" style="font-size:13px;"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img"><img src="logo-acsa.png" alt="Acsa Design"></a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+                <div class="footer-social-center">
+                    <span class="subtitle">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('form-parceiros').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const registro = {
+                data: new Date().toISOString(),
+                nome: document.getElementById('parc-nome').value.trim(),
+                email: document.getElementById('parc-email').value.trim(),
+                telefone: document.getElementById('parc-tel').value.trim(),
+                registro: document.getElementById('parc-registro').value.trim()
+            };
+            const lista = JSON.parse(localStorage.getItem('acsaParceiros') || '[]');
+            lista.unshift(registro);
+            localStorage.setItem('acsaParceiros', JSON.stringify(lista));
+            document.getElementById('parc-feedback').innerText = 'Solicitação enviada! Nossa equipe retornará pelo WhatsApp ou e-mail para liberar seus benefícios.';
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
