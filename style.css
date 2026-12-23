@@ -2742,32 +2742,22 @@ body.dark-mode .social-btn {
     align-items: center;
     justify-content: center;
     padding: 0 12px;
+    overflow: visible;
 }
 
 .brand-logo img {
-    height: 62px;       /* Tamanho do logo (ajuste entre 54px e 72px se preferir) */
-    width: auto;
-    max-width: none;
+    height: 62px !important;
+    width: auto !important;
+    max-width: none !important;
     object-fit: contain;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 14px;
-    flex-wrap: nowrap;
+    transform: scale(1.65);      /* Zoom visual para preencher o quadrado vermelho */
+    transform-origin: center;
 }
 
 /* Ajuste para celular/tablet */
 @media (max-width: 900px) {
-    .header-content {
-        display: flex !important;
-        justify-content: space-between;
-        min-height: 76px;
-        gap: 10px;
-    }
     .brand-logo img {
-        height: 46px;
+        height: 46px !important;
+        transform: scale(1.35);
     }
 }
