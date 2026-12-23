@@ -781,53 +781,80 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 6. CONTROLE DE ACESSO (ADM / PARCEIRO / CLIENTE) & PEDIDOS
+// 6. CONTROLE DE ACESSO (SUPABASE AUTH) & PEDIDOS
 // ==========================================
-const contasSistema = [
-    { 
-        email: "admin@acsadesign.com.br",
-        senha: "Lagl141318@",
-        nome: "Administrador Acsa", 
-        perfil: "admin" 
-    },
-    { email: "parceiro@acsadesign.com.br", senha: "123", nome: "Arquiteto Parceiro", perfil: "parceiro" },
-    { email: "cliente@acsadesign.com.br", senha: "123", nome: "Cliente Acsa", perfil: "cliente" }
-];
+// Senhas fixas removidas por segurança. Toda autenticação agora é feita no Supabase Auth.
 
 function getUsuarioLogado() {
     return JSON.parse(localStorage.getItem('acsaUsuarioLogado')) || null;
 }
 
-function fazerLoginSistema(email, senha) {
-    const contasSalvas = JSON.parse(localStorage.getItem('acsaContasExtras')) || [];
-    const todasContas = [...contasSistema, ...contasSalvas];
-    
-    const user = todasContas.find(u => u.email.toLowerCase() === email.toLowerCase().trim() && u.senha === senha);
-    if (!user) return null;
+async function sincronizarSessaoSupabase() {
+    const client = window.supabaseClient || window._supabase || window.sb;
+    if (!client || !client.auth) return getUsuarioLogado();
 
-    localStorage.setItem('acsaUsuarioLogado', JSON.stringify(user));
-    return user;
+    try {
+        const { data: { session } } = await client.auth.getSession();
+        if (!session || !session.user) {
+            return getUsuarioLogado();
+        }
+
+        const supaUser = session.user;
+        let perfilUsuario = 'cliente';
+        let nomeUsuario =
+            supaUser.user_metadata?.full_name ||
+            supaUser.user_metadata?.name ||
+            (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente');
+
+        const { data: perfilRow } = await client
+            .from('perfis')
+            .select('nome, perfil')
+            .eq('id', supaUser.id)
+            .maybeSingle();
+
+        if (perfilRow) {
+            if (perfilRow.nome) nomeUsuario = perfilRow.nome;
+            if (perfilRow.perfil) perfilUsuario = perfilRow.perfil;
+        }
+
+        const userObj = {
+            id: supaUser.id,
+            nome: nomeUsuario,
+            email: supaUser.email || '',
+            perfil: perfilUsuario
+        };
+
+        localStorage.setItem('acsaUsuarioLogado', JSON.stringify(userObj));
+        return userObj;
+    } catch (err) {
+        console.warn('Erro ao sincronizar sessão do Supabase:', err);
+        return getUsuarioLogado();
+    }
 }
 
 function cadastrarNovoCliente(nome, email, senha, perfil = "cliente") {
-    const contasSalvas = JSON.parse(localStorage.getItem('acsaContasExtras')) || [];
-    const novo = { nome, email: email.trim(), senha, perfil };
-    contasSalvas.push(novo);
-    localStorage.setItem('acsaContasExtras', JSON.stringify(contasSalvas));
+    // Mantido apenas como fallback de compatibilidade para páginas que ainda chamam a função
+    const novo = { nome, email: email.trim(), perfil };
     localStorage.setItem('acsaUsuarioLogado', JSON.stringify(novo));
     return novo;
 }
 
-function sairDaConta() {
+async function sairDaConta() {
+    const client = window.supabaseClient || window._supabase || window.sb;
+    if (client && client.auth) {
+        try {
+            await client.auth.signOut();
+        } catch (err) {
+            console.warn('Erro ao encerrar sessão no Supabase:', err);
+        }
+    }
     localStorage.removeItem('acsaUsuarioLogado');
     window.location.href = 'login.html';
 }
 
 function cadastrarUsuarioEquipe(dadosVendedor) {
     const contasSalvas = JSON.parse(localStorage.getItem('acsaContasExtras')) || [];
-    
-    const todas = [...contasSistema, ...contasSalvas];
-    if (todas.some(u => u.email.toLowerCase() === dadosVendedor.email.toLowerCase().trim())) {
+    if (contasSalvas.some(u => u.email.toLowerCase() === dadosVendedor.email.toLowerCase().trim())) {
         return { erro: "Este e-mail já está cadastrado no sistema." };
     }
 
@@ -835,7 +862,6 @@ function cadastrarUsuarioEquipe(dadosVendedor) {
         nome: dadosVendedor.nome.trim(),
         cpf: dadosVendedor.cpf.trim(),
         email: dadosVendedor.email.toLowerCase().trim(),
-        senha: dadosVendedor.senha,
         comissao: parseFloat(dadosVendedor.comissao) || 0,
         perfil: "vendedor"
     };
@@ -886,22 +912,19 @@ function atualizarEstoqueManual(produtoId, novoSaldo) {
     saveCatalogo(catalogo);
 }
 
-function atualizarHeaderUsuario() {
-    const user = getUsuarioLogado();
+async function atualizarHeaderUsuario() {
+    const user = await sincronizarSessaoSupabase();
     const loginLinks = document.querySelectorAll('a[href="login.html"]');
     
     loginLinks.forEach(link => {
         if (user) {
+            const primeiroNome = (user.nome || 'Cliente').split(' ')[0];
+            link.innerText = `Olá, ${primeiroNome}`;
             if (user.perfil === 'admin') {
-                link.innerText = 'Minha Conta';
                 link.href = 'admin.html';
             } else if (user.perfil === 'vendedor') {
-                const primeiroNome = user.nome.split(' ')[0];
-                link.innerText = `Olá, ${primeiroNome}`;
                 link.href = 'vendedor.html';
             } else {
-                const primeiroNome = user.nome.split(' ')[0];
-                link.innerText = `Olá, ${primeiroNome}`;
                 link.href = 'minha-conta.html';
             }
         }
@@ -1678,3 +1701,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     pdfObserver.observe(document.body, { childList: true, subtree: true });
 });
+
+/* ========================================================== */
+/* 16. ALTERNADOR DE MODO ESCURO (DARK MODE)                  */
+/* ========================================================== */
+function aplicarTemaAcsa(tema) {
+    const isDark = tema === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
+
+    const btn = document.getElementById('acsa-theme-toggle');
+    if (btn) {
+        btn.title = isDark ? 'Ativar modo claro' : 'Ativar modo escuro';
+        btn.setAttribute('aria-label', btn.title);
+        btn.innerHTML = isDark
+            ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+            : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    }
+}
+
+function alternarTemaAcsa() {
+    const novoTema = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    localStorage.setItem('acsaTheme', novoTema);
+    aplicarTemaAcsa(novoTema);
+}
+
+function inicializarBotaoTema() {
+    const temaSalvo = localStorage.getItem('acsaTheme') || 'light';
+    aplicarTemaAcsa(temaSalvo);
+
+    const headerActions = document.querySelector('.header-actions');
+    if (headerActions && !document.getElementById('acsa-theme-toggle')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'acsa-theme-toggle';
+        btn.className = 'theme-toggle-btn';
+        btn.onclick = alternarTemaAcsa;
+        headerActions.insertBefore(btn, headerActions.firstChild);
+        aplicarTemaAcsa(temaSalvo);
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
+} else {
+    inicializarBotaoTema();
+}
