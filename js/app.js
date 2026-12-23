@@ -1523,3 +1523,39 @@ function inicializarBotaoTema() {
     aplicarTemaAcsa(temaSalvo);
 }
 document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
+
+// ==========================================
+// 17. RODAPÉ INSTITUCIONAL GLOBAL (TODAS AS PÁGINAS)
+// ==========================================
+function inicializarRodapeInstitucionalGlobal() {
+    const footer = document.querySelector('footer.footer');
+    if (!footer || document.getElementById('acsa-footer-legal-strip')) return;
+
+    const strip = document.createElement('section');
+    strip.id = 'acsa-footer-legal-strip';
+    strip.className = 'acsa-footer-legal-strip';
+    strip.setAttribute('aria-label', 'Informações institucionais e legais');
+
+    strip.innerHTML = `
+        <div class="acsa-footer-legal-inner">
+            <nav class="acsa-footer-legal-links" aria-label="Links institucionais">
+                <a href="trabalhe-conosco.html">Trabalhe conosco</a>
+                <a href="privacidade-e-termos.html#termos-e-servicos">Termos e serviços</a>
+                <a href="privacidade-e-termos.html#set-your-preferences">Como cuidamos da sua privacidade</a>
+                <a href="acessibilidade.html" title="Acessibilidade e Libras">
+                    <span aria-hidden="true">♿</span> Acessibilidade
+                </a>
+                <a href="marca.html#programa-parceiros">Programa de Parceiros</a>
+            </nav>
+            <div class="acsa-footer-legal-copy">
+                Copyright 2023-2026. Acsa Design
+            </div>
+            <div class="acsa-footer-legal-address">
+                CNPJ n.&deg; xxxxxxxxxxxxxxx / Rua Ator Paulo Gustavo, n.&deg; 150 - Loja 111 - Serra Dourada Mall - Icara&iacute;, Niter&oacute;i/RJ - CEP 24230-062 - empresa do grupo Acsa Design.
+            </div>
+        </div>
+    `;
+
+    footer.insertAdjacentElement('afterend', strip);
+}
+document.addEventListener('DOMContentLoaded', inicializarRodapeInstitucionalGlobal);
