@@ -270,5 +270,18 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-config.js"></script>
+    <script>
+        window.addEventListener('load', async () => {
+            const client = window.supabaseClient || window._supabase || window.sb;
+            if (!client || !client.auth) return;
+
+            const { data: { session } } = await client.auth.getSession();
+            if (session) {
+                const redirectParam = new URLSearchParams(window.location.search).get('redirect');
+                const destino = redirectParam ? `${window.location.origin}/${redirectParam}` : 'minha-conta.html';
+                window.location.href = destino;
+            }
+        });
+    </script>
 </body>
 </html>
