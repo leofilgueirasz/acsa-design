@@ -1529,9 +1529,10 @@ document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
 // ==========================================
 function inicializarRodapeInstitucionalGlobal() {
     const footer = document.querySelector('footer.footer');
-    if (!footer || document.getElementById('acsa-footer-legal-strip')) return;
+    if (!footer) return;
 
-    const strip = document.createElement('section');
+    const stripExistente = document.getElementById('acsa-footer-legal-strip');
+    const strip = stripExistente || document.createElement('section');
     strip.id = 'acsa-footer-legal-strip';
     strip.className = 'acsa-footer-legal-strip';
     strip.setAttribute('aria-label', 'Informações institucionais e legais');
@@ -1541,14 +1542,8 @@ function inicializarRodapeInstitucionalGlobal() {
             <nav class="acsa-footer-legal-links" aria-label="Links institucionais">
                 <a href="trabalhe-conosco.html">Trabalhe conosco</a>
                 <a href="termos-e-servicos.html">Termos e serviços</a>
-                <a href="privacidade.html" class="acsa-privacy-link-pill">
-    <span aria-hidden="true">&#9678;</span>
-    <span>Como cuidamos da sua privacidade</span>
-    <span class="acsa-privacy-chevron" aria-hidden="true">&rsaquo;</span>
-</a>
-                <a href="acessibilidade.html" title="Acessibilidade e Libras">
-                    <span aria-hidden="true">♿</span> Acessibilidade
-                </a>
+                <a href="privacidade.html">Como cuidamos da sua privacidade</a>
+                <a href="acessibilidade.html">Acessibilidade</a>
                 <a href="programa-de-parceiros.html">Programa de Parceiros</a>
             </nav>
             <div class="acsa-footer-legal-copy">
@@ -1560,6 +1555,13 @@ function inicializarRodapeInstitucionalGlobal() {
         </div>
     `;
 
-    footer.insertAdjacentElement('afterend', strip);
+    if (!stripExistente) {
+        footer.insertAdjacentElement('afterend', strip);
+    }
 }
-document.addEventListener('DOMContentLoaded', inicializarRodapeInstitucionalGlobal);
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarRodapeInstitucionalGlobal);
+} else {
+    inicializarRodapeInstitucionalGlobal();
+}
