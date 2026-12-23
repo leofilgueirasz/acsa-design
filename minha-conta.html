@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="img/favicon_acsa.png">
-<link rel="apple-touch-icon" href="img/favicon_acsa.png">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minha Conta | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
@@ -89,7 +89,7 @@
 
             <div class="header-actions">
                 <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
-                <button type="button" class="icon-btn" onclick="sairDaConta()">Sair</button>
+                <button type="button" class="icon-btn" onclick="encerrarSessaoConta()">Sair</button>
             </div>
         </div>
     </header>
@@ -100,7 +100,7 @@
         <div class="checkout-step-box" style="margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
             <div>
                 <span class="subtitle" id="conta-badge-perfil">MINHA CONTA</span>
-                <h1 id="conta-nome-usuario" style="font-size: 28px; margin-bottom: 4px;">Bem-vindo(a)</h1>
+                <h1 id="conta-nome-usuario" style="font-size: 28px; margin-bottom: 4px;">Carregando...</h1>
                 <p id="conta-email-usuario" style="font-size: 13px; color: #777;"></p>
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -207,18 +207,28 @@
     <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
 
     <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
     <script>
-        const userConta = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-        if (!userConta) {
-            window.location.href = 'login.html';
-        } else if (userConta.perfil === 'admin') {
-            window.location.href = 'admin.html';
-        } else if (userConta.perfil === 'vendedor') {
-            window.location.href = 'vendedor.html';
-        }
-
+        let userConta = null;
         let pedidoSendoAvaliado = null;
         let notaContaSelecionada = 5;
+
+        async function encerrarSessaoConta() {
+            const client = window.supabaseClient || window._supabase || window.sb;
+            if (client && client.auth) {
+                try {
+                    await client.auth.signOut();
+                } catch (err) {
+                    console.warn('Erro ao sair do Supabase:', err);
+                }
+            }
+            if (typeof sairDaConta === 'function') {
+                sairDaConta();
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
 
         function copiarCupomParceiro() {
             navigator.clipboard.writeText('ACSAPRO10').then(() => {
@@ -293,8 +303,7 @@
             });
             localStorage.setItem('acsaAvaliacoesLoja', JSON.stringify(avaliacoes));
 
-            // Marca o pedido como já avaliado
-            const pedidos = getPedidosRegistrados();
+            const pedidos = typeof getPedidosRegistrados === 'function' ? getPedidosRegistrados() : [];
             const idx = pedidos.findIndex(p => p.id === pedidoSendoAvaliado.id);
             if (idx !== -1) {
                 pedidos[idx].avaliado = true;
@@ -314,16 +323,14 @@
             document.getElementById('conta-nome-usuario').innerText = `Olá, ${userConta.nome}`;
             document.getElementById('conta-email-usuario').innerText = `E-mail cadastrado: ${userConta.email}`;
 
-            if (isParceiro) {
-                document.getElementById('box-beneficio-parceiro').style.display = 'block';
-            }
+            document.getElementById('box-beneficio-parceiro').style.display = isParceiro ? 'block' : 'none';
 
             const todosPedidos = typeof getPedidosRegistrados === 'function' ? getPedidosRegistrados() : [];
             const nomeBase = userConta.nome.split('(')[0].trim().toLowerCase();
 
             const meusPedidos = todosPedidos.filter(p => {
-                const matchEmail = p.clienteEmail && p.clienteEmail.toLowerCase() === userConta.email.toLowerCase();
-                const matchNome = p.cliente && p.cliente.toLowerCase().includes(nomeBase);
+                const matchEmail = p.clienteEmail && userConta.email && p.clienteEmail.toLowerCase() === userConta.email.toLowerCase();
+                const matchNome = p.cliente && nomeBase && p.cliente.toLowerCase().includes(nomeBase);
                 return matchEmail || matchNome;
             });
 
@@ -369,9 +376,67 @@
             }).join('');
         }
 
-        document.addEventListener('DOMContentLoaded', carregarPainelConta);
+        async function inicializarConta() {
+            // 1. Tenta buscar sessão ativa do Supabase (Google, Facebook ou e-mail)
+            const client = window.supabaseClient || window._supabase || window.sb;
+            if (client && client.auth) {
+                try {
+                    const { data: { session } } = await client.auth.getSession();
+                    if (session && session.user) {
+                        const supaUser = session.user;
+                        let perfilUsuario = 'cliente';
+                        let nomeUsuario =
+                            supaUser.user_metadata?.full_name ||
+                            supaUser.user_metadata?.name ||
+                            (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente');
+
+                        // Busca o perfil salvo na tabela perfis (se já existir)
+                        const { data: perfilRow } = await client
+                            .from('perfis')
+                            .select('nome, perfil')
+                            .eq('id', supaUser.id)
+                            .maybeSingle();
+
+                        if (perfilRow) {
+                            if (perfilRow.nome) nomeUsuario = perfilRow.nome;
+                            if (perfilRow.perfil) perfilUsuario = perfilRow.perfil;
+                        }
+
+                        userConta = {
+                            id: supaUser.id,
+                            nome: nomeUsuario,
+                            email: supaUser.email || '',
+                            perfil: perfilUsuario
+                        };
+                    }
+                } catch (err) {
+                    console.warn('Erro ao verificar sessão do Supabase:', err);
+                }
+            }
+
+            // 2. Fallback para o sistema antigo (localStorage) enquanto migramos
+            if (!userConta && typeof getUsuarioLogado === 'function') {
+                userConta = getUsuarioLogado();
+            }
+
+            // 3. Redirecionamento por perfil ou para login
+            if (!userConta) {
+                window.location.href = 'login.html';
+                return;
+            }
+            if (userConta.perfil === 'admin') {
+                window.location.href = 'admin.html';
+                return;
+            }
+            if (userConta.perfil === 'vendedor') {
+                window.location.href = 'vendedor.html';
+                return;
+            }
+
+            carregarPainelConta();
+        }
+
+        document.addEventListener('DOMContentLoaded', inicializarConta);
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/supabase-config.js"></script>
 </body>
 </html>
