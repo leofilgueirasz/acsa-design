@@ -3,10 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="img/favicon_acsa.png">
-    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Programa de Parceiros | ACSA DESIGN</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .parc-hero {
+            background: linear-gradient(135deg, #121212 0%, #1e1c16 100%);
+            color: #ffffff;
+            padding: 64px 20px;
+            border-bottom: 3px solid #d4af37;
+        }
+        .parc-hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .parc-eyebrow {
+            display: inline-block;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .parc-hero h1 {
+            font-size: clamp(28px, 4vw, 44px);
+            line-height: 1.15;
+            margin: 0 0 16px;
+            color: #ffffff;
+        }
+        .parc-hero p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #d8d3c8;
+            margin: 0 0 26px;
+            max-width: 520px;
+        }
+        .parc-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .parc-btn-gold {
+            display: inline-block;
+            background: #d4af37;
+            color: #141414;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .parc-btn-gold:hover {
+            background: #e2be47;
+            transform: translateY(-1px);
+        }
+        .parc-btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: #ffffff;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+        }
+        .parc-coupon-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 32px 28px;
+            text-align: center;
+            backdrop-filter: blur(6px);
+        }
+        .parc-coupon-badge {
+            display: inline-block;
+            background: #d4af37;
+            color: #141414;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .parc-coupon-value {
+            font-size: clamp(46px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1;
+            color: #d4af37;
+            margin-bottom: 6px;
+        }
+        .parc-coupon-sub {
+            font-size: 15px;
+            color: #f3f1ec;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .parc-coupon-box {
+            border: 1.5px dashed #d4af37;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            color: #d8d3c8;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .parc-section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 56px 20px;
+        }
+        .parc-section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 38px;
+        }
+        .parc-section-bar {
+            width: 36px;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 999px;
+            margin: 0 auto 14px;
+        }
+        .parc-section-header h2 {
+            font-size: clamp(24px, 3vw, 32px);
+            color: #141414;
+            margin: 0 0 10px;
+        }
+        .parc-section-header p {
+            color: #5d584f;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .parc-roles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .parc-role-card {
+            background: #ffffff;
+            border: 1px solid #e6dec8;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .parc-role-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        }
+        .parc-role-top {
+            background: linear-gradient(135deg, #161616, #28241b);
+            color: #d4af37;
+            padding: 24px 20px;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #d4af37;
+        }
+        .parc-role-tag {
+            font-size: 10.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #f3f1ec;
+            font-weight: 700;
+        }
+        .parc-role-body {
+            padding: 20px;
+        }
+        .parc-role-body h3 {
+            font-size: 17px;
+            color: #141414;
+            margin: 0 0 8px;
+        }
+        .parc-role-body p {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #555047;
+            margin: 0;
+        }
+
+        .parc-benefits-band {
+            background: #faf8f2;
+            border-top: 1px solid #ece5d0;
+            border-bottom: 1px solid #ece5d0;
+        }
+        .parc-benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .parc-benefit-item {
+            text-align: center;
+            padding: 12px 16px;
+            position: relative;
+        }
+        .parc-benefit-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: #141414;
+            color: #d4af37;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #d4af37;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+        .parc-benefit-item h3 {
+            font-size: 16.5px;
+            color: #141414;
+            margin: 0 0 8px;
+            line-height: 1.3;
+        }
+        .parc-benefit-item p {
+            font-size: 13.5px;
+            color: #555047;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .parc-form-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .parc-form-card {
+            background: #ffffff;
+            border: 1px solid #e6dec8;
+            border-radius: 16px;
+            padding: 36px 34px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+        }
+        .parc-form-card h2 {
+            font-size: 22px;
+            color: #141414;
+            margin: 0 0 6px;
+        }
+        .parc-form-card .parc-form-sub {
+            font-size: 14px;
+            color: #5d584f;
+            margin: 0 0 24px;
+        }
+        .parc-form-card select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-gray, #d8d3c8);
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            color: #141414;
+        }
+
+        .parc-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 15, 0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 9999;
+        }
+        .parc-modal-backdrop.is-open {
+            display: flex;
+        }
+        .parc-modal-card {
+            background: #ffffff;
+            color: #1a1a1a;
+            max-width: 440px;
+            width: 100%;
+            border-radius: 14px;
+            padding: 36px 28px 30px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+            border: 1px solid #e6dec8;
+        }
+        .parc-modal-check {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #d4af37;
+            color: #141414;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 64px;
+        }
+
+        body.dark-mode .parc-section-header h2,
+        body.dark-mode .parc-role-body h3,
+        body.dark-mode .parc-benefit-item h3,
+        body.dark-mode .parc-form-card h2 {
+            color: #f3f1ec;
+        }
+        body.dark-mode .parc-section-header p,
+        body.dark-mode .parc-role-body p,
+        body.dark-mode .parc-benefit-item p,
+        body.dark-mode .parc-form-card .parc-form-sub {
+            color: #c2bdb2;
+        }
+        body.dark-mode .parc-role-card,
+        body.dark-mode .parc-form-card,
+        body.dark-mode .parc-modal-card {
+            background: #181818;
+            border-color: #3a3424;
+            color: #f3f1ec;
+        }
+        body.dark-mode .parc-benefits-band {
+            background: #151411;
+            border-color: #2f2a1d;
+        }
+        body.dark-mode .parc-form-card select {
+            background: #202020;
+            color: #f3f1ec;
+            border-color: #3d392f;
+        }
+
+        @media (max-width: 960px) {
+            .parc-hero-inner {
+                grid-template-columns: 1fr;
+            }
+            .parc-roles-grid,
+            .parc-benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .parc-roles-grid,
+            .parc-benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .parc-form-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="top-bar">PARCEIROS CADASTRADOS TÊM CONDIÇÕES EXCLUSIVAS EM PROJETOS | ENVIAMOS PARA TODO O BRASIL</div>
@@ -29,50 +378,170 @@
         </div>
     </header>
 
-    <section class="page-banner">
-        <span class="subtitle">ARQUITETOS, DESIGNERS & ESPECIFICADORES</span>
-        <h1>Programa de Parceiros</h1>
-        <p>Condições exclusivas, atendimento consultivo e benefícios em projetos residenciais e comerciais com a Acsa Design.</p>
+    <section class="parc-hero">
+        <div class="parc-hero-inner">
+            <div>
+                <span class="parc-eyebrow">Programa de Parceiros • Acsa Design</span>
+                <h1>Transforme projetos com condições exclusivas</h1>
+                <p>Feito para arquitetos, designers de interiores, construtores e instaladores que buscam curadoria premium, apoio técnico ágil e <strong>10% de desconto com cupom exclusivo</strong> em projetos residenciais e comerciais.</p>
+                <div class="parc-hero-actions">
+                    <a href="#cadastro-parceiro" class="parc-btn-gold">Quero ser parceiro</a>
+                    <a href="#beneficios" class="parc-btn-outline">Ver benefícios</a>
+                </div>
+            </div>
+            <div class="parc-coupon-card">
+                <span class="parc-coupon-badge">Benefício imediato</span>
+                <div class="parc-coupon-value">10% OFF</div>
+                <div class="parc-coupon-sub">com cupom exclusivo de parceiro</div>
+                <div class="parc-coupon-box">
+                    Após a homologação do seu cadastro, você recebe seu código individual para usar nos seus projetos e indicações.
+                </div>
+            </div>
+        </div>
     </section>
 
-    <main class="legal-page-main">
-        <section class="legal-card">
-            <h2>Vantagens para Parceiros Cadastrados</h2>
-            <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
-                <li><strong>Descontos exclusivos:</strong> condições diferenciadas (10% OFF para arquitetos e designers homologados).</li>
-                <li><strong>Apoio técnico:</strong> cálculo exato de rolos, caixas e placas para o seu projeto.</li>
-                <li><strong>Atendimento prioritário:</strong> canal direto com nosso showroom em Icaraí, Niterói/RJ.</li>
-            </ul>
-        </section>
+    <section class="parc-section">
+        <div class="parc-section-header">
+            <div class="parc-section-bar"></div>
+            <h2>Quem pode participar</h2>
+            <p>Um programa pensado para cada profissional que tira o projeto do papel e entrega excelência ao cliente final.</p>
+        </div>
 
-        <section class="legal-card">
-            <h2>Solicitar Cadastro de Parceiro</h2>
-            <form id="form-parceiros" class="auth-form">
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="parc-nome">Nome completo *</label>
-                        <input id="parc-nome" type="text" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="parc-email">E-mail profissional *</label>
-                        <input id="parc-email" type="email" required>
-                    </div>
+        <div class="parc-roles-grid">
+            <article class="parc-role-card">
+                <div class="parc-role-top">
+                    <span>&#9635;</span>
+                    <span class="parc-role-tag">Projetos</span>
                 </div>
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="parc-tel">WhatsApp *</label>
-                        <input id="parc-tel" type="tel" required>
+                <div class="parc-role-body">
+                    <h3>Arquitetos</h3>
+                    <p>Especifique linhas Acsa Home e Acsa Baby com condições diferenciadas, amostras e suporte técnico completo.</p>
+                </div>
+            </article>
+
+            <article class="parc-role-card">
+                <div class="parc-role-top">
+                    <span>&#10022;</span>
+                    <span class="parc-role-tag">Interiores</span>
+                </div>
+                <div class="parc-role-body">
+                    <h3>Designers</h3>
+                    <p>Tenha acesso a um catálogo curado e cupom de 10% OFF para agregar valor e margem às suas entregas.</p>
+                </div>
+            </article>
+
+            <article class="parc-role-card">
+                <div class="parc-role-top">
+                    <span>&#9650;</span>
+                    <span class="parc-role-tag">Obras</span>
+                </div>
+                <div class="parc-role-body">
+                    <h3>Construtores</h3>
+                    <p>Cotações ágeis em volume, cálculo exato de materiais e atendimento consultivo para cumprir cada prazo.</p>
+                </div>
+            </article>
+
+            <article class="parc-role-card">
+                <div class="parc-role-top">
+                    <span>&#9881;</span>
+                    <span class="parc-role-tag">Execução</span>
+                </div>
+                <div class="parc-role-body">
+                    <h3>Instaladores</h3>
+                    <p>Suporte direto sobre rendimento de rolos, caixas e placas, além de canal prioritário para reposições.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="beneficios" class="parc-benefits-band">
+        <div class="parc-section">
+            <div class="parc-section-header">
+                <div class="parc-section-bar"></div>
+                <h2>Tudo o que o Programa tem para você</h2>
+                <p>Benefícios reais pensados para acelerar suas especificações e fortalecer seus resultados.</p>
+            </div>
+
+            <div class="parc-benefits-grid">
+                <div class="parc-benefit-item">
+                    <div class="parc-benefit-icon">%</div>
+                    <h3>Cupom exclusivo de 10% OFF</h3>
+                    <p>Desconto especial para parceiros homologados usarem em compras e indicações de projetos.</p>
+                </div>
+
+                <div class="parc-benefit-item">
+                    <div class="parc-benefit-icon">&#9638;</div>
+                    <h3>Apoio técnico sob medida</h3>
+                    <p>Cálculo exato de rolos, caixas e placas para evitar sobras, faltas e retrabalho na obra.</p>
+                </div>
+
+                <div class="parc-benefit-item">
+                    <div class="parc-benefit-icon">&#9733;</div>
+                    <h3>Atendimento prioritário</h3>
+                    <p>Canal direto e consultivo com nosso showroom em Icaraí, Niterói/RJ, sem filas.</p>
+                </div>
+
+                <div class="parc-benefit-item">
+                    <div class="parc-benefit-icon">&#10140;</div>
+                    <h3>Agilidade para o Brasil</h3>
+                    <p>Suporte na cotação de frete e acompanhamento de pedidos para obras em qualquer estado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cadastro-parceiro" class="parc-section">
+        <div class="parc-form-wrap">
+            <div class="parc-form-card">
+                <h2>Solicitar Cadastro de Parceiro</h2>
+                <p class="parc-form-sub">Preencha seus dados profissionais. Nossa equipe analisará seu perfil e retornará com o seu cupom exclusivo de 10% OFF.</p>
+
+                <form id="form-parceiros" class="auth-form">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="parc-nome">Nome completo *</label>
+                            <input id="parc-nome" name="nome" type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parc-email">E-mail profissional *</label>
+                            <input id="parc-email" name="email" type="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="parc-whatsapp">WhatsApp *</label>
+                            <input id="parc-whatsapp" name="whatsapp" type="tel" placeholder="(21) 99999-9999" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parc-categoria">Área de atuação *</label>
+                            <select id="parc-categoria" name="categoria" required>
+                                <option value="">Selecione...</option>
+                                <option value="Arquiteto(a)">Arquiteto(a)</option>
+                                <option value="Designer de Interiores">Designer de Interiores</option>
+                                <option value="Construtor(a) / Engenharia">Construtor(a) / Engenharia</option>
+                                <option value="Instalador(a)">Instalador(a)</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="parc-registro">CAU / ABD / CNPJ ou Instagram Profissional *</label>
-                        <input id="parc-registro" type="text" placeholder="Ex.: @seu.escritorio" required>
+                        <input id="parc-registro" name="registro" type="text" placeholder="Ex.: @seu.escritorio" required>
                     </div>
-                </div>
-                <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Enviar Solicitação</button>
-                <p id="parc-feedback" style="font-size:13px;"></p>
-            </form>
-        </section>
-    </main>
+                    <button type="submit" id="btn-enviar-parc" class="parc-btn-gold" style="width:100%;margin-top:8px;">ENVIAR SOLICITAÇÃO</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-parc-sucesso" class="parc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-parc-titulo" aria-hidden="true">
+        <div class="parc-modal-card">
+            <div class="parc-modal-check" aria-hidden="true">&#10003;</div>
+            <h3 id="modal-parc-titulo" style="margin:0 0 10px;">Solicitação recebida!</h3>
+            <p style="font-size:14.5px;line-height:1.55;margin:0 0 24px;opacity:0.85;">Nossa equipe de atendimento em Icaraí/RJ vai analisar seus dados e entrar em contato com o seu cupom exclusivo de <strong>10% OFF</strong>.</p>
+            <button type="button" id="btn-fechar-modal-parc" class="parc-btn-gold" style="width:100%;">Fechar</button>
+        </div>
+    </div>
 
     <footer class="footer">
         <div class="container">
@@ -98,21 +567,48 @@
 
     <script src="js/app.js"></script>
     <script>
-        document.getElementById('form-parceiros').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const registro = {
-                data: new Date().toISOString(),
-                nome: document.getElementById('parc-nome').value.trim(),
-                email: document.getElementById('parc-email').value.trim(),
-                telefone: document.getElementById('parc-tel').value.trim(),
-                registro: document.getElementById('parc-registro').value.trim()
-            };
-            const lista = JSON.parse(localStorage.getItem('acsaParceiros') || '[]');
-            lista.unshift(registro);
-            localStorage.setItem('acsaParceiros', JSON.stringify(lista));
-            document.getElementById('parc-feedback').innerText = 'Solicitação enviada! Nossa equipe retornará pelo WhatsApp ou e-mail para liberar seus benefícios.';
-            e.target.reset();
-        });
+        (function () {
+            const form = document.getElementById('form-parceiros');
+            const modal = document.getElementById('modal-parc-sucesso');
+            const btnFechar = document.getElementById('btn-fechar-modal-parc');
+
+            function abrirModal() {
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                btnFechar.focus();
+            }
+
+            function fecharModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            btnFechar.addEventListener('click', fecharModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) fecharModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) fecharModal();
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const registro = {
+                    data: new Date().toISOString(),
+                    nome: document.getElementById('parc-nome').value.trim(),
+                    email: document.getElementById('parc-email').value.trim(),
+                    whatsapp: document.getElementById('parc-whatsapp').value.trim(),
+                    categoria: document.getElementById('parc-categoria').value,
+                    registro: document.getElementById('parc-registro').value.trim()
+                };
+                const lista = JSON.parse(localStorage.getItem('acsaParceiros') || '[]');
+                lista.unshift(registro);
+                localStorage.setItem('acsaParceiros', JSON.stringify(lista));
+
+                form.reset();
+                abrirModal();
+            });
+        })();
     </script>
 </body>
 </html>
