@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acessibilidade | ACSA DESIGN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">PARCEIROS CADASTRADOS TÊM CONDIÇÕES EXCLUSIVAS EM PROJETOS | ENVIAMOS PARA TODO O BRASIL</div>
 
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav-links" id="main-nav">
+                <a href="index.html">Início</a>
+                <a href="home.html">Acsa Home</a>
+                <a href="baby.html">Acsa Baby</a>
+                <a href="marca.html">A Marca</a>
+                <a href="favoritos.html">Minhas Listas</a>
+            </nav>
+            <a href="index.html" class="brand-logo"><img src="logo-acsa.png" alt="ACSA DESIGN"></a>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
+                <a href="login.html" class="icon-btn" id="header-auth-link">Entrar</a>
+                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <span class="subtitle">INCLUSÃO DIGITAL</span>
+        <h1>Acessibilidade</h1>
+        <p>Compromisso com navegação acessível, contraste, teclado e recursos voltados também para pessoas surdas.</p>
+    </section>
+
+    <main class="legal-page-main">
+        <div class="legal-card">
+            <h2>Leitores de tela e suporte para pessoas surdas</h2>
+            <p style="margin-bottom:12px;">Leitores de tela tradicionais (como NVDA, JAWS, VoiceOver e TalkBack) convertem texto em áudio para pessoas cegas ou com baixa visão. Para <strong>pessoas surdas</strong>, a acessibilidade digital passa por:</p>
+            <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+                <li><strong>Tradução em Libras:</strong> integração com widget de intérprete virtual (ex.: VLibras ou Hand Talk) para traduzir textos selecionados em Libras.</li>
+                <li><strong>Legendas e transcrições:</strong> legendas fechadas (CC) em vídeos de instalação e descrição escrita detalhada de produtos.</li>
+                <li><strong>Atendimento escrito e visual:</strong> suporte por formulário e WhatsApp texto, além de modo escuro/claro e navegação por teclado.</li>
+            </ul>
+            <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Solicitar Atendimento Acessível</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img"><img src="logo-acsa.png" alt="Acsa Design"></a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+                <div class="footer-social-center">
+                    <span class="subtitle">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
