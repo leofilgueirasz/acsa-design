@@ -1237,3 +1237,13 @@ body.dark-mode .decl-icon-list {
 .page-banner.banner-trabalhe-conosco p {
     color: #f3f1ec;
 }
+
+.parc-hero {
+    position: relative;
+    background:
+        linear-gradient(135deg, rgba(18, 18, 18, 0.84) 0%, rgba(30, 28, 22, 0.72) 100%),
+        url("img/banner-programa-parceiros.webp") center 20% / cover no-repeat;
+    color: #ffffff;
+    padding: 64px 20px;
+    border-bottom: 3px solid #d4af37;
+}
