@@ -164,7 +164,7 @@
 
                 <aside class="checkout-summary-box">
                     <h3>Catálogo Completo (<span id="adm-total-count">0</span> produtos)</h3>
-                    <p style="font-size: 12px; color: #777; margin-bottom: 12px;">Clique em Editar para alterar valor, estoque ou metragem.</p>
+                    <p style="font-size: 12px; color: #777; margin-bottom: 12px;">Use Editar Rápido para preço/estoque ou Editar Completo para nome, fotos, coleção e ficha.</p>
                     <button type="button" id="btn-restaurar-padrao" class="btn-outline" style="width: 100%; margin-bottom: 16px; font-size: 12px; padding: 8px;" onclick="if(confirm('Restaurar todos os produtos originais do catálogo?')) { localStorage.removeItem('acsaCatalogo'); location.reload(); }">
                         Restaurar Produtos Originais
                     </button>
@@ -185,7 +185,6 @@
                     Escolha a aba da página, selecione qual slide editar (Slide 1, Slide 2, ...), adicione quantos slides quiser e salve sem mexer no GitHub.
                 </p>
 
-                <!-- Abas das Páginas -->
                 <div class="banner-page-tabs" id="banner-page-tabs">
                     <button type="button" class="cat-btn active" data-banner-page="inicio" onclick="selecionarPaginaBanner('inicio')">Início</button>
                     <button type="button" class="cat-btn" data-banner-page="home" onclick="selecionarPaginaBanner('home')">Acsa Home</button>
@@ -193,7 +192,6 @@
                     <button type="button" class="cat-btn" data-banner-page="marca" onclick="selecionarPaginaBanner('marca')">A Marca</button>
                 </div>
 
-                <!-- Seletor de Slides + Botão Adicionar Slide -->
                 <div class="banner-slides-bar">
                     <div class="banner-slide-pills" id="banner-slide-pills"></div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -428,6 +426,11 @@
         let bannerPaginaAtiva = 'inicio';
         let bannerSlideAtivo = 0;
 
+        function abrirEdicaoCompletaProduto(id) {
+            localStorage.setItem('acsaEditProdutoId', id);
+            window.location.href = `editar-produto.html?id=${encodeURIComponent(id)}`;
+        }
+
         async function encerrarSessaoAdmin() {
             const client = window.supabaseClient || window._supabase || window.sb;
             if (client && client.auth) {
@@ -503,7 +506,6 @@
             }
         }
 
-        // --- Editor de Banners Hero Multi-Aba ---
         function selecionarPaginaBanner(pagina) {
             bannerPaginaAtiva = pagina;
             bannerSlideAtivo = 0;
@@ -671,7 +673,6 @@
             renderEditorBanners();
         }
 
-        // --- Demais funções do Admin ---
         function alternarLogisticaADM() {
             const tipo = document.querySelector('input[name="adm_tipo_entrega"]:checked').value;
             const boxRet = document.getElementById('adm-box-retirada');
@@ -787,8 +788,9 @@
                                     <span style="font-size: 11px; color: #666;">R$ ${Number(p.preco).toFixed(2).replace('.', ',')} &bull; <span style="color: ${corSaldo}; font-weight: 600;">${saldo} un.</span> &bull; ${p.coberturaRolo || 0} m²</span>
                                 </div>
                             </div>
-                            <div style="display: flex; flex-direction: column; gap: 5px; align-items: stretch; flex-shrink: 0; width: 92px;">
-                                <button type="button" class="btn-primary" style="padding: 5px 8px; font-size: 10px; border: none; cursor: pointer;" onclick="alternarPainelEdicaoRapida('${p.id}')">Editar</button>
+                            <div style="display: flex; flex-direction: column; gap: 5px; align-items: stretch; flex-shrink: 0; width: 106px;">
+                                <button type="button" class="btn-primary" style="padding: 5px 8px; font-size: 10px; border: none; cursor: pointer;" onclick="abrirEdicaoCompletaProduto('${p.id}')">Editar Completo</button>
+                                <button type="button" class="btn-outline" style="padding: 5px 8px; font-size: 10px;" onclick="alternarPainelEdicaoRapida('${p.id}')">Rápido</button>
                                 <button type="button" class="btn-outline" style="padding: 5px 8px; font-size: 10px;" onclick="abrirProdutoPorId('${p.id}')">Ver na Loja</button>
                                 <button type="button" onclick="excluirProdutoADM('${p.id}')" style="background: none; border: none; color: #b54b4b; font-size: 10px; cursor: pointer; text-decoration: underline;">Excluir</button>
                             </div>
