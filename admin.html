@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="img/favicon_acsa.png">
-<link rel="apple-touch-icon" href="img/favicon_acsa.png">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Interno | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
@@ -24,8 +24,8 @@
                 <img src="logo-acsa.png" alt="Acsa Design">
             </a>
             <div class="header-actions">
-                <span id="usuario-logado-badge" style="font-size: 12px; color: #777; margin-right: 12px;"></span>
-                <button type="button" class="icon-btn" onclick="sairDaConta()">Sair</button>
+                <span id="usuario-logado-badge" style="font-size: 12px; color: #777; margin-right: 12px;">Verificando acesso...</span>
+                <button type="button" class="icon-btn" onclick="encerrarSessaoAdmin()">Sair</button>
             </div>
         </div>
     </header>
@@ -375,17 +375,82 @@
     </main>
 
     <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
     <script>
-        // 1. Controle de Acesso: apenas 'admin' entra aqui
-        const usuarioAtual = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-        if (!usuarioAtual || usuarioAtual.perfil !== 'admin') {
-            window.location.href = 'login.html';
+        let usuarioAtual = null;
+        let isAdmin = false;
+
+        async function encerrarSessaoAdmin() {
+            const client = window.supabaseClient || window._supabase || window.sb;
+            if (client && client.auth) {
+                try {
+                    await client.auth.signOut();
+                } catch (err) {
+                    console.warn('Erro ao sair do Supabase:', err);
+                }
+            }
+            if (typeof sairDaConta === 'function') {
+                sairDaConta();
+            } else {
+                window.location.href = 'login.html';
+            }
         }
 
-        const isAdmin = Boolean(usuarioAtual && usuarioAtual.perfil === 'admin');
+        async function inicializarPainelAdmin() {
+            const client = window.supabaseClient || window._supabase || window.sb;
+            if (client && client.auth) {
+                try {
+                    const { data: { session } } = await client.auth.getSession();
+                    if (session && session.user) {
+                        const supaUser = session.user;
+                        let perfilUsuario = 'cliente';
+                        let nomeUsuario =
+                            supaUser.user_metadata?.full_name ||
+                            supaUser.user_metadata?.name ||
+                            (supaUser.email ? supaUser.email.split('@')[0] : 'Administrador');
 
-        if (usuarioAtual) {
+                        const { data: perfilRow } = await client
+                            .from('perfis')
+                            .select('nome, perfil')
+                            .eq('id', supaUser.id)
+                            .maybeSingle();
+
+                        if (perfilRow) {
+                            if (perfilRow.nome) nomeUsuario = perfilRow.nome;
+                            if (perfilRow.perfil) perfilUsuario = perfilRow.perfil;
+                        }
+
+                        usuarioAtual = {
+                            id: supaUser.id,
+                            nome: nomeUsuario,
+                            email: supaUser.email || '',
+                            perfil: perfilUsuario
+                        };
+                    }
+                } catch (err) {
+                    console.warn('Erro ao verificar sessão do Supabase:', err);
+                }
+            }
+
+            if (!usuarioAtual && typeof getUsuarioLogado === 'function') {
+                usuarioAtual = getUsuarioLogado();
+            }
+
+            if (!usuarioAtual) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (usuarioAtual.perfil !== 'admin') {
+                window.location.href = usuarioAtual.perfil === 'vendedor' ? 'vendedor.html' : 'minha-conta.html';
+                return;
+            }
+
+            isAdmin = true;
             document.getElementById('usuario-logado-badge').innerText = `${usuarioAtual.nome} (Admin)`;
+            renderListaADM();
+            renderListaEquipe();
         }
 
         // Alternância entre as 3 Abas do ADM
@@ -823,7 +888,6 @@
                     return;
                 }
 
-                // Se o pedido tiver produto vinculado, pergunta se deve estornar o estoque
                 if (pedidos[idx].produtoId && pedidos[idx].qtdPecas) {
                     if (confirm(`Deseja devolver ${pedidos[idx].qtdPecas} unidade(s) deste item ao estoque?`)) {
                         const cat = getCatalogo();
@@ -922,12 +986,7 @@
             }).join('');
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderListaADM();
-            renderListaEquipe();
-        });
+        document.addEventListener('DOMContentLoaded', inicializarPainelAdmin);
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/supabase-config.js"></script>
 </body>
 </html>
