@@ -7,6 +7,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Interno | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Evita que colunas de grid estourem com imagens largas ou base64 */
+        #secao-aba-banners .checkout-grid > *,
+        #secao-aba-catalogo .checkout-grid > *,
+        #secao-aba-vendedores .checkout-grid > *,
+        #secao-aba-pedidos .checkout-grid > * {
+            min-width: 0;
+        }
+
+        .banner-preview-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 280px;
+            max-height: 440px;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid var(--border-gray, #e5e5e5);
+            background: #1a1816;
+        }
+
+        .banner-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .banner-preview-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 22px;
+            background: linear-gradient(
+                to top,
+                rgba(20, 18, 16, 0.86) 0%,
+                rgba(20, 18, 16, 0.32) 55%,
+                rgba(20, 18, 16, 0.05) 100%
+            );
+            color: #ffffff;
+        }
+
+        .banner-preview-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .banner-preview-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #E6C068;
+            color: #1a1816;
+        }
+
+        .banner-preview-btn.secondary {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+    </style>
 </head>
 <body>
 
@@ -264,14 +332,18 @@
                         <p id="banner-status-msg" style="font-size: 12px; color: #777; margin-top: 10px;"></p>
                     </div>
 
-                    <aside class="checkout-summary-box" style="position: static;">
+                    <aside class="checkout-summary-box" style="position: sticky; top: 96px;">
                         <h3>Prévia do Slide Selecionado</h3>
                         <div class="banner-preview-box">
                             <img id="banner-preview-img" src="img/banner-loja-1.jpg" alt="Prévia do banner">
                             <div class="banner-preview-overlay">
-                                <span id="banner-preview-tag" class="hero-slide-tag" style="margin-bottom: 8px;">TAG</span>
-                                <h4 id="banner-preview-titulo" style="color: #fff; font-size: 20px; margin-bottom: 6px;">Título</h4>
-                                <p id="banner-preview-desc" style="color: rgba(255,255,255,0.88); font-size: 12px;">Descrição</p>
+                                <span id="banner-preview-tag" class="hero-slide-tag" style="margin-bottom: 8px; align-self: flex-start;">TAG</span>
+                                <h4 id="banner-preview-titulo" style="color: #fff; font-size: 20px; margin: 0 0 6px;">Título</h4>
+                                <p id="banner-preview-desc" style="color: rgba(255,255,255,0.88); font-size: 12px; margin: 0;">Descrição</p>
+                                <div class="banner-preview-actions">
+                                    <span id="banner-preview-btn1" class="banner-preview-btn" style="display:none;"></span>
+                                    <span id="banner-preview-btn2" class="banner-preview-btn secondary" style="display:none;"></span>
+                                </div>
                             </div>
                         </div>
                     </aside>
@@ -605,10 +677,28 @@
             const tagEl = document.getElementById('banner-preview-tag');
             const titEl = document.getElementById('banner-preview-titulo');
             const descEl = document.getElementById('banner-preview-desc');
-            if (imgEl) imgEl.src = slide.img || 'img/banner-loja-1.jpg';
-            if (tagEl) tagEl.textContent = slide.tag || 'SEM TAG';
+            const btn1El = document.getElementById('banner-preview-btn1');
+            const btn2El = document.getElementById('banner-preview-btn2');
+
+            if (imgEl) {
+                imgEl.src = slide.img || 'img/banner-loja-1.jpg';
+                imgEl.alt = slide.alt || 'Prévia do banner';
+                imgEl.onerror = () => { imgEl.src = 'img/banner-loja-1.jpg'; };
+            }
+            if (tagEl) {
+                tagEl.textContent = slide.tag || '';
+                tagEl.style.display = slide.tag ? 'inline-block' : 'none';
+            }
             if (titEl) titEl.textContent = slide.titulo || 'Sem título';
             if (descEl) descEl.textContent = slide.descricao || '';
+            if (btn1El) {
+                btn1El.textContent = slide.btnPrimarioTexto || '';
+                btn1El.style.display = slide.btnPrimarioTexto ? 'inline-flex' : 'none';
+            }
+            if (btn2El) {
+                btn2El.textContent = slide.btnSecundarioTexto || '';
+                btn2El.style.display = slide.btnSecundarioTexto ? 'inline-flex' : 'none';
+            }
         }
 
         async function uploadSlideBannerArquivo(inputFile) {
