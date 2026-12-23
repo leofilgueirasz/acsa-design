@@ -8,6 +8,14 @@
     <title>Minha Conta | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        .conta-tabs {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-gray);
+            padding-bottom: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
         .order-tracker {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -144,7 +152,7 @@
     <main class="container" style="padding: 48px 24px 80px 24px;">
 
         <!-- Cabeçalho do Perfil -->
-        <div class="checkout-step-box" style="margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div class="checkout-step-box" style="margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
             <div>
                 <span class="subtitle" id="conta-badge-perfil">MINHA CONTA</span>
                 <h1 id="conta-nome-usuario" style="font-size: 28px; margin-bottom: 4px;">Carregando...</h1>
@@ -152,32 +160,22 @@
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
                 <a href="editar-perfil.html" class="btn-outline" style="margin-top: 0;">Editar Informações</a>
-               <a href="sacola.html" class="btn-primary">Ir para Sacola</a>
+                <a href="sacola.html" class="btn-primary">Ir para Sacola</a>
             </div>
         </div>
 
-        <!-- Cartão Exclusivo para Arquitetos/Designers Parceiros (Oculto para Cliente comum) -->
-        <div id="box-beneficio-parceiro" style="display: none; background: var(--bg-soft); border: 1px solid var(--accent-gold); padding: 28px; margin-bottom: 32px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-                <div style="max-width: 580px;">
-                    <span class="subtitle" style="color: var(--accent-gold);">BENEFÍCIO EXCLUSIVO ACSA PRO</span>
-                    <h2 style="font-size: 22px; margin-bottom: 8px;">Seu Cupom de Parceiro: 10% OFF</h2>
-                    <p style="font-size: 13px; color: #666; line-height: 1.6;">
-                        Utilize este código na etapa de pagamento do checkout para aplicar <strong>10% de desconto</strong> em compras próprias ou de seus clientes especificados.
-                    </p>
-                </div>
-                <div style="background: var(--bg-main); border: 1px dashed var(--accent-gold); padding: 16px 24px; text-align: center;">
-                    <span style="font-size: 11px; color: #888; display: block; margin-bottom: 4px;">CÓDIGO PROMOCIONAL</span>
-                    <strong id="codigo-cupom-parceiro" style="font-size: 22px; letter-spacing: 2px; color: var(--text-dark); display: block; margin-bottom: 10px;">ACSAPRO10</strong>
-                    <button type="button" class="btn-primary" style="padding: 8px 16px; font-size: 11px; border: none; cursor: pointer;" onclick="copiarCupomParceiro()">
-                        Copiar Cupom
-                    </button>
-                </div>
-            </div>
+        <!-- Abas de Navegação da Conta -->
+        <div class="conta-tabs">
+            <button type="button" id="btn-tab-pedidos" class="cat-btn active" onclick="alternarAbaConta('pedidos')">
+                Meus Pedidos
+            </button>
+            <button type="button" id="btn-tab-cupons" class="cat-btn" onclick="alternarAbaConta('cupons')">
+                Cupons
+            </button>
         </div>
 
-        <!-- Histórico de Pedidos do Cliente / Parceiro -->
-        <div class="checkout-step-box">
+        <!-- ABA 1: Histórico de Pedidos do Cliente / Parceiro -->
+        <section id="aba-conta-pedidos" class="checkout-step-box">
             <div class="orders-header-bar">
                 <div>
                     <span class="subtitle">HISTÓRICO DE COMPRAS</span>
@@ -193,7 +191,40 @@
             </div>
 
             <div id="lista-meus-pedidos" style="display: flex; flex-direction: column; gap: 16px;"></div>
-        </div>
+        </section>
+
+        <!-- ABA 2: Cupons -->
+        <section id="aba-conta-cupons" class="checkout-step-box" style="display: none;">
+            <span class="subtitle">BENEFÍCIOS & DESCONTOS</span>
+            <h2 style="margin-bottom: 6px;">Meus Cupons</h2>
+            <p style="font-size: 13px; color: #777; margin-bottom: 24px;">Consulte e copie os cupons exclusivos disponíveis para a sua conta.</p>
+
+            <!-- Cartão de Cupom do Parceiro (exibido apenas para perfil parceiro) -->
+            <div id="box-beneficio-parceiro" style="display: none; background: var(--bg-soft); border: 1px solid var(--accent-gold); padding: 28px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div style="max-width: 580px;">
+                        <span class="subtitle" style="color: var(--accent-gold);">BENEFÍCIO EXCLUSIVO ACSA PRO</span>
+                        <h3 style="font-size: 22px; margin-bottom: 8px;">Seu Cupom de Parceiro: 10% OFF</h3>
+                        <p style="font-size: 13px; color: #666; line-height: 1.6;">
+                            Utilize este código na etapa de pagamento do checkout para aplicar <strong>10% de desconto</strong> em compras próprias ou de seus clientes especificados.
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-main); border: 1px dashed var(--accent-gold); padding: 16px 24px; text-align: center;">
+                        <span style="font-size: 11px; color: #888; display: block; margin-bottom: 4px;">CÓDIGO PROMOCIONAL</span>
+                        <strong id="codigo-cupom-parceiro" style="font-size: 22px; letter-spacing: 2px; color: var(--text-dark); display: block; margin-bottom: 10px;">ACSAPRO10</strong>
+                        <button type="button" class="btn-primary" style="padding: 8px 16px; font-size: 11px; border: none; cursor: pointer;" onclick="copiarCupomParceiro()">
+                            Copiar Cupom
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estado vazio para Cliente comum -->
+            <div id="box-cupons-vazio" style="display: none; background: var(--bg-soft); padding: 32px 24px; border: 1px solid var(--border-gray); text-align: center;">
+                <p style="font-size: 14px; color: #777; margin-bottom: 14px;">Você ainda não possui cupons ativos nesta conta.</p>
+                <a href="marca.html#programa-parceiros" class="btn-outline" style="margin-top: 0;">Sou Arquiteto / Designer — Quero meu cupom</a>
+            </div>
+        </section>
 
     </main>
 
@@ -286,6 +317,15 @@
         let todosMeusPedidos = [];
         let pedidoSendoAvaliado = null;
         let notaContaSelecionada = 5;
+
+        function alternarAbaConta(aba) {
+            const isPedidos = aba === 'pedidos';
+            document.getElementById('aba-conta-pedidos').style.display = isPedidos ? 'block' : 'none';
+            document.getElementById('aba-conta-cupons').style.display = isPedidos ? 'none' : 'block';
+
+            document.getElementById('btn-tab-pedidos').classList.toggle('active', isPedidos);
+            document.getElementById('btn-tab-cupons').classList.toggle('active', !isPedidos);
+        }
 
         async function encerrarSessaoConta() {
             const client = window.supabaseClient || window._supabase || window.sb;
@@ -479,6 +519,7 @@
             document.getElementById('conta-email-usuario').innerText = `E-mail cadastrado: ${userConta.email}`;
 
             document.getElementById('box-beneficio-parceiro').style.display = isParceiro ? 'block' : 'none';
+            document.getElementById('box-cupons-vazio').style.display = isParceiro ? 'none' : 'block';
 
             const todosPedidos = typeof getPedidosRegistrados === 'function' ? getPedidosRegistrados() : [];
             const nomeBase = userConta.nome.split('(')[0].trim().toLowerCase();
