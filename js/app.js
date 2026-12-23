@@ -783,8 +783,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // 6. CONTROLE DE ACESSO (SUPABASE AUTH) & PEDIDOS
 // ==========================================
-// Senhas fixas removidas por segurança. Toda autenticação agora é feita no Supabase Auth.
-
 function getSupabaseClientSeguro() {
     return window.supabaseClient || window._supabase || window.sb || null;
 }
@@ -1076,10 +1074,238 @@ async function cotarFreteMultiTransportadoras(cepDestino, listaItens, subtotalVa
 }
 
 // ==========================================
-// 8. CARROSSEL ROTATIVO DA PÁGINA INICIAL + SWIPE
+// 8. CARROSSEL ROTATIVO MULTI-ABA + BANNERS EDITÁVEIS (SUPABASE + LOCAL)
 // ==========================================
+const HERO_BANNERS_STORAGE_KEY = 'acsaHeroBannersPorAba';
+
+const HERO_BANNERS_PADRAO = {
+    inicio: [
+        {
+            img: 'img/banner-loja-1.jpg',
+            alt: 'Showroom Acsa Design',
+            tag: 'NOVAS COLEÇÕES 2027',
+            titulo: 'Design atemporal para cada detalhe do seu lar.',
+            descricao: 'Projetos, papéis de parede vinílicos, painéis ripados em WPC e revestimentos exclusivos com envio para todo o Brasil.',
+            btnPrimarioTexto: 'Explorar Catálogo',
+            btnPrimarioLink: 'home.html',
+            btnSecundarioTexto: 'Conhecer Showroom',
+            btnSecundarioLink: 'marca.html'
+        },
+        {
+            img: 'img/banner-loja-2.jpg',
+            alt: 'Coleções Acsa Home e Acsa Baby',
+            tag: 'HOME & BABY CONCEPT',
+            titulo: 'Dois universos criados para acolher e transformar.',
+            descricao: 'Do acabamento sofisticado da linha Acsa Home à suavidade lavável e atóxica da linha infantil Acsa Baby.',
+            btnPrimarioTexto: 'Linha Acsa Home',
+            btnPrimarioLink: 'home.html',
+            btnSecundarioTexto: 'Linha Acsa Baby',
+            btnSecundarioLink: 'baby.html'
+        },
+        {
+            img: 'img/banner-loja-3.jpg',
+            alt: 'Ambientes Planejados e Revestimentos Acsa Design',
+            tag: '5% OFF NO PIX • FRETE GRÁTIS ACIMA DE R$ 299',
+            titulo: 'Ambientes corporativos e residenciais sem obra.',
+            descricao: 'Painéis ripados, cortinas, persianas e papéis de parede de alto relevo com cálculo exato por parede.',
+            btnPrimarioTexto: 'Ver Ofertas e Ripados',
+            btnPrimarioLink: 'home.html',
+            btnSecundarioTexto: 'Área do Arquiteto (10% OFF)',
+            btnSecundarioLink: 'marca.html#programa-parceiros'
+        }
+    ],
+    home: [
+        {
+            img: 'img/banner-loja-1.jpg',
+            alt: 'Linha Acsa Home',
+            tag: 'ACSA HOME',
+            titulo: 'Sofisticação e resistência para salas e fachadas.',
+            descricao: 'Papéis de parede vinílicos, pisos autocolantes, painéis ripados WPC e jardins artificiais.',
+            btnPrimarioTexto: 'Ver Catálogo Home',
+            btnPrimarioLink: '#catalogo',
+            btnSecundarioTexto: 'Falar no WhatsApp',
+            btnSecundarioLink: 'https://wa.me/5521976846510'
+        }
+    ],
+    baby: [
+        {
+            img: 'img/banner-loja-2.jpg',
+            alt: 'Linha Acsa Baby',
+            tag: 'ACSA BABY',
+            titulo: 'Aconchego, segurança e estética para o quarto infantil.',
+            descricao: 'Revestimentos laváveis, atóxicos e composições suaves para acompanhar cada fase.',
+            btnPrimarioTexto: 'Ver Catálogo Baby',
+            btnPrimarioLink: '#catalogo',
+            btnSecundarioTexto: 'Minhas Listas',
+            btnSecundarioLink: 'favoritos.html'
+        }
+    ],
+    marca: [
+        {
+            img: 'img/banner-loja-3.jpg',
+            alt: 'A Marca Acsa Design',
+            tag: 'SHOWROOM & PARCERIAS',
+            titulo: 'Curadoria técnica e atendimento consultivo em Niterói.',
+            descricao: 'Conheça nossa história, equipe especializada e programa para arquitetos e designers.',
+            btnPrimarioTexto: 'Explorar Produtos',
+            btnPrimarioLink: 'home.html',
+            btnSecundarioTexto: 'Voltar ao Início',
+            btnSecundarioLink: 'index.html'
+        }
+    ]
+};
+
 let slideAtualIndex = 0;
 let intervaloCarrossel = null;
+
+function escaparHTML(texto) {
+    return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function getHeroBannersLocal() {
+    try {
+        const raw = localStorage.getItem(HERO_BANNERS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || typeof parsed !== 'object') return HERO_BANNERS_PADRAO;
+        return {
+            inicio: Array.isArray(parsed.inicio) && parsed.inicio.length ? parsed.inicio : HERO_BANNERS_PADRAO.inicio,
+            home: Array.isArray(parsed.home) && parsed.home.length ? parsed.home : HERO_BANNERS_PADRAO.home,
+            baby: Array.isArray(parsed.baby) && parsed.baby.length ? parsed.baby : HERO_BANNERS_PADRAO.baby,
+            marca: Array.isArray(parsed.marca) && parsed.marca.length ? parsed.marca : HERO_BANNERS_PADRAO.marca
+        };
+    } catch (_) {
+        return HERO_BANNERS_PADRAO;
+    }
+}
+
+function detectarAbaHeroAtual() {
+    const carousel = document.getElementById('hero-carousel');
+    if (carousel && carousel.dataset.heroPage) {
+        return carousel.dataset.heroPage.toLowerCase();
+    }
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes('home.html')) return 'home';
+    if (path.includes('baby.html')) return 'baby';
+    if (path.includes('marca.html')) return 'marca';
+    return 'inicio';
+}
+
+function renderHeroBannersAba(aba, slides) {
+    const track = document.getElementById('hero-slides-track');
+    const dots = document.getElementById('carousel-dots');
+    if (!track || !Array.isArray(slides) || slides.length === 0) return;
+
+    track.innerHTML = slides.map((s, idx) => {
+        const headingTag = idx === 0 ? 'h1' : 'h2';
+        const btnPrim = (s.btnPrimarioTexto && s.btnPrimarioLink)
+            ? `<a href="${escaparHTML(s.btnPrimarioLink)}" class="btn-primary">${escaparHTML(s.btnPrimarioTexto)}</a>`
+            : '';
+        const btnSec = (s.btnSecundarioTexto && s.btnSecundarioLink)
+            ? `<a href="${escaparHTML(s.btnSecundarioLink)}" class="hero-btn-light">${escaparHTML(s.btnSecundarioTexto)}</a>`
+            : '';
+        const temTexto = s.tag || s.titulo || s.descricao || btnPrim || btnSec;
+
+        return `
+            <div class="hero-slide">
+                <img src="${escaparHTML(s.img)}" alt="${escaparHTML(s.alt || `Banner ${aba} ${idx + 1}`)}">
+                ${temTexto ? `
+                    <div class="container">
+                        <div class="hero-slide-content">
+                            ${s.tag ? `<span class="hero-slide-tag">${escaparHTML(s.tag)}</span>` : ''}
+                            ${s.titulo ? `<${headingTag}>${escaparHTML(s.titulo)}</${headingTag}>` : ''}
+                            ${s.descricao ? `<p>${escaparHTML(s.descricao)}</p>` : ''}
+                            <div class="hero-slide-actions">${btnPrim}${btnSec}</div>
+                        </div>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }).join('');
+
+    if (dots) {
+        dots.innerHTML = slides.map((_, idx) => `
+            <button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="irParaSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
+        `).join('');
+    }
+
+    slideAtualIndex = 0;
+    atualizarPosicaoCarrossel();
+}
+
+async function carregarHeroBannersDoBanco() {
+    const aba = detectarAbaHeroAtual();
+    const mapaLocal = getHeroBannersLocal();
+    renderHeroBannersAba(aba, mapaLocal[aba] || HERO_BANNERS_PADRAO.inicio);
+
+    const client = getSupabaseClientSeguro();
+    if (!client) return mapaLocal;
+
+    try {
+        const { data, error } = await client
+            .from('configuracoes_site')
+            .select('valor')
+            .eq('chave', 'hero_banners')
+            .maybeSingle();
+
+        if (!error && data && data.valor && typeof data.valor === 'object') {
+            const mesclado = {
+                inicio: Array.isArray(data.valor.inicio) && data.valor.inicio.length ? data.valor.inicio : mapaLocal.inicio,
+                home: Array.isArray(data.valor.home) && data.valor.home.length ? data.valor.home : mapaLocal.home,
+                baby: Array.isArray(data.valor.baby) && data.valor.baby.length ? data.valor.baby : mapaLocal.baby,
+                marca: Array.isArray(data.valor.marca) && data.valor.marca.length ? data.valor.marca : mapaLocal.marca
+            };
+            localStorage.setItem(HERO_BANNERS_STORAGE_KEY, JSON.stringify(mesclado));
+            renderHeroBannersAba(aba, mesclado[aba] || HERO_BANNERS_PADRAO.inicio);
+            return mesclado;
+        }
+    } catch (err) {
+        console.warn('Falha ao carregar banners do Supabase:', err);
+    }
+    return mapaLocal;
+}
+
+async function salvarHeroBannersNoBanco(mapaCompleto) {
+    const normalizado = {};
+    ['inicio', 'home', 'baby', 'marca'].forEach(aba => {
+        const lista = Array.isArray(mapaCompleto[aba]) ? mapaCompleto[aba] : [];
+        normalizado[aba] = lista
+            .map((s, idx) => ({
+                img: String(s.img || '').trim(),
+                alt: String(s.alt || `Banner ${aba} ${idx + 1}`).trim(),
+                tag: String(s.tag || '').trim(),
+                titulo: String(s.titulo || '').trim(),
+                descricao: String(s.descricao || '').trim(),
+                btnPrimarioTexto: String(s.btnPrimarioTexto || '').trim(),
+                btnPrimarioLink: String(s.btnPrimarioLink || '').trim(),
+                btnSecundarioTexto: String(s.btnSecundarioTexto || '').trim(),
+                btnSecundarioLink: String(s.btnSecundarioLink || '').trim()
+            }))
+            .filter(s => s.img.length > 0);
+    });
+
+    if (normalizado.inicio.length === 0) {
+        normalizado.inicio = HERO_BANNERS_PADRAO.inicio;
+    }
+
+    localStorage.setItem(HERO_BANNERS_STORAGE_KEY, JSON.stringify(normalizado));
+
+    const client = getSupabaseClientSeguro();
+    if (!client) return { ok: true, localOnly: true };
+
+    const { error } = await client
+        .from('configuracoes_site')
+        .upsert(
+            { chave: 'hero_banners', valor: normalizado, atualizado_em: new Date().toISOString() },
+            { onConflict: 'chave' }
+        );
+
+    if (error) throw error;
+    return { ok: true, localOnly: false };
+}
 
 function atualizarPosicaoCarrossel() {
     const track = document.getElementById('hero-slides-track');
@@ -1135,8 +1361,10 @@ function ativarSwipeCarrossel() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    iniciarCarrossel();
-    ativarSwipeCarrossel();
+    carregarHeroBannersDoBanco().finally(() => {
+        iniciarCarrossel();
+        ativarSwipeCarrossel();
+    });
 });
 
 // ==========================================
