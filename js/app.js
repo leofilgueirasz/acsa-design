@@ -1541,7 +1541,11 @@ function inicializarRodapeInstitucionalGlobal() {
             <nav class="acsa-footer-legal-links" aria-label="Links institucionais">
                 <a href="trabalhe-conosco.html">Trabalhe conosco</a>
                 <a href="termos-e-servicos.html">Termos e serviços</a>
-                <a href="privacidade.html">Como cuidamos da sua privacidade</a>
+                <a href="privacidade.html" class="acsa-privacy-link-pill">
+    <span aria-hidden="true">&#9678;</span>
+    <span>Como cuidamos da sua privacidade</span>
+    <span class="acsa-privacy-chevron" aria-hidden="true">&rsaquo;</span>
+</a>
                 <a href="acessibilidade.html" title="Acessibilidade e Libras">
                     <span aria-hidden="true">♿</span> Acessibilidade
                 </a>
