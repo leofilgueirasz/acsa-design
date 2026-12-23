@@ -5,671 +5,423 @@
     <link rel="icon" type="image/png" href="img/favicon_acsa.png">
     <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produto | Acsa Design</title>
+    <title>Editar Produto Completo | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="top-bar">
-        <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 • 5% OFF NO PIX</span>
-    </div>
-
-    <div id="search-overlay" class="search-overlay">
-        <form class="search-container" onsubmit="executeSearch(event)">
-            <input type="text" id="global-search-input" placeholder="O que você procura? Ex: Papel de Parede, Xadrez, Biarritz..." required>
-            <button type="submit" class="btn-primary" style="border:none; cursor:pointer; padding: 10px 24px;">Buscar</button>
-            <button type="button" class="close-search" onclick="toggleSearch()">&times;</button>
-        </form>
+        <span>EDITOR COMPLETO DE PRODUTO • PREVIEW AO VIVO DA PÁGINA DE VENDA</span>
     </div>
 
     <header class="header">
         <div class="container header-content">
             <nav class="nav-links">
-                <a href="index.html">Início</a>
-                <a href="home.html">Acsa Home</a>
-                <a href="baby.html">Acsa Baby</a>
-                <a href="marca.html">A Marca</a>
+                <a href="admin.html">Voltar ao Painel</a>
+                <a href="index.html">Ver Loja Online</a>
             </nav>
-
             <a href="index.html" class="brand-logo">
                 <img src="logo-acsa.png" alt="Acsa Design">
             </a>
-
             <div class="header-actions">
-                <button type="button" class="icon-btn" onclick="toggleSearch()">Buscar</button>
-                <a href="login.html" id="header-auth-link" class="icon-btn" style="text-decoration: none;">Entrar</a>
-                <button type="button" class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+                <span id="edit-user-badge" style="font-size: 12px; color: #777; margin-right: 12px;">Verificando...</span>
+                <button type="button" class="icon-btn" onclick="window.location.href='admin.html'">Painel ADM</button>
             </div>
         </div>
     </header>
 
-    <main class="container product-page">
-        <div class="product-detail-layout">
-            
-            <!-- COLUNA ESQUERDA: Galeria + Descrição + Calculadora Abaixo da Foto -->
-            <div class="product-left-col">
-                <div class="gallery-wrapper">
-                    <div class="vertical-thumbnails" id="thumbs-container"></div>
-                    <div class="large-photo-box" id="foto-principal" style="overflow: hidden;"></div>
+    <main class="container" style="max-width: 1440px; padding: 32px 24px 80px 24px;">
+        <div class="editor-split-layout">
+
+            <!-- COLUNA ESQUERDA: Formulário de Edição -->
+            <form id="form-editar-produto-completo" class="checkout-step-box" onsubmit="salvarEdicaoCompleta(event)">
+                <span class="subtitle">EDIÇÃO COMPLETA</span>
+                <h1 style="font-size: 26px; margin-bottom: 18px;">Editar Produto</h1>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Nome do Produto *</label>
+                    <input type="text" id="edit-nome" required oninput="atualizarPreviewProduto()">
                 </div>
 
-                <!-- Descrição do Produto abaixo da foto -->
-                <div class="product-description-card">
-                    <h3>Sobre o Produto</h3>
-                    <p id="item-desc-curta">Carregando descrição...</p>
-                </div>
-
-                <!-- Calculadora de Metragem / Rolos abaixo da descrição -->
-                <div class="measurement-box" id="bloco-metragem">
-                    <div class="measurement-header">
-                        <label>Calcule a quantidade para sua parede:</label>
-                        <span class="measure-hint" id="tipo-calculo-label">Cobertura: 4,3 m² / rolo</span>
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Linha *</label>
+                        <select id="edit-linha" onchange="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
+                            <option value="home">Acsa Home</option>
+                            <option value="baby">Acsa Baby</option>
+                        </select>
                     </div>
-
-                    <div class="measurement-inputs">
-                        <div class="measure-field">
-                            <label for="largura">Largura da parede (m)</label>
-                            <input type="number" id="largura" value="2.00" min="0.50" step="0.10" oninput="recalcularMetragem()">
-                        </div>
-                        <span class="measure-x">x</span>
-                        <div class="measure-field">
-                            <label for="altura">Altura da parede (m)</label>
-                            <input type="number" id="altura" value="2.10" min="0.50" step="0.10" oninput="recalcularMetragem()">
-                        </div>
-                    </div>
-
-                    <div class="measurement-summary" id="resumo-medida-texto">
-                        Área: <strong>4,20 m²</strong> &bull; Necessário: <strong>1 rolo</strong>
+                    <div class="form-group">
+                        <label>Categoria *</label>
+                        <input type="text" id="edit-categoria" required oninput="atualizarPreviewProduto()">
                     </div>
                 </div>
 
-                <!-- Seletor de Quantidade (Para produtos vendidos por unidade, ex: Boiserie) -->
-                <div class="measurement-box" id="bloco-unidade-simples" style="display: none;">
-                    <div class="measurement-header">
-                        <label for="qtd-unidade-input">Quantidade desejada:</label>
-                        <span class="measure-hint">Venda por unidade</span>
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Subcategoria / Estilo *</label>
+                        <input type="text" id="edit-subcategoria" required oninput="atualizarPreviewProduto()">
                     </div>
-                    <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
-                        <input type="number" id="qtd-unidade-input" value="1" min="1" step="1" oninput="recalcularUnidadeSimples()" style="width: 100px; padding: 10px; border: 1px solid var(--border-gray); font-family: inherit; font-size: 14px;">
-                        <span id="resumo-unidade-texto" style="font-size: 13px; color: #666;">1 unidade selecionada</span>
+                    <div class="form-group">
+                        <label>Tipo de Venda *</label>
+                        <select id="edit-tipo-venda" onchange="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
+                            <option value="rolo">Por Rolo</option>
+                            <option value="barra">Por Barra</option>
+                            <option value="placa">Por Placa</option>
+                            <option value="caixa">Por Caixa</option>
+                            <option value="m2">Por m²</option>
+                            <option value="unidade">Por Unidade</option>
+                        </select>
                     </div>
                 </div>
-            </div>
 
-            <!-- COLUNA DIREITA: Título, Valor, Compra, Frete e Especificações -->
-            <div class="product-buy-col">
-                <span class="subtitle" id="item-categoria">ACSA DESIGN</span>
-                <h1 id="item-nome">Carregando...</h1>
-
-                <!-- Indicador de Estoque (Exibe aviso apenas quando esgotado) -->
-                <div id="estoque-status-badge" style="margin-top: 10px; font-size: 12px; font-weight: 600;"></div>
-
-                <!-- Bloco de Valores -->
-                <div class="price-display-box">
-                    <div class="price-main-row">
-                        <span class="big-price" id="item-valor">R$ 0,00</span>
-                        <span class="discount-tag" id="item-discount-tag">17% OFF</span>
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Preço Atual (R$) *</label>
+                        <input type="number" id="edit-preco" step="0.01" required oninput="atualizarPreviewProduto()">
                     </div>
-                    <span class="old-price" id="item-valor-antigo">De: R$ 0,00</span>
-                    <span class="unit-note" id="item-unidade">ou até 6x sem juros no cartão</span>
-                </div>
-
-                <!-- Botões de Ação -->
-                <div class="action-buttons-stack">
-                    <button type="button" id="btn-comprar-agora" class="btn-primary btn-buy-direct" onclick="comprarAgora()">Comprar Agora</button>
-                    <button type="button" id="btn-adicionar-sacola" class="btn-outline btn-add-cart" onclick="adicionarSacola()">Adicionar ao Carrinho</button>
-                    <button type="button" id="btn-orcamento-pdf" class="btn-outline" style="width: 100%; font-size: 11px; border-color: var(--accent-gold); color: var(--text-dark); display: none;" onclick="gerarOrcamentoProduto()">Gerar Orçamento em PDF (Esta Medida)</button>
-                </div>
-
-                <!-- Cálculo de Frete Multi-Transportadoras ou Retirada na Loja -->
-                <div class="shipping-box">
-                    <label for="cep-input">Calcule o Frete ou Retirada (Origem: São Gonçalo/RJ):</label>
-                    <div class="shipping-form">
-                        <input type="text" id="cep-input" placeholder="Digite seu CEP (00000-000)" maxlength="9">
-                        <button type="button" class="btn-outline" onclick="calcularOpcoesEntrega()">Calcular</button>
+                    <div class="form-group">
+                        <label>Preço Antigo Riscado (R$)</label>
+                        <input type="number" id="edit-preco-antigo" step="0.01" oninput="atualizarPreviewProduto()">
                     </div>
-
-                    <div id="shipping-results" class="shipping-results" style="display: none;"></div>
                 </div>
 
-                <!-- Ficha Técnica Detalhada -->
-                <div class="specs-table-box" id="ficha-tecnica-container">
-                    <h3 style="font-size: 18px; margin-bottom: 12px;">Especificações Técnicas</h3>
-                    <table class="specs-table" id="ficha-tecnica-tabela"></table>
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Cobertura / Rendimento (m²)</label>
+                        <input type="number" id="edit-cobertura" step="0.001" value="4.3" oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque (Unidades) *</label>
+                        <input type="number" id="edit-estoque" min="0" required oninput="atualizarPreviewProduto()">
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- ========================================================== -->
-        <!-- CARROSSEL DE PRODUTOS RELACIONADOS / COMPLEMENTARES         -->
-        <!-- ========================================================== -->
-        <section class="related-products-section">
-            <div class="related-header-bar">
-                <div>
-                    <span class="subtitle">COMPLETE SEU AMBIENTE</span>
-                    <h2>Produtos Relacionados & Complementos</h2>
-                    <p>Combine acabamentos, painéis ripados e revestimentos para transformar todo o projeto.</p>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Descrição Comercial *</label>
+                    <textarea id="edit-descricao" rows="3" required oninput="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit; font-size: 13px;"></textarea>
                 </div>
-                <div class="related-nav-btns">
-                    <button type="button" class="related-arrow-btn" onclick="rolarRelacionados(-1)" aria-label="Anterior">&#8249;</button>
-                    <button type="button" class="related-arrow-btn" onclick="rolarRelacionados(1)" aria-label="Próximo">&#8250;</button>
+
+                <div style="background: var(--bg-soft); padding: 14px; border: 1px solid var(--border-gray); margin-bottom: 16px;">
+                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Fotos do Produto</label>
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <input type="file" accept="image/*" onchange="uploadFotoEdicao(this, 'edit-img-1')" style="font-size: 12px; padding: 4px;">
+                        <input type="text" id="edit-img-1" placeholder="Foto 1 (Principal)" oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <input type="file" accept="image/*" onchange="uploadFotoEdicao(this, 'edit-img-2')" style="font-size: 12px; padding: 4px;">
+                        <input type="text" id="edit-img-2" placeholder="Foto 2" oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group">
+                        <input type="file" accept="image/*" onchange="uploadFotoEdicao(this, 'edit-img-3')" style="font-size: 12px; padding: 4px;">
+                        <input type="text" id="edit-img-3" placeholder="Foto 3" oninput="atualizarPreviewProduto()">
+                    </div>
                 </div>
-            </div>
 
-            <div class="related-carousel-track" id="related-carousel-track"></div>
-        </section>
+                <div style="background: var(--bg-soft); padding: 14px; border: 1px solid var(--border-gray); margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label style="font-size: 12px; font-weight: 600;">Ficha Técnica</label>
+                        <button type="button" class="btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="adicionarLinhaSpecEdicao()">+ Campo</button>
+                    </div>
+                    <div id="edit-specs-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
 
-        <!-- ========================================================== -->
-        <!-- SEÇÃO DE AVALIAÇÕES DOS CLIENTES (1 A 5 ESTRELAS)          -->
-        <!-- ========================================================== -->
-        <section class="reviews-section" id="avaliacoes-loja">
-            <div style="margin-bottom: 28px;">
-                <span class="subtitle">CONFIANÇA & QUALIDADE COMPROVADA</span>
-                <h2 style="font-size: 28px;">Avaliações de Clientes Acsa Design</h2>
-            </div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 18px; cursor: pointer;">
+                    <input type="checkbox" id="edit-destaque"> Exibir na vitrine de destaques da Página Inicial
+                </label>
 
-            <div class="reviews-layout">
-                <!-- Coluna Esquerda: Nota Geral + Formulário de Avaliação -->
-                <div class="reviews-summary-card">
-                    <strong style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px;">Índice de Satisfação</strong>
-                    <div class="reviews-score-row">
-                        <span class="reviews-big-number" id="media-nota-loja">4.9</span>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="submit" class="btn-primary" style="flex: 1; border: none; cursor: pointer; padding: 15px;">Salvar Alterações</button>
+                    <button type="button" class="btn-outline" onclick="abrirProdutoNaLoja()">Ver Página Real</button>
+                </div>
+            </form>
+
+            <!-- COLUNA DIREITA: Preview Ao Vivo da Página de Detalhe do Produto -->
+            <aside class="editor-preview-sticky">
+                <div class="editor-preview-toolbar">
+                    <div>
+                        <span class="subtitle" style="margin-bottom: 2px;">PREVIEW EM TEMPO REAL</span>
+                        <strong style="font-size: 14px;">Como o cliente verá em detalhe-produto.html</strong>
+                    </div>
+                    <div class="editor-preview-device-btns">
+                        <button type="button" id="btn-prev-desktop" class="editor-device-btn active" onclick="alternarDispositivoPreview('desktop')">Desktop</button>
+                        <button type="button" id="btn-prev-mobile" class="editor-device-btn" onclick="alternarDispositivoPreview('mobile')">Mobile</button>
+                    </div>
+                </div>
+
+                <div id="preview-frame" class="editor-preview-frame">
+                    <div class="preview-product-grid">
                         <div>
-                            <div class="stars-gold" id="estrelas-media-loja">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <span style="font-size: 12px; color: #777;" id="total-avaliacoes-texto">Baseado em avaliações verificadas</span>
-                        </div>
-                    </div>
+                            <div id="prev-main-photo" class="preview-main-photo"></div>
+                            <div id="prev-thumbs" class="preview-thumbs-row"></div>
 
-                    <h3 style="font-size: 17px; margin-bottom: 6px;">Deixe sua Avaliação</h3>
-                    <p style="font-size: 12px; color: #666; margin-bottom: 14px; font-weight: 300;">
-                        Comprou na Acsa Design? Conte como foi sua experiência e ajude novos clientes.
-                    </p>
+                            <div class="product-description-card" style="margin-top: 14px; padding: 14px;">
+                                <h3 style="font-size: 14px;">Sobre o Produto</h3>
+                                <p id="prev-descricao" style="font-size: 12px;"></p>
+                            </div>
 
-                    <form onsubmit="enviarAvaliacaoLoja(event)">
-                        <div class="form-group" style="margin-bottom: 10px;">
-                            <label>Sua Nota (1 a 5 estrelas) *</label>
-                            <div class="star-picker" id="star-picker">
-                                <button type="button" class="star-pick-btn active" data-val="1" onclick="selecionarNotaEstrela(1)">&#9733;</button>
-                                <button type="button" class="star-pick-btn active" data-val="2" onclick="selecionarNotaEstrela(2)">&#9733;</button>
-                                <button type="button" class="star-pick-btn active" data-val="3" onclick="selecionarNotaEstrela(3)">&#9733;</button>
-                                <button type="button" class="star-pick-btn active" data-val="4" onclick="selecionarNotaEstrela(4)">&#9733;</button>
-                                <button type="button" class="star-pick-btn active" data-val="5" onclick="selecionarNotaEstrela(5)">&#9733;</button>
+                            <div id="prev-calc-box" class="measurement-box" style="margin-top: 12px; padding: 12px;">
+                                <div class="measurement-header">
+                                    <label style="font-size: 12px;">Simulador de Parede</label>
+                                    <span id="prev-cobertura-label" class="measure-hint" style="font-size: 11px;"></span>
+                                </div>
+                                <div class="measurement-inputs" style="gap: 6px;">
+                                    <input type="number" id="prev-largura" value="2.00" step="0.1" min="0.5" oninput="atualizarPreviewProduto()" style="padding: 8px; font-size: 12px;">
+                                    <span class="measure-x">x</span>
+                                    <input type="number" id="prev-altura" value="2.10" step="0.1" min="0.5" oninput="atualizarPreviewProduto()" style="padding: 8px; font-size: 12px;">
+                                </div>
+                                <div id="prev-calc-resumo" class="measurement-summary" style="font-size: 12px; margin-top: 8px;"></div>
                             </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 12px;">
-                            <label for="rev-nome">Seu Nome *</label>
-                            <input type="text" id="rev-nome" placeholder="Ex: Juliana Martins" required style="background: var(--bg-main);">
-                        </div>
+                        <div>
+                            <span id="prev-categoria" class="subtitle" style="font-size: 11px;"></span>
+                            <h2 id="prev-nome" style="font-size: 22px; line-height: 1.25; margin: 4px 0 8px 0;"></h2>
+                            <div id="prev-esgotado-aviso" style="display: none; color: #b54b4b; font-size: 11px; font-weight: 700; margin-bottom: 8px;">PRODUTO ESGOTADO NO MOMENTO</div>
 
-                        <div class="form-group" style="margin-bottom: 14px;">
-                            <label for="rev-comentario">Seu Depoimento *</label>
-                            <textarea id="rev-comentario" rows="3" placeholder="Conte o que achou da qualidade do material, atendimento e entrega..." required style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit; font-size: 13px; background: var(--bg-main);"></textarea>
-                        </div>
+                            <div class="price-display-box" style="padding: 12px; margin-bottom: 12px;">
+                                <div class="price-main-row">
+                                    <span id="prev-preco" class="big-price" style="font-size: 22px;">R$ 0,00</span>
+                                    <span id="prev-desconto" class="discount-tag"></span>
+                                </div>
+                                <span id="prev-preco-antigo" class="old-price" style="font-size: 12px;"></span>
+                            </div>
 
-                        <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Publicar Avaliação</button>
-                    </form>
+                            <button type="button" id="prev-btn-comprar" class="btn-primary" style="width: 100%; border: none; padding: 12px; margin-bottom: 8px;">Comprar Agora</button>
+                            <button type="button" id="prev-btn-sacola" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 14px;">Adicionar ao Carrinho</button>
+
+                            <div class="specs-table-box" style="padding: 12px;">
+                                <h3 style="font-size: 13px; margin-bottom: 8px;">Especificações Técnicas</h3>
+                                <table id="prev-specs-table" class="specs-table" style="font-size: 12px;"></table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </aside>
 
-                <!-- Coluna Direita: Lista de Depoimentos Publicados -->
-                <div class="reviews-list-col" id="lista-avaliacoes-container"></div>
-            </div>
-        </section>
+        </div>
     </main>
 
-    <!-- Rodapé Padronizado -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="index.html" class="footer-logo-img">
-                        <img src="logo-acsa.png" alt="Acsa Design">
-                    </a>
-                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
-                </div>
-
-                <div class="footer-social-center">
-                    <span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
-                    <h3>Acompanhe @acsa.design</h3>
-                    <p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
-                    <div class="footer-social-actions">
-                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
-                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
-                    </div>
-                </div>
-
-                <div class="footer-copy">
-                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
-                    <div class="footer-legal-links">
-                        <a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
-                        <a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Gaveta da Sacola -->
-    <div id="cart-drawer" class="cart-drawer">
-        <div class="cart-header">
-            <h3>Sua Sacola</h3>
-            <button type="button" class="close-cart" onclick="toggleCart()">&times;</button>
-        </div>
-        <div id="cart-items" class="cart-items">
-            <p class="empty-cart-msg">Sua sacola está vazia.</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Subtotal:</span>
-                <span id="cart-subtotal">R$ 0,00</span>
-            </div>
-            <a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; display: block;">Finalizar Compra</a>
-        </div>
-    </div>
-    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
-
     <script src="js/app.js"></script>
-    <script>
-        // Busca sempre a versão mais atualizada do produto no catálogo
-        const selecaoInicial = JSON.parse(localStorage.getItem('produtoSelecionado')) || getCatalogo()[0];
-        const produtoSalvo = getCatalogo().find(p => p.id === selecaoInicial.id) || selecaoInicial;
-
-        let valorUnitario = Number(produtoSalvo.preco);
-        let valorAntigoUnitario = Number(produtoSalvo.precoAntigo) || valorUnitario;
-        let valorFinalAtual = valorUnitario;
-        let qtdPecasAtual = 1;
-        let detalheCarrinho = "1 unidade";
-        const estoqueDisponivel = Number(produtoSalvo.estoque ?? 0);
-
-        document.title = produtoSalvo.nome + " | Acsa Design";
-        document.getElementById('item-nome').innerText = produtoSalvo.nome;
-        document.getElementById('item-categoria').innerText = `${produtoSalvo.categoria.toUpperCase()} • ${produtoSalvo.subcategoria.toUpperCase()}`;
-        document.getElementById('item-desc-curta').innerText = produtoSalvo.descricao || "Revestimento selecionado com curadoria Acsa Design para ambientes sofisticados.";
-
-        // Calcula porcentagem real de desconto
-        const discountTagEl = document.getElementById('item-discount-tag');
-        if (valorAntigoUnitario > valorUnitario) {
-            const percOff = Math.round(((valorAntigoUnitario - valorUnitario) / valorAntigoUnitario) * 100);
-            discountTagEl.innerText = `${percOff}% OFF`;
-        } else {
-            discountTagEl.style.display = 'none';
-            document.getElementById('item-valor-antigo').style.display = 'none';
-        }
-
-        // Bloqueia compra se esgotado (sem exibir bolinha/contagem de estoque)
-        const badgeEstoque = document.getElementById('estoque-status-badge');
-        const btnComprar = document.getElementById('btn-comprar-agora');
-        const btnAddSacola = document.getElementById('btn-adicionar-sacola');
-
-        if (estoqueDisponivel <= 0) {
-            badgeEstoque.innerHTML = `<span style="color: #b54b4b;">PRODUTO ESGOTADO NO MOMENTO</span>`;
-            btnComprar.disabled = true;
-            btnComprar.innerText = "Produto Esgotado";
-            btnComprar.style.opacity = "0.5";
-            btnComprar.style.cursor = "not-allowed";
-            btnAddSacola.style.display = "none";
-        } else {
-            badgeEstoque.style.display = "none";
-        }
-
-        // Monta as 3 miniaturas e a foto principal
-        const thumbsContainer = document.getElementById('thumbs-container');
-        const fotoPrincipalEl = document.getElementById('foto-principal');
-
-        if (produtoSalvo.imagens && produtoSalvo.imagens.length > 0) {
-            fotoPrincipalEl.innerHTML = `<img src="${produtoSalvo.imagens[0]}" alt="${produtoSalvo.nome}" style="width: 100%; height: 100%; object-fit: cover;">`;
-            thumbsContainer.innerHTML = produtoSalvo.imagens.map((imgSrc, idx) => `
-                <div class="v-thumb ${idx === 0 ? 'active' : ''}" onclick="trocarImagemReal(this, '${imgSrc}')" style="overflow: hidden; padding: 0;">
-                    <img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-            `).join('');
-        } else {
-            fotoPrincipalEl.innerHTML = `<span>[ Foto ${produtoSalvo.categoria} ]</span>`;
-            thumbsContainer.innerHTML = `
-                <div class="v-thumb active"><span>[ Foto 1 ]</span></div>
-                <div class="v-thumb"><span>[ Foto 2 ]</span></div>
-                <div class="v-thumb"><span>[ Foto 3 ]</span></div>
-            `;
-        }
-
-        function trocarImagemReal(el, src) {
-            document.querySelectorAll('.v-thumb').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
-            fotoPrincipalEl.innerHTML = `<img src="${src}" style="width: 100%; height: 100%; object-fit: cover;">`;
-        }
-
-        // Preenche a Ficha Técnica
-        const tabelaSpecs = document.getElementById('ficha-tecnica-tabela');
-        if (produtoSalvo.fichaTecnica && Object.keys(produtoSalvo.fichaTecnica).length > 0) {
-            tabelaSpecs.innerHTML = Object.entries(produtoSalvo.fichaTecnica).map(([chave, valor]) => `
-                <tr>
-                    <td style="font-weight: 600; padding: 8px 0; border-bottom: 1px solid #eee; width: 40%; font-size: 13px;">${chave}</td>
-                    <td style="padding: 8px 0; border-bottom: 1px solid #eee; font-size: 13px; font-weight: 300;">${valor}</td>
-                </tr>
-            `).join('');
-        } else {
-            document.getElementById('ficha-tecnica-container').style.display = 'none';
-        }
-
-        if (produtoSalvo.tipoVenda === 'unidade') {
-            document.getElementById('bloco-metragem').style.display = 'none';
-            document.getElementById('bloco-unidade-simples').style.display = 'block';
-            recalcularUnidadeSimples();
-        } else {
-            recalcularMetragem();
-        }
-
-        function recalcularUnidadeSimples() {
-            const qtdInput = document.getElementById('qtd-unidade-input');
-            qtdPecasAtual = Math.max(1, parseInt(qtdInput.value) || 1);
-            valorFinalAtual = qtdPecasAtual * valorUnitario;
-            const antigoTotal = qtdPecasAtual * valorAntigoUnitario;
-
-            detalheCarrinho = `${qtdPecasAtual} ${qtdPecasAtual === 1 ? 'unidade' : 'unidades'}`;
-            document.getElementById('resumo-unidade-texto').innerText = `${detalheCarrinho} selecionada${qtdPecasAtual > 1 ? 's' : ''}`;
-            document.getElementById('item-valor').innerText = 'R$ ' + valorFinalAtual.toFixed(2).replace('.', ',');
-            document.getElementById('item-valor-antigo').innerText = 'De: R$ ' + antigoTotal.toFixed(2).replace('.', ',');
-        }
-
-        function recalcularMetragem() {
-            const l = parseFloat(document.getElementById('largura').value) || 0;
-            const a = parseFloat(document.getElementById('altura').value) || 0;
-            const area = Math.max(0.1, l * a);
-
-            const tiposPorPeca = {
-                rolo: { sing: 'rolo', plur: 'rolos' },
-                barra: { sing: 'barra', plur: 'barras' },
-                placa: { sing: 'placa', plur: 'placas' },
-                caixa: { sing: 'caixa', plur: 'caixas' }
-            };
-
-            if (tiposPorPeca[produtoSalvo.tipoVenda]) {
-                const label = tiposPorPeca[produtoSalvo.tipoVenda];
-                const cobertura = produtoSalvo.coberturaRolo || 4.3;
-                qtdPecasAtual = Math.max(1, Math.ceil(area / cobertura));
-                valorFinalAtual = qtdPecasAtual * valorUnitario;
-                const antigoTotal = qtdPecasAtual * valorAntigoUnitario;
-
-                const nomeUnidade = qtdPecasAtual === 1 ? label.sing : label.plur;
-                detalheCarrinho = `${qtdPecasAtual} ${nomeUnidade} (área de ${area.toFixed(2).replace('.', ',')} m²)`;
-                
-                document.getElementById('tipo-calculo-label').innerText = `Rendimento: ${cobertura.toFixed(2).replace('.', ',')} m² / ${label.sing}`;
-                document.getElementById('resumo-medida-texto').innerHTML = `Área informada: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Você precisa de: <strong>${qtdPecasAtual} ${nomeUnidade}</strong>`;
-                document.getElementById('item-valor').innerText = 'R$ ' + valorFinalAtual.toFixed(2).replace('.', ',');
-                document.getElementById('item-valor-antigo').innerText = 'De: R$ ' + antigoTotal.toFixed(2).replace('.', ',');
-            } else {
-                qtdPecasAtual = Math.ceil(area);
-                valorFinalAtual = area * valorUnitario;
-                const antigoTotal = area * valorAntigoUnitario;
-                detalheCarrinho = `${area.toFixed(2).replace('.', ',')} m²`;
-                document.getElementById('resumo-medida-texto').innerHTML = `Área total: <strong>${detalheCarrinho}</strong>`;
-                document.getElementById('item-valor').innerText = 'R$ ' + valorFinalAtual.toFixed(2).replace('.', ',');
-                document.getElementById('item-valor-antigo').innerText = 'De: R$ ' + antigoTotal.toFixed(2).replace('.', ',');
-            }
-        }
-
-        function validarEstoqueAntesDeAdicionar() {
-            if (estoqueDisponivel <= 0) {
-                alert('Desculpe, este produto está esgotado no momento.');
-                return false;
-            }
-            if (qtdPecasAtual > estoqueDisponivel) {
-                alert(`A quantidade solicitada (${qtdPecasAtual}) não está disponível no momento.`);
-                return false;
-            }
-            return true;
-        }
-
-        async function garantirUsuarioParaCompra() {
-            const user = typeof obterUsuarioAtualSeguro === 'function'
-                ? await obterUsuarioAtualSeguro()
-                : (typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null);
-
-            if (!user) {
-                alert('Faça login na sua conta para adicionar produtos à sacola.');
-                window.location.href = 'login.html?redirect=detalhe-produto.html';
-                return false;
-            }
-            return true;
-        }
-
-        function adicionarItemComEstoqueNaSacola() {
-            const cart = getCart();
-            cart.push({
-                id: Date.now(),
-                produtoId: produtoSalvo.id,
-                nome: produtoSalvo.nome,
-                detalhe: detalheCarrinho,
-                qtdPecas: qtdPecasAtual,
-                preco: valorFinalAtual
-            });
-            saveCart(cart);
-        }
-
-        async function adicionarSacola() {
-            if (!validarEstoqueAntesDeAdicionar()) return;
-            if (!(await garantirUsuarioParaCompra())) return;
-            adicionarItemComEstoqueNaSacola();
-            const drawer = document.getElementById('cart-drawer');
-            const overlay = document.getElementById('cart-overlay');
-            if (drawer && !drawer.classList.contains('open')) {
-                drawer.classList.add('open');
-                if (overlay) overlay.classList.add('open');
-            }
-        }
-
-        async function comprarAgora() {
-            if (!validarEstoqueAntesDeAdicionar()) return;
-            if (!(await garantirUsuarioParaCompra())) return;
-            adicionarItemComEstoqueNaSacola();
-            window.location.href = 'checkout.html';
-        }
-
-        function gerarOrcamentoProduto() {
-            const payloadOrcamento = {
-                itens: [{
-                    nome: produtoSalvo.nome,
-                    descricao: `${produtoSalvo.categoria} • ${produtoSalvo.subcategoria}`,
-                    detalhe: detalheCarrinho,
-                    qtdPecas: qtdPecasAtual,
-                    precoUnitario: valorUnitario,
-                    preco: valorFinalAtual
-                }]
-            };
-            localStorage.setItem('acsaOrcamentoAtual', JSON.stringify(payloadOrcamento));
-            window.location.href = 'orcamento.html';
-        }
-
-        function verificarBotaoOrcamentoPerfil() {
-            const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            const btnPdf = document.getElementById('btn-orcamento-pdf');
-            if (!btnPdf) return;
-            const podeVer = Boolean(user && (user.perfil === 'admin' || user.perfil === 'vendedor'));
-            btnPdf.style.display = podeVer ? 'block' : 'none';
-        }
-
-        async function calcularOpcoesEntrega() {
-            const cep = document.getElementById('cep-input').value;
-            const resultsBox = document.getElementById('shipping-results');
-            resultsBox.style.display = 'block';
-            resultsBox.innerHTML = `<div class="shipping-option"><span>Consultando transportadoras para seu CEP...</span></div>`;
-
-            try {
-                const itens = [{ id: produtoSalvo.id, quantidade: qtdPecasAtual, preco: valorFinalAtual }];
-                const opcoes = await cotarFreteMultiTransportadoras(cep, itens, valorFinalAtual);
-
-                const htmlRetirada = `
-                    <div class="shipping-option">
-                        <span><strong>Retirada na Loja / Showroom</strong> (São Gonçalo / Niterói - RJ)</span>
-                        <span style="color: var(--accent-gold); font-weight: 600;">GRÁTIS</span>
-                    </div>
-                `;
-
-                const htmlTransportadoras = opcoes.map(op => {
-                    const precoTexto = op.preco === 0
-                        ? '<strong style="color: var(--accent-gold);">GRÁTIS</strong>'
-                        : `R$ ${op.preco.toFixed(2).replace('.', ',')}`;
-                    return `
-                        <div class="shipping-option">
-                            <span><strong>${op.transportadora} (${op.servico})</strong> - até ${op.prazoDias} dias úteis</span>
-                            <span>${precoTexto}</span>
-                        </div>
-                    `;
-                }).join('');
-
-                resultsBox.innerHTML = htmlRetirada + htmlTransportadoras;
-            } catch (err) {
-                resultsBox.innerHTML = `<div class="shipping-option"><span style="color: #b54b4b;">${err.message}</span></div>`;
-            }
-        }
-
-        // ==========================================
-        // CARROSSEL DE PRODUTOS RELACIONADOS (CROSS-SELL)
-        // ==========================================
-        function renderProdutosRelacionados() {
-            const track = document.getElementById('related-carousel-track');
-            if (!track) return;
-
-            const catalogo = getCatalogo().filter(p => p.id !== produtoSalvo.id);
-            const mesmaLinha = catalogo.filter(p => p.linha === produtoSalvo.linha);
-            const outrasLinhas = catalogo.filter(p => p.linha !== produtoSalvo.linha);
-            const listaOrdenada = [...mesmaLinha, ...outrasLinhas];
-
-            track.innerHTML = listaOrdenada.map(p => criarCardProdutoHTML(p)).join('');
-        }
-
-        function rolarRelacionados(direcao) {
-            const track = document.getElementById('related-carousel-track');
-            if (!track) return;
-            track.scrollBy({ left: direcao * 560, behavior: 'smooth' });
-        }
-
-        // ==========================================
-        // SISTEMA DE AVALIAÇÕES DE CLIENTES (1 A 5 ESTRELAS)
-        // ==========================================
-        let notaSelecionada = 5;
-
-        const avaliacoesIniciais = [
-            {
-                id: 'rev-1',
-                autor: 'Camila Vasconcelos',
-                nota: 5,
-                data: '18/11/2026',
-                produto: 'Papel de Parede Vinílico Xadrez Marrom Claro',
-                comentario: 'Ficou impecável na parede da sala! O relevo do papel vinílico é muito sofisticado e a calculadora do site acertou exatamente a quantidade de rolos.',
-                verificada: true
-            },
-            {
-                id: 'rev-2',
-                autor: 'Rodrigo & Aline Pacheco',
-                nota: 5,
-                data: '12/11/2026',
-                produto: 'Painel Ripado Interno WPC - Preto Amadeirado',
-                comentario: 'Atendimento excelente pelo WhatsApp, retiramos no showroom em São Gonçalo no dia seguinte e o acabamento do painel ripado superou nossas expectativas.',
-                verificada: true
-            },
-            {
-                id: 'rev-3',
-                autor: 'Mariana Azevedo',
-                nota: 5,
-                data: '04/11/2026',
-                produto: 'Papel de Parede Vinílico Nuvens Suaves Azul Céu',
-                comentario: 'Compramos para o quartinho do nosso bebê. Material sem cheiro nenhum, super fácil de limpar e entrega rápida. Loja de extrema confiança!',
-                verificada: true
-            }
-        ];
-
-        function getAvaliacoesLoja() {
-            const salvas = JSON.parse(localStorage.getItem('acsaAvaliacoesLoja'));
-            if (!salvas || salvas.length === 0) {
-                localStorage.setItem('acsaAvaliacoesLoja', JSON.stringify(avaliacoesIniciais));
-                return avaliacoesIniciais;
-            }
-            return salvas;
-        }
-
-        function selecionarNotaEstrela(nota) {
-            notaSelecionada = nota;
-            document.querySelectorAll('#star-picker .star-pick-btn').forEach(btn => {
-                const val = Number(btn.dataset.val);
-                btn.classList.toggle('active', val <= nota);
-            });
-        }
-
-        function enviarAvaliacaoLoja(event) {
-            event.preventDefault();
-            const nome = document.getElementById('rev-nome').value.trim();
-            const comentario = document.getElementById('rev-comentario').value.trim();
-            if (!nome || !comentario) return;
-
-            const pedidos = typeof getPedidosRegistrados === 'function' ? getPedidosRegistrados() : [];
-            const comprouNaLoja = pedidos.some(p => p.cliente && p.cliente.toLowerCase().includes(nome.toLowerCase().split(' ')[0]));
-
-            const lista = getAvaliacoesLoja();
-            lista.unshift({
-                id: 'rev-' + Date.now(),
-                autor: nome,
-                nota: notaSelecionada,
-                data: new Date().toLocaleDateString('pt-BR'),
-                produto: produtoSalvo.nome,
-                comentario: comentario,
-                verificada: comprouNaLoja
-            });
-
-            localStorage.setItem('acsaAvaliacoesLoja', JSON.stringify(lista));
-            event.target.reset();
-            selecionarNotaEstrela(5);
-            renderAvaliacoesLoja();
-            alert('Obrigado pela sua avaliação! Seu depoimento já está visível para outros clientes.');
-        }
-
-        function renderAvaliacoesLoja() {
-            const lista = getAvaliacoesLoja();
-            const container = document.getElementById('lista-avaliacoes-container');
-            const mediaEl = document.getElementById('media-nota-loja');
-            const totalTextoEl = document.getElementById('total-avaliacoes-texto');
-
-            const soma = lista.reduce((acc, item) => acc + Number(item.nota || 5), 0);
-            const media = (soma / lista.length).toFixed(1);
-
-            if (mediaEl) mediaEl.innerText = media;
-            if (totalTextoEl) totalTextoEl.innerText = `Baseado em ${lista.length} avaliações de clientes`;
-
-            const userLogado = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            const nomeInput = document.getElementById('rev-nome');
-            if (userLogado && nomeInput && !nomeInput.value) {
-                nomeInput.value = userLogado.nome;
-            }
-
-            container.innerHTML = lista.map(rev => {
-                const estrelasCheias = '&#9733;'.repeat(rev.nota);
-                const estrelasVazias = '&#9734;'.repeat(5 - rev.nota);
-                return `
-                    <div class="review-item-card">
-                        <div class="review-item-header">
-                            <div>
-                                <strong style="font-size: 14px;">${rev.autor}</strong>
-                                ${rev.verificada ? '<span class="review-verified-badge">&#10003; Compra Verificada</span>' : ''}
-                            </div>
-                            <span style="font-size: 11px; color: #888;">${rev.data}</span>
-                        </div>
-                        <div class="stars-gold" style="font-size: 15px; margin-bottom: 6px;">
-                            ${estrelasCheias}<span style="color: #d4d4d4;">${estrelasVazias}</span>
-                        </div>
-                        ${rev.produto ? `<span style="display: block; font-size: 11px; color: #888; margin-bottom: 8px;">Produto adquirido: ${rev.produto}</span>` : ''}
-                        <p style="font-size: 13px; color: #555; font-weight: 300; line-height: 1.6;">"${rev.comentario}"</p>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            verificarBotaoOrcamentoPerfil();
-            renderProdutosRelacionados();
-            renderAvaliacoesLoja();
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-config.js"></script>
+    <script>
+        let produtoEditandoId = null;
+        let fotoPreviewAtivaIdx = 0;
+
+        function obterIdProdutoEdicao() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id') || localStorage.getItem('acsaEditProdutoId');
+        }
+
+        function adicionarLinhaSpecEdicao(chave = '', valor = '') {
+            const lista = document.getElementById('edit-specs-list');
+            const row = document.createElement('div');
+            row.className = 'form-row-2';
+            row.innerHTML = `
+                <input type="text" class="edit-spec-key" value="${chave.replace(/"/g, '&quot;')}" placeholder="Campo" oninput="atualizarPreviewProduto()">
+                <input type="text" class="edit-spec-val" value="${valor.replace(/"/g, '&quot;')}" placeholder="Valor" oninput="atualizarPreviewProduto()">
+            `;
+            lista.appendChild(row);
+            atualizarPreviewProduto();
+        }
+
+        function uploadFotoEdicao(input, targetId) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById(targetId).value = e.target.result;
+                atualizarPreviewProduto();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function alternarDispositivoPreview(modo) {
+            const frame = document.getElementById('preview-frame');
+            const btnDesk = document.getElementById('btn-prev-desktop');
+            const btnMob = document.getElementById('btn-prev-mobile');
+            const isMobile = modo === 'mobile';
+            frame.classList.toggle('is-mobile', isMobile);
+            btnDesk.classList.toggle('active', !isMobile);
+            btnMob.classList.toggle('active', isMobile);
+        }
+
+        function selecionarFotoPreview(idx) {
+            fotoPreviewAtivaIdx = idx;
+            atualizarPreviewProduto();
+        }
+
+        function atualizarPreviewProduto() {
+            const nome = document.getElementById('edit-nome').value.trim() || 'Nome do Produto';
+            const categoria = document.getElementById('edit-categoria').value.trim() || 'CATEGORIA';
+            const subcategoria = document.getElementById('edit-subcategoria').value.trim() || 'ESTILO';
+            const tipoVenda = document.getElementById('edit-tipo-venda').value;
+            const preco = parseFloat(document.getElementById('edit-preco').value) || 0;
+            const precoAntigo = parseFloat(document.getElementById('edit-preco-antigo').value) || 0;
+            const cobertura = parseFloat(document.getElementById('edit-cobertura').value) || 4.3;
+            const estoque = parseInt(document.getElementById('edit-estoque').value, 10) || 0;
+            const descricao = document.getElementById('edit-descricao').value.trim() || 'Descrição do produto.';
+
+            const fotos = [
+                document.getElementById('edit-img-1').value.trim(),
+                document.getElementById('edit-img-2').value.trim(),
+                document.getElementById('edit-img-3').value.trim()
+            ].filter(Boolean);
+
+            const listaFotos = fotos.length ? fotos : ['img/banner-loja-1.jpg'];
+            if (fotoPreviewAtivaIdx >= listaFotos.length) fotoPreviewAtivaIdx = 0;
+
+            document.getElementById('prev-categoria').textContent = `${categoria.toUpperCase()} • ${subcategoria.toUpperCase()}`;
+            document.getElementById('prev-nome').textContent = nome;
+            document.getElementById('prev-descricao').textContent = descricao;
+
+            const sufixo = getSufixoVenda(tipoVenda);
+            document.getElementById('prev-preco').textContent = `R$ ${preco.toFixed(2).replace('.', ',')}${sufixo}`;
+
+            const oldEl = document.getElementById('prev-preco-antigo');
+            const discEl = document.getElementById('prev-desconto');
+            if (precoAntigo > preco && preco > 0) {
+                const off = Math.round(((precoAntigo - preco) / precoAntigo) * 100);
+                oldEl.style.display = 'block';
+                oldEl.textContent = `De: R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
+                discEl.style.display = 'inline-block';
+                discEl.textContent = `${off}% OFF`;
+            } else {
+                oldEl.style.display = 'none';
+                discEl.style.display = 'none';
+            }
+
+            const esgotado = estoque <= 0;
+            document.getElementById('prev-esgotado-aviso').style.display = esgotado ? 'block' : 'none';
+            const btnComprar = document.getElementById('prev-btn-comprar');
+            const btnSacola = document.getElementById('prev-btn-sacola');
+            btnComprar.disabled = esgotado;
+            btnComprar.textContent = esgotado ? 'Produto Esgotado' : 'Comprar Agora';
+            btnComprar.style.opacity = esgotado ? '0.55' : '1';
+            btnSacola.style.display = esgotado ? 'none' : 'block';
+
+            document.getElementById('prev-main-photo').innerHTML = `<img src="${listaFotos[fotoPreviewAtivaIdx]}" alt="${nome}">`;
+            document.getElementById('prev-thumbs').innerHTML = listaFotos.map((src, idx) => `
+                <button type="button" class="preview-thumb-btn ${idx === fotoPreviewAtivaIdx ? 'active' : ''}" onclick="selecionarFotoPreview(${idx})">
+                    <img src="${src}" alt="Miniatura ${idx + 1}">
+                </button>
+            `).join('');
+
+            const calcBox = document.getElementById('prev-calc-box');
+            const usaArea = ['rolo', 'barra', 'placa', 'caixa', 'm2'].includes(tipoVenda);
+            calcBox.style.display = usaArea ? 'block' : 'none';
+            if (usaArea) {
+                const l = parseFloat(document.getElementById('prev-largura').value) || 0;
+                const a = parseFloat(document.getElementById('prev-altura').value) || 0;
+                const area = Math.max(0.1, l * a);
+                const qtd = tipoVenda === 'm2' ? area.toFixed(2) : Math.max(1, Math.ceil(area / cobertura));
+                document.getElementById('prev-cobertura-label').textContent = `Rendimento: ${cobertura.toFixed(2).replace('.', ',')} m²`;
+                document.getElementById('prev-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtd}</strong>`;
+            }
+
+            const keys = document.querySelectorAll('.edit-spec-key');
+            const vals = document.querySelectorAll('.edit-spec-val');
+            const rows = [];
+            keys.forEach((k, i) => {
+                const ck = k.value.trim();
+                const cv = vals[i]?.value.trim();
+                if (ck && cv) rows.push(`<tr><td style="padding:6px 0;border-bottom:1px solid #eee;font-weight:600;width:42%;">${ck}</td><td style="padding:6px 0;border-bottom:1px solid #eee;">${cv}</td></tr>`);
+            });
+            document.getElementById('prev-specs-table').innerHTML = rows.join('') || '<tr><td style="color:#888;">Sem especificações</td></tr>';
+        }
+
+        function carregarProdutoParaEdicao() {
+            const user = getUsuarioLogado();
+            if (!user) { window.location.href = 'login.html'; return; }
+            if (user.perfil !== 'admin') { window.location.href = 'minha-conta.html'; return; }
+            document.getElementById('edit-user-badge').textContent = `${user.nome} (Admin)`;
+
+            const id = obterIdProdutoEdicao();
+            const catalogo = getCatalogo();
+            const prod = catalogo.find(p => p.id === id) || catalogo[0];
+            if (!prod) return;
+
+            produtoEditandoId = prod.id;
+            document.getElementById('edit-nome').value = prod.nome || '';
+            document.getElementById('edit-linha').value = prod.linha || 'home';
+            document.getElementById('edit-categoria').value = prod.categoria || '';
+            document.getElementById('edit-subcategoria').value = prod.subcategoria || '';
+            document.getElementById('edit-tipo-venda').value = prod.tipoVenda || 'rolo';
+            document.getElementById('edit-preco').value = Number(prod.preco || 0).toFixed(2);
+            document.getElementById('edit-preco-antigo').value = prod.precoAntigo ? Number(prod.precoAntigo).toFixed(2) : '';
+            document.getElementById('edit-cobertura').value = prod.coberturaRolo || 4.3;
+            document.getElementById('edit-estoque').value = Number(prod.estoque ?? 0);
+            document.getElementById('edit-descricao').value = prod.descricao || '';
+            document.getElementById('edit-destaque').checked = Boolean(prod.destaque);
+
+            const imgs = Array.isArray(prod.imagens) && prod.imagens.length ? prod.imagens : [prod.imagemPrincipal || ''];
+            document.getElementById('edit-img-1').value = imgs[0] || '';
+            document.getElementById('edit-img-2').value = imgs[1] || '';
+            document.getElementById('edit-img-3').value = imgs[2] || '';
+
+            const specsList = document.getElementById('edit-specs-list');
+            specsList.innerHTML = '';
+            const entries = Object.entries(prod.fichaTecnica || {});
+            if (entries.length) entries.forEach(([k, v]) => adicionarLinhaSpecEdicao(k, v));
+            else adicionarLinhaSpecEdicao('Coleção', '');
+
+            atualizarPreviewProduto();
+        }
+
+        function salvarEdicaoCompleta(event) {
+            event.preventDefault();
+            const catalogo = getCatalogo();
+            const idx = catalogo.findIndex(p => p.id === produtoEditandoId);
+            if (idx === -1) return;
+
+            const fotos = [
+                document.getElementById('edit-img-1').value.trim(),
+                document.getElementById('edit-img-2').value.trim(),
+                document.getElementById('edit-img-3').value.trim()
+            ].filter(Boolean);
+
+            const fichaTecnica = {};
+            const keys = document.querySelectorAll('.edit-spec-key');
+            const vals = document.querySelectorAll('.edit-spec-val');
+            keys.forEach((k, i) => {
+                const ck = k.value.trim();
+                const cv = vals[i]?.value.trim();
+                if (ck && cv) fichaTecnica[ck] = cv;
+            });
+
+            const preco = parseFloat(document.getElementById('edit-preco').value) || 0;
+            const precoAntigo = parseFloat(document.getElementById('edit-preco-antigo').value) || preco;
+
+            catalogo[idx] = {
+                ...catalogo[idx],
+                nome: document.getElementById('edit-nome').value.trim(),
+                linha: document.getElementById('edit-linha').value,
+                categoria: document.getElementById('edit-categoria').value.trim(),
+                subcategoria: document.getElementById('edit-subcategoria').value.trim(),
+                tipoVenda: document.getElementById('edit-tipo-venda').value,
+                preco,
+                precoAntigo,
+                coberturaRolo: parseFloat(document.getElementById('edit-cobertura').value) || 4.3,
+                estoque: Math.max(0, parseInt(document.getElementById('edit-estoque').value, 10) || 0),
+                descricao: document.getElementById('edit-descricao').value.trim(),
+                imagemPrincipal: fotos[0] || '',
+                imagens: fotos,
+                fichaTecnica,
+                destaque: document.getElementById('edit-destaque').checked
+            };
+
+            saveCatalogo(catalogo);
+            alert('Produto atualizado com sucesso!');
+            window.location.href = 'admin.html';
+        }
+
+        function abrirProdutoNaLoja() {
+            if (!produtoEditandoId) return;
+            abrirProdutoPorId(produtoEditandoId);
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarProdutoParaEdicao);
+    </script>
 </body>
 </html>
