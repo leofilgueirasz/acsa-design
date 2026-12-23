@@ -2750,7 +2750,7 @@ body.dark-mode .social-btn {
     width: auto !important;
     max-width: none !important;
     object-fit: contain;
-    transform: scale(1.65);      /* Zoom visual para preencher o quadrado vermelho */
+    transform: scale(1.8);      /* Zoom visual para preencher o quadrado vermelho */
     transform-origin: center;
 }
 
