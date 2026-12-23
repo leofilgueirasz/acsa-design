@@ -2917,3 +2917,71 @@ body.dark-mode .historia-text p {
         border-color: #2e2b26;
     }
 }
+
+/* ========================================================== */
+/* EDITOR DE BANNERS HERO MULTI-ABA (ADMIN.HTML)               */
+/* ========================================================== */
+.banner-page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.banner-slides-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-gray);
+}
+
+.banner-slide-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.banner-preview-box {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--border-gray);
+    background: #1a1816;
+}
+
+.banner-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-preview-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(18, 16, 14, 0.82) 0%, rgba(18, 16, 14, 0.35) 70%);
+}
+
+.banner-preview-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: -300px;
+}
+
+.hero-slide > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
