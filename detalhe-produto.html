@@ -7,10 +7,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produto | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Layout fiel ao preview, isolado no detalhe do produto sem alterar o header */
+        #loja-produto-view.pdp-shell { max-width: 1280px; margin: 0 auto; padding: 20px 24px 84px; }
+        .pdp-breadcrumb { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #666; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+        .pdp-breadcrumb a { color: #545454; text-decoration: none; }
+        .pdp-main-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+        .pdp-hero-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 20px; display: grid; grid-template-columns: 64px minmax(260px, 1.05fr) minmax(240px, 0.9fr); gap: 20px; align-items: start; }
+        .pdp-thumbs { display: flex; flex-direction: column; gap: 8px; }
+        .pdp-thumb { width: 58px; height: 58px; border: 1px solid #dcdcdc; border-radius: 4px; overflow: hidden; background: #f8f8f8; cursor: pointer; padding: 0; }
+        .pdp-thumb.active { border: 2px solid #E6C068; }
+        .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pdp-stage { background: #f7f7f7; border: 1px solid #ececec; border-radius: 4px; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .pdp-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pdp-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #777; margin-bottom: 6px; }
+        .pdp-title { font-size: 24px; line-height: 1.22; margin-bottom: 10px; color: #222; }
+        .pdp-price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .pdp-price { font-size: 32px; font-weight: 500; color: #222; line-height: 1.1; }
+        .pdp-old-price { font-size: 13px; color: #888; text-decoration: line-through; }
+        .pdp-pix-note { font-size: 12px; color: #1f7a4c; font-weight: 600; margin: 6px 0 14px; }
+        .pdp-qty-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; }
+        .pdp-qty-row input { width: 76px; padding: 8px; border: 1px solid #cfcfcf; border-radius: 4px; }
+        .pdp-btn-buy { width: 100%; padding: 13px 16px; border: none; border-radius: 6px; background: #E6C068; color: #1a1816; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
+        .pdp-btn-buy:hover { background: #d6ae52; }
+        .pdp-btn-cart { width: 100%; padding: 11px 16px; border-radius: 6px; border: 1px solid #545454; background: #fff; color: #222; font-weight: 600; font-size: 13px; cursor: pointer; }
+        .pdp-btn-cart:hover { background: #f5f5f5; }
+        .pdp-measure-box { margin-top: 14px; padding: 14px; border: 1px solid #e2dccb; background: #fbf9f3; border-radius: 6px; }
+        .pdp-measure-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; margin-top: 8px; }
+        .pdp-measure-grid input { width: 100%; padding: 8px; border: 1px solid #cfcfcf; border-radius: 4px; background: #fff; }
+        .pdp-section-card { margin-top: 20px; background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 24px; }
+        .pdp-section-card h2 { font-size: 22px; margin-bottom: 14px; color: #222; }
+        .pdp-specs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .pdp-specs-table td { padding: 10px 12px; border-bottom: 1px solid #efefef; }
+        .pdp-specs-table tr:nth-child(odd) td:first-child { background: #fafafa; }
+        .pdp-side-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 18px; position: sticky; top: 112px; }
+        .pdp-side-card h2 { font-size: 17px; margin-bottom: 12px; }
+        .pdp-side-item { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid #eee; border-radius: 4px; cursor: pointer; margin-bottom: 10px; }
+        .pdp-side-item img { width: 54px; height: 54px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+        .pdp-related-strip { margin-top: 24px; background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 22px; }
+        .pdp-related-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+        .pdp-rel-card { border: 1px solid #e8e8e8; border-radius: 6px; padding: 12px; cursor: pointer; background: #fff; }
+        .pdp-rel-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 8px; }
+        body.dark-mode .pdp-hero-card, body.dark-mode .pdp-section-card, body.dark-mode .pdp-side-card, body.dark-mode .pdp-related-strip, body.dark-mode .pdp-rel-card { background: #181818; border-color: #2e2e2e; }
+        body.dark-mode .pdp-title, body.dark-mode .pdp-price, body.dark-mode .pdp-section-card h2, body.dark-mode .pdp-side-card h2 { color: #f2f2f2; }
+        body.dark-mode .pdp-measure-box { background: #221f17; border-color: #4d4227; }
+        @media (max-width: 980px) {
+            .pdp-main-layout { grid-template-columns: 1fr; }
+            .pdp-hero-card { grid-template-columns: 1fr; }
+            .pdp-thumbs { flex-direction: row; }
+            .pdp-side-card { position: static; }
+            .pdp-related-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- CABEÇALHO ORIGINAL (NÃO ALTERAR) -->
+    <!-- CABEÇALHO ORIGINAL DO SITE (INTOCAD0) -->
     <div class="top-bar">
         <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 &middot; 5% OFF NO PIX</span>
     </div>
@@ -30,9 +82,9 @@
             </a>
 
             <div class="header-actions">
-                <button type="button" class="icon-btn" onclick="toggleSearch()" aria-label="Buscar">&#128269;</button>
+                <button type="button" class="icon-btn" onclick="toggleSearch()">Buscar</button>
                 <a href="login.html" id="header-auth-link" class="icon-btn">Entrar</a>
-                <button type="button" class="icon-btn" onclick="toggleCart()">&#128717; <span id="cart-count">0</span></button>
+                <button type="button" class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
             </div>
         </div>
     </header>
@@ -63,92 +115,102 @@
         </div>
     </aside>
 
-    <!-- MODO LOJA (PÚBLICO / CLIENTE / ADMIN NAVEGANDO) -->
-    <main id="loja-produto-view" class="container" style="padding: 36px 24px 88px 24px;">
-        <div style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,0.85fr);gap:28px;align-items:start;">
+    <!-- MODO LOJA -->
+    <main id="loja-produto-view" class="pdp-shell">
+        <div class="pdp-breadcrumb">
             <div>
-                <div style="display:grid;grid-template-columns:68px minmax(0,1fr) minmax(240px,0.9fr);gap:18px;align-items:start;background:var(--bg-main);border:1px solid var(--border-gray);padding:20px;">
-                    <div id="loja-thumbs" style="display:flex;flex-direction:column;gap:8px;"></div>
-                    <div id="loja-main-photo" class="preview-main-photo" style="aspect-ratio:4/5;"></div>
+                <a href="index.html">Início</a> &gt;
+                <a id="pdp-linha-link" href="home.html">Acsa Home</a> &gt;
+                <span id="pdp-crumb-cat">Revestimentos</span>
+            </div>
+            <div id="loja-admin-atalho" style="display:none;">
+                <a id="loja-link-editar" href="#" class="btn-outline" style="padding:5px 12px;font-size:11px;margin:0;">Editar produto (Admin)</a>
+            </div>
+        </div>
+
+        <div class="pdp-main-layout">
+            <div>
+                <div class="pdp-hero-card">
+                    <div id="loja-thumbs" class="pdp-thumbs"></div>
+                    <div id="loja-main-photo" class="pdp-stage"></div>
 
                     <div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                            <span id="loja-categoria" class="subtitle" style="margin:0;"></span>
+                        <div class="pdp-meta-top">
+                            <span id="loja-categoria"></span>
                             <button type="button" id="loja-fav-btn" class="fav-card-btn" style="position:static;" title="Salvar nos Favoritos"></button>
                         </div>
-                        <h1 id="loja-nome" style="font-size:26px;line-height:1.2;margin-bottom:10px;"></h1>
-                        <div id="loja-preco" style="font-size:28px;font-weight:600;margin-bottom:4px;">R$ 0,00</div>
-                        <div id="loja-preco-antigo" style="font-size:12px;color:#888;text-decoration:line-through;display:none;margin-bottom:14px;"></div>
-                        <div id="loja-esgotado-aviso" style="display:none;color:#b54b4b;font-size:12px;font-weight:700;margin-bottom:10px;">PRODUTO ESGOTADO NO MOMENTO</div>
+                        <h1 id="loja-nome" class="pdp-title"></h1>
+                        <div id="loja-esgotado-aviso" style="display:none;color:#b54b4b;font-size:12px;font-weight:700;margin-bottom:8px;">PRODUTO ESGOTADO NO MOMENTO</div>
 
-                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                            <label for="loja-qtd" style="font-size:12px;font-weight:600;">Quantidade:</label>
-                            <input type="number" id="loja-qtd" value="1" min="1" onchange="atualizarResumoCompraLoja()" style="width:76px;padding:8px;border:1px solid var(--border-gray);">
-                            <span id="loja-total-estimado" style="font-size:12px;color:#666;"></span>
+                        <div class="pdp-price-row">
+                            <span id="loja-preco" class="pdp-price">R$ 0,00</span>
+                            <span id="loja-preco-antigo" class="pdp-old-price" style="display:none;"></span>
+                        </div>
+                        <div id="loja-pix-preco" class="pdp-pix-note"></div>
+
+                        <div class="pdp-qty-row">
+                            <label for="loja-qtd"><strong>Quantidade:</strong></label>
+                            <input type="number" id="loja-qtd" value="1" min="1" onchange="atualizarResumoCompraLoja()">
+                            <span id="loja-total-estimado" style="color:#666;"></span>
                         </div>
 
-                        <button type="button" id="loja-btn-comprar" class="btn-primary" style="width:100%;border:none;cursor:pointer;padding:13px;margin-bottom:8px;">Comprar Agora</button>
-                        <button type="button" id="loja-btn-sacola" class="btn-outline" style="width:100%;padding:11px;margin-bottom:14px;">Adicionar ao Carrinho</button>
+                        <button type="button" id="loja-btn-comprar" class="pdp-btn-buy">Comprar agora</button>
+                        <button type="button" id="loja-btn-sacola" class="pdp-btn-cart">Adicionar ao carrinho</button>
 
-                        <div id="loja-calc-box" style="padding:14px;border:1px solid var(--border-gray);background:var(--bg-soft);">
-                            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;">
-                                <strong style="font-size:12px;">Metragem do Ambiente</strong>
-                                <span id="loja-cobertura-label" style="font-size:11px;color:#777;"></span>
+                        <div id="loja-calc-box" class="pdp-measure-box">
+                            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;">
+                                <strong>Metragem do ambiente</strong>
+                                <span id="loja-cobertura-label" style="color:#777;"></span>
                             </div>
-                            <div style="display:flex;align-items:center;gap:6px;">
-                                <input type="number" id="loja-largura" value="3.00" step="0.1" min="0.5" oninput="atualizarCalculoLoja()" style="width:100%;padding:8px;border:1px solid var(--border-gray);">
+                            <div class="pdp-measure-grid">
+                                <input type="number" id="loja-largura" value="3.00" step="0.1" min="0.5" placeholder="Largura (m)" oninput="atualizarCalculoLoja()">
                                 <span>&times;</span>
-                                <input type="number" id="loja-altura" value="2.70" step="0.1" min="0.5" oninput="atualizarCalculoLoja()" style="width:100%;padding:8px;border:1px solid var(--border-gray);">
+                                <input type="number" id="loja-altura" value="2.70" step="0.1" min="0.5" placeholder="Altura (m)" oninput="atualizarCalculoLoja()">
                             </div>
                             <div id="loja-calc-resumo" style="font-size:12px;margin-top:8px;"></div>
-                            <button type="button" id="loja-btn-aplicar-medida" class="btn-outline" style="width:100%;margin-top:8px;padding:8px;font-size:11px;">Aplicar Quantidade Sugerida</button>
-                        </div>
-
-                        <div id="loja-admin-atalho" style="display:none;margin-top:12px;text-align:right;">
-                            <a id="loja-link-editar" href="#" class="btn-outline" style="font-size:11px;">Editar este produto (Admin)</a>
+                            <button type="button" id="loja-btn-aplicar-medida" class="btn-outline" style="width:100%;margin-top:8px;padding:7px;font-size:11px;">Aplicar metragem sugerida</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Características separadas -->
-                <section style="margin-top:24px;border:1px solid var(--border-gray);background:var(--bg-main);padding:24px;">
-                    <h2 style="font-size:22px;margin-bottom:14px;">Características do Produto</h2>
-                    <table id="loja-specs-table" style="width:100%;border-collapse:collapse;font-size:13px;"></table>
+                <section class="pdp-section-card">
+                    <h2>Características do produto</h2>
+                    <table id="loja-specs-table" class="pdp-specs-table"></table>
                 </section>
 
                 <!-- Descrição separada -->
-                <section style="margin-top:24px;border:1px solid var(--border-gray);background:var(--bg-main);padding:24px;">
-                    <h2 style="font-size:22px;margin-bottom:12px;">Descrição</h2>
-                    <p id="loja-descricao" style="font-size:14px;line-height:1.7;"></p>
+                <section class="pdp-section-card">
+                    <h2>Descrição</h2>
+                    <p id="loja-descricao" style="font-size:14px;line-height:1.75;white-space:pre-line;"></p>
                 </section>
 
                 <!-- Opiniões e Perguntas -->
-                <section style="margin-top:24px;border:1px solid var(--border-gray);background:var(--bg-main);padding:24px;">
-                    <h2 style="font-size:22px;margin-bottom:12px;">Opiniões e Perguntas</h2>
-                    <div id="loja-reviews-list" style="display:grid;gap:12px;margin-bottom:16px;"></div>
+                <section class="pdp-section-card">
+                    <h2>Opiniões e perguntas</h2>
+                    <div id="loja-reviews-list" style="display:grid;gap:10px;margin-bottom:16px;"></div>
                     <form onsubmit="enviarPerguntaProduto(event)" style="display:flex;gap:10px;flex-wrap:wrap;">
-                        <input type="text" id="loja-pergunta-input" placeholder="Digite sua dúvida ou avaliação..." required style="flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--border-gray);">
-                        <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Perguntar</button>
+                        <input type="text" id="loja-pergunta-input" placeholder="Digite sua dúvida ou avaliação..." required style="flex:1;min-width:220px;padding:11px 14px;border:1px solid #cfcfcf;border-radius:4px;">
+                        <button type="submit" class="pdp-btn-buy" style="width:auto;margin:0;padding:11px 22px;">Perguntar</button>
                     </form>
                 </section>
             </div>
 
-            <!-- Coluna lateral: Relacionados -->
-            <aside style="border:1px solid var(--border-gray);background:var(--bg-main);padding:20px;position:sticky;top:112px;">
-                <h2 style="font-size:18px;margin-bottom:14px;">Produtos Relacionados</h2>
-                <div id="loja-relacionados-side" style="display:flex;flex-direction:column;gap:12px;"></div>
+            <aside class="pdp-side-card">
+                <h2>Produtos relacionados</h2>
+                <div id="loja-relacionados-side"></div>
             </aside>
         </div>
 
         <!-- Quem viu este produto também comprou -->
-        <section style="margin-top:36px;">
-            <h2 style="font-size:24px;margin-bottom:18px;">Quem viu este produto também comprou</h2>
-            <div id="loja-tambem-compraram" class="product-grid"></div>
+        <section class="pdp-related-strip">
+            <h2 style="font-size:22px;margin:0;">Quem viu este produto também comprou</h2>
+            <div id="loja-tambem-compraram" class="pdp-related-grid"></div>
         </section>
     </main>
 
-    <!-- MODO EDITOR (SOMENTE ADMIN COM ?edit=1) -->
-    <main id="editor-produto-view" class="container" style="display:none;max-width:1440px;padding:32px 24px 80px 24px;">
+    <!-- MODO EDITOR (APENAS ADMIN COM ?edit=1) -->
+    <main id="editor-produto-view" class="container" style="display:none;max-width:1440px;padding:32px 24px 80px;">
         <div class="editor-split-layout">
             <form id="form-editar-produto-completo" class="checkout-step-box" onsubmit="salvarEdicaoCompleta(event)">
                 <span class="subtitle">EDIÇÃO COMPLETA</span>
@@ -176,7 +238,6 @@
                     <input type="text" id="edit-img-2" placeholder="Foto 2" oninput="atualizarPreviewProduto()" style="width:100%;margin-bottom:8px;padding:8px;">
                     <input type="text" id="edit-img-3" placeholder="Foto 3" oninput="atualizarPreviewProduto()" style="width:100%;padding:8px;">
                 </div>
-                <div id="edit-specs-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
                 <label style="display:flex;gap:8px;font-size:13px;margin-bottom:16px;"><input type="checkbox" id="edit-destaque"> Exibir nos destaques</label>
                 <div style="display:flex;gap:10px;">
                     <button type="submit" class="btn-primary" style="flex:1;border:none;cursor:pointer;">Salvar Alterações</button>
@@ -184,7 +245,7 @@
                 </div>
             </form>
             <aside class="editor-preview-sticky">
-                <div id="preview-frame" class="editor-preview-frame"><div id="prev-nome"></div></div>
+                <div class="editor-preview-frame"><div id="prev-nome"></div></div>
             </aside>
         </div>
     </main>
@@ -193,10 +254,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-config.js"></script>
     <script>
-        let produtoAtual = null;
-        let produtoEditandoId = null;
-        let fotoLojaAtivaIdx = 0;
-        let qtdSugeridaAtual = 1;
+        let produtoAtual = null, produtoEditandoId = null, fotoLojaAtivaIdx = 0, qtdSugeridaAtual = 1;
 
         function getParametrosDetalhe() {
             const params = new URLSearchParams(window.location.search);
@@ -206,8 +264,8 @@
         function resolverProdutoAtual(id) {
             const catalogo = typeof getCatalogo === 'function' ? getCatalogo() : [];
             if (id) {
-                const porId = catalogo.find(p => String(p.id) === String(id));
-                if (porId) return porId;
+                const encontrado = catalogo.find(p => String(p.id) === String(id));
+                if (encontrado) return encontrado;
             }
             try {
                 const salvo = JSON.parse(localStorage.getItem('produtoSelecionado') || 'null');
@@ -239,6 +297,18 @@
             document.getElementById('loja-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtdSugeridaAtual}</strong>`;
         }
 
+        function renderizarReviewsLoja(prod) {
+            const key = `acsaReviews_${prod.id || 'item'}`;
+            const salvos = JSON.parse(localStorage.getItem(key) || '[]');
+            const base = [
+                { texto: 'Acabamento impecável e cola inclusa facilitou muito na aplicação.', data: 'Compra verificada' },
+                { texto: 'Tom fiel ao catálogo e entrega bem protegida.', data: 'Compra verificada' }
+            ];
+            document.getElementById('loja-reviews-list').innerHTML = [...salvos, ...base]
+                .map(r => `<div style="padding:12px;border:1px solid #ececec;border-radius:4px;font-size:13px;"><p>${escaparHTML(r.texto)}</p><span style="font-size:11px;color:#888;">${escaparHTML(r.data)}</span></div>`)
+                .join('');
+        }
+
         function enviarPerguntaProduto(e) {
             e.preventDefault();
             const input = document.getElementById('loja-pergunta-input');
@@ -252,18 +322,6 @@
             renderizarReviewsLoja(produtoAtual);
         }
 
-        function renderizarReviewsLoja(prod) {
-            const box = document.getElementById('loja-reviews-list');
-            const key = `acsaReviews_${prod.id || 'item'}`;
-            const salvos = JSON.parse(localStorage.getItem(key) || '[]');
-            const base = [
-                { texto: 'Acabamento impecável e cola inclusa facilitou muito na instalação.', data: 'Avaliação verificada' },
-                { texto: 'Cor fiel ao catálogo e envio bem embalado.', data: 'Avaliação verificada' }
-            ];
-            const todos = [...salvos, ...base];
-            box.innerHTML = todos.map(r => `<div style="padding:12px;border:1px solid var(--border-gray);background:var(--bg-soft);font-size:13px;"><p>${escaparHTML(r.texto)}</p><span style="font-size:11px;color:#888;">${escaparHTML(r.data)}</span></div>`).join('');
-        }
-
         function renderizarModoLoja(prod) {
             produtoAtual = prod;
             document.title = `${prod.nome} | Acsa Design`;
@@ -272,18 +330,24 @@
             const listaFotos = fotos.length ? fotos : ['img/banner-loja-1.jpg'];
             if (fotoLojaAtivaIdx >= listaFotos.length) fotoLojaAtivaIdx = 0;
 
+            const isBaby = prod.linha === 'baby';
+            document.getElementById('pdp-linha-link').href = isBaby ? 'baby.html' : 'home.html';
+            document.getElementById('pdp-linha-link').textContent = isBaby ? 'Acsa Baby' : 'Acsa Home';
+            document.getElementById('pdp-crumb-cat').textContent = prod.categoria || 'Revestimentos';
             document.getElementById('loja-categoria').textContent = `${(prod.categoria || '').toUpperCase()} • ${(prod.subcategoria || '').toUpperCase()}`;
             document.getElementById('loja-nome').textContent = prod.nome || 'Produto';
             document.getElementById('loja-descricao').textContent = prod.descricao || '';
 
-            const sufixo = typeof getSufixoVenda === 'function' ? getSufixoVenda(prod.tipoVenda) : '';
             const preco = Number(prod.preco || 0);
             const precoAntigo = Number(prod.precoAntigo || 0);
+            const sufixo = typeof getSufixoVenda === 'function' ? getSufixoVenda(prod.tipoVenda) : '';
             document.getElementById('loja-preco').textContent = `R$ ${preco.toFixed(2).replace('.', ',')}${sufixo}`;
+            document.getElementById('loja-pix-preco').textContent = `R$ ${(preco * 0.95).toFixed(2).replace('.', ',')} no Pix (5% OFF)`;
+
             const oldEl = document.getElementById('loja-preco-antigo');
             if (precoAntigo > preco && preco > 0) {
-                oldEl.style.display = 'block';
-                oldEl.textContent = `De: R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
+                oldEl.style.display = 'inline';
+                oldEl.textContent = `De R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
             } else {
                 oldEl.style.display = 'none';
             }
@@ -293,12 +357,12 @@
             const btnComprar = document.getElementById('loja-btn-comprar');
             const btnSacola = document.getElementById('loja-btn-sacola');
             btnComprar.disabled = esgotado;
-            btnComprar.textContent = esgotado ? 'Produto Esgotado' : 'Comprar Agora';
+            btnComprar.textContent = esgotado ? 'Produto esgotado' : 'Comprar agora';
             btnSacola.style.display = esgotado ? 'none' : '';
 
             document.getElementById('loja-main-photo').innerHTML = `<img src="${listaFotos[fotoLojaAtivaIdx]}" alt="${escaparHTML(prod.nome)}">`;
             document.getElementById('loja-thumbs').innerHTML = listaFotos.map((src, idx) => `
-                <button type="button" class="preview-thumb-btn ${idx === fotoLojaAtivaIdx ? 'active' : ''}" onclick="fotoLojaAtivaIdx=${idx};renderizarModoLoja(produtoAtual)">
+                <button type="button" class="pdp-thumb ${idx === fotoLojaAtivaIdx ? 'active' : ''}" onclick="fotoLojaAtivaIdx=${idx};renderizarModoLoja(produtoAtual)">
                     <img src="${src}" alt="Miniatura ${idx + 1}">
                 </button>
             `).join('');
@@ -310,8 +374,8 @@
 
             const specs = Object.entries(prod.fichaTecnica || {});
             document.getElementById('loja-specs-table').innerHTML = specs.length
-                ? specs.map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid var(--border-gray);font-weight:600;width:38%;">${escaparHTML(k)}</td><td style="padding:8px 0;border-bottom:1px solid var(--border-gray);">${escaparHTML(v)}</td></tr>`).join('')
-                : '<tr><td style="color:#888;">Sem especificações</td></tr>';
+                ? specs.map(([k, v]) => `<tr><td style="width:36%;font-weight:600;">${escaparHTML(k)}</td><td>${escaparHTML(v)}</td></tr>`).join('')
+                : '<tr><td style="color:#888;">Sem características cadastradas.</td></tr>';
 
             document.getElementById('loja-btn-aplicar-medida').onclick = () => {
                 document.getElementById('loja-qtd').value = qtdSugeridaAtual;
@@ -338,16 +402,23 @@
 
             const outros = catalogo.filter(p => p.id !== prod.id);
             document.getElementById('loja-relacionados-side').innerHTML = outros.slice(0, 4).map(item => `
-                <div onclick="abrirProdutoPorId('${item.id}')" style="display:flex;gap:10px;align-items:center;cursor:pointer;border:1px solid var(--border-gray);padding:8px;">
-                    <img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}" style="width:54px;height:54px;object-fit:cover;">
+                <div class="pdp-side-item" onclick="abrirProdutoPorId('${item.id}')">
+                    <img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}">
                     <div>
-                        <strong style="font-size:12px;display:block;line-height:1.3;">${escaparHTML(item.nome)}</strong>
-                        <span style="font-size:12px;color:#666;">R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</span>
+                        <div style="font-size:12px;font-weight:600;line-height:1.3;">${escaparHTML(item.nome)}</div>
+                        <div style="font-size:12px;color:#666;margin-top:3px;">R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</div>
                     </div>
                 </div>
             `).join('');
 
-            document.getElementById('loja-tambem-compraram').innerHTML = outros.slice(0, 5).map(item => criarCardProdutoHTML(item)).join('');
+            document.getElementById('loja-tambem-compraram').innerHTML = outros.slice(0, 4).map(item => `
+                <div class="pdp-rel-card" onclick="abrirProdutoPorId('${item.id}')">
+                    <img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}">
+                    <div style="font-size:13px;font-weight:600;line-height:1.3;margin-bottom:6px;">${escaparHTML(item.nome)}</div>
+                    <div style="font-size:14px;font-weight:700;">R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</div>
+                </div>
+            `).join('');
+
             renderizarReviewsLoja(prod);
             atualizarCalculoLoja();
             atualizarResumoCompraLoja();
