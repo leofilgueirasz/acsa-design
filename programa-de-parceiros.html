@@ -174,14 +174,47 @@
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
         }
         .parc-role-top {
-            background: linear-gradient(135deg, #161616, #28241b);
-            color: #d4af37;
-            padding: 24px 20px;
-            font-size: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px solid #d4af37;
+    position: relative;
+    padding: 24px 20px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #d4af37;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.parc-role-top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(18, 18, 18, 0.72), rgba(18, 18, 18, 0.85));
+    z-index: 1;
+}
+
+.parc-role-top > * {
+    position: relative;
+    z-index: 2;
+}
+
+.card-arq-top {
+    background-image: url("img/card-arquitetos.webp");
+}
+
+.card-des-top {
+    background-image: url("img/card-designers.webp");
+}
+
+.card-con-top {
+    background-image: url("img/card-construtores.webp");
+}
+
+.card-ins-top {
+    background-image: url("img/card-instaladores.webp");
+}
         }
         .parc-role-tag {
             font-size: 10.5px;
