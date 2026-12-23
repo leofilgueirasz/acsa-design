@@ -60,3 +60,45 @@ async function obterUsuarioLogado() {
     const { data: { user } } = await supabaseClient.auth.getUser();
     return user;
 }
+
+// --- ATUALIZAR CABEÇALHO COM PRIMEIRO NOME DO USUÁRIO LOGADO ---
+async function atualizarHeaderUsuario() {
+    const client = window.supabaseClient;
+    if (!client || !client.auth) return;
+
+    try {
+        const { data: { session } } = await client.auth.getSession();
+        if (!session || !session.user) return;
+
+        const supaUser = session.user;
+        let nomeCompleto =
+            supaUser.user_metadata?.full_name ||
+            supaUser.user_metadata?.name ||
+            (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente');
+
+        const { data: perfilRow } = await client
+            .from('perfis')
+            .select('nome')
+            .eq('id', supaUser.id)
+            .maybeSingle();
+
+        if (perfilRow && perfilRow.nome) {
+            nomeCompleto = perfilRow.nome;
+        }
+
+        const primeiroNome = nomeCompleto.trim().split(' ')[0];
+
+        // Procura o link de login pelo id ou pelo href="login.html"
+        const linkEntrar = document.getElementById('header-auth-link') ||
+            document.querySelector('.header-actions a[href*="login.html"]');
+
+        if (linkEntrar) {
+            linkEntrar.textContent = `Olá, ${primeiroNome}`;
+            linkEntrar.href = 'minha-conta.html';
+        }
+    } catch (err) {
+        console.warn('Erro ao atualizar header do usuário:', err);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', atualizarHeaderUsuario);
