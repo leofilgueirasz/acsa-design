@@ -657,12 +657,22 @@ function saveCart(cart) {
     renderCartUI();
 }
 
+function resolverUrlLogin(hrefCustom = '') {
+    const paginaAtual = window.location.pathname.split('/').pop() || 'index.html';
+    const redirect = encodeURIComponent(`${paginaAtual}${window.location.search || ''}`);
+    if (hrefCustom && hrefCustom !== '#' && !hrefCustom.startsWith('javascript:')) {
+        if (hrefCustom.includes('redirect=')) return hrefCustom;
+        const sep = hrefCustom.includes('?') ? '&' : '?';
+        return `${hrefCustom}${sep}redirect=${redirect}`;
+    }
+    return `login.html?redirect=${redirect}`;
+}
+
 async function addItemToGlobalCart(nome, detalhe, precoTotal) {
     const user = await obterUsuarioAtualSeguro();
     if (!user) {
         alert('Faça login na sua conta para adicionar produtos à sacola.');
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        window.location.href = 'login.html?redirect=' + encodeURIComponent(currentPage);
+        window.location.assign(resolverUrlLogin('login.html'));
         return;
     }
 
@@ -749,6 +759,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // 6. CONTROLE DE ACESSO (SUPABASE AUTH) & DROPDOWN SOCIAL
 // ==========================================
+const GOOGLE_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.77z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.94H1.28v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.28A7.2 7.2 0 0 1 4.91 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4.01-3.11z"/><path fill="#EA4335" d="M12 4.78c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.94 1.21 15.23 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.11c.94-2.83 3.59-4.94 6.71-4.94z"/></svg>`;
+const FACEBOOK_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.62 23.1 24 18.1 24 12.07z"/></svg>`;
+
 function getSupabaseClientSeguro() {
     return window.supabaseClient || window._supabase || window.sb || null;
 }
@@ -863,7 +876,7 @@ async function sairDaConta() {
 async function loginSocialSupabase(provider) {
     const client = getSupabaseClientSeguro();
     if (!client || !client.auth || typeof client.auth.signInWithOAuth !== 'function') {
-        window.location.href = 'login.html';
+        window.location.assign(resolverUrlLogin('login.html'));
         return;
     }
     const redirectTo = window.location.origin + '/' + (window.location.pathname.split('/').pop() || 'index.html');
@@ -896,17 +909,20 @@ function renderAccountDropdownContent(user) {
         (wrap || document.body).appendChild(menu);
     }
 
+    const loginHref = resolverUrlLogin('login.html');
+    const cadastroHref = resolverUrlLogin('login.html?mode=cadastro');
+
     if (!user) {
         menu.innerHTML = `
             <button type="button" class="acsa-oauth-btn google" onclick="loginSocialSupabase('google')">
-                <span>G</span> Iniciar sessão com o Google
+                ${GOOGLE_ICON_SVG} Iniciar sessão com o Google
             </button>
             <button type="button" class="acsa-oauth-btn facebook" onclick="loginSocialSupabase('facebook')">
-                <span>f</span> Iniciar sessão com o Facebook
+                ${FACEBOOK_ICON_SVG} Iniciar sessão com o Facebook
             </button>
-            <a href="login.html" class="acsa-login-cta">Entrar</a>
+            <a href="${loginHref}" id="acsa-dropdown-login-btn" class="acsa-login-cta" data-auth-login="1">Entrar</a>
             <div class="acsa-signup-note">
-                Cliente novo? <a href="login.html?mode=cadastro">Cadastre-se</a>
+                Cliente novo? <a href="${cadastroHref}">Cadastre-se</a>
             </div>
         `;
     } else {
@@ -991,6 +1007,7 @@ async function atualizarHeaderUsuario() {
     const loginLinks = document.querySelectorAll('#header-auth-link, a[href="login.html"]');
 
     loginLinks.forEach(link => {
+        if (link.closest('#acsa-account-dropdown')) return;
         if (user) {
             const primeiroNome = (user.nome || 'Cliente').split(' ')[0];
             link.innerText = `Olá, ${primeiroNome}`;
@@ -1004,10 +1021,18 @@ async function atualizarHeaderUsuario() {
 }
 
 document.addEventListener('click', (e) => {
+    const loginCta = e.target.closest('.acsa-login-cta, [data-auth-login], #acsa-dropdown-login-btn');
+    if (loginCta) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.assign(resolverUrlLogin(loginCta.getAttribute('href') || 'login.html'));
+        return;
+    }
+
     const trigger = e.target.closest('#header-auth-link, a[href="login.html"]');
     const menu = document.getElementById('acsa-account-dropdown');
 
-    if (trigger) {
+    if (trigger && !trigger.closest('#acsa-account-dropdown')) {
         e.preventDefault();
         e.stopPropagation();
         if (!menu) renderAccountDropdownContent(getUsuarioLogado());
@@ -1385,7 +1410,7 @@ function isProductFavorited(productId) {
 async function toggleFavorite(event, productId) {
     if (event) { event.preventDefault(); event.stopPropagation(); }
     const user = await obterUsuarioAtualSeguro();
-    if (!user) { alert('Faça login para salvar favoritos.'); window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname.split('/').pop() || 'index.html'); return; }
+    if (!user) { alert('Faça login para salvar favoritos.'); window.location.assign(resolverUrlLogin('login.html')); return; }
     const idStr = String(productId), data = getUserFavoritesData(user), targetList = data.activeList || 'Meus Favoritos';
     if (!data.lists[targetList]) data.lists[targetList] = [];
     let removed = false;
@@ -1432,7 +1457,7 @@ async function renderFavoritesPage(userOverride = null) {
     const root = document.getElementById('favorites-page-root');
     if (!root) return;
     const user = userOverride || await obterUsuarioAtualSeguro();
-    if (!user) { root.innerHTML = `<div class="fav-login-gate"><h2>Entre na sua conta para acessar suas listas</h2><a href="login.html?redirect=favoritos.html" class="btn-primary">Entrar ou Cadastrar-se</a></div>`; return; }
+    if (!user) { root.innerHTML = `<div class="fav-login-gate"><h2>Entre na sua conta para acessar suas listas</h2><a href="${resolverUrlLogin('login.html')}" class="btn-primary" data-auth-login="1">Entrar ou Cadastrar-se</a></div>`; return; }
     const data = getUserFavoritesData(user), listNames = Object.keys(data.lists), activeList = data.lists[data.activeList] ? data.activeList : listNames[0];
     const listProducts = getCatalogo().filter(p => (data.lists[activeList] || []).includes(String(p.id)));
     root.innerHTML = `<div class="fav-toolbar"><div class="fav-lists-tabs">${listNames.map(name => `<button type="button" class="filter-btn ${name === activeList ? 'active' : ''}" onclick="selectFavoriteList('${name.replace(/'/g, "\\'")}')">${name} (${data.lists[name].length})</button>`).join('')}</div><form class="fav-new-list-form" onsubmit="createFavoriteList(event)"><input type="text" id="new-fav-list-name" placeholder="Nova lista" required><button type="submit" class="btn-outline">+ Criar Lista</button></form></div>${listProducts.length ? `<div class="product-grid">${listProducts.map(p => criarCardProdutoHTML(p)).join('')}</div>` : '<p style="text-align:center;color:#888;">Nenhum produto salvo nesta lista.</p>'}`;
@@ -1470,15 +1495,31 @@ document.addEventListener('DOMContentLoaded', controlarVisibilidadeBotaoOrcament
 // ==========================================
 // 16. DARK MODE
 // ==========================================
-function aplicarTemaAcsa(tema) { document.body.classList.toggle('dark-mode', tema === 'dark'); }
-function alternarTemaAcsa() { const novo = document.body.classList.contains('dark-mode') ? 'light' : 'dark'; localStorage.setItem('acsaTheme', novo); aplicarTemaAcsa(novo); }
+function atualizarIconeTema(tema) {
+    const btn = document.getElementById('acsa-theme-toggle');
+    if (btn) btn.innerHTML = tema === 'dark' ? '&#9788;' : '&#9789;';
+}
+function aplicarTemaAcsa(tema) {
+    document.body.classList.toggle('dark-mode', tema === 'dark');
+    atualizarIconeTema(tema);
+}
+function alternarTemaAcsa() {
+    const novo = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    localStorage.setItem('acsaTheme', novo);
+    aplicarTemaAcsa(novo);
+}
 function inicializarBotaoTema() {
     const temaSalvo = localStorage.getItem('acsaTheme') || 'light';
-    aplicarTemaAcsa(temaSalvo);
     const headerActions = document.querySelector('.header-actions');
     if (headerActions && !document.getElementById('acsa-theme-toggle')) {
-        const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'acsa-theme-toggle'; btn.className = 'theme-toggle-btn'; btn.innerHTML = '&#9789;'; btn.onclick = alternarTemaAcsa;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'acsa-theme-toggle';
+        btn.className = 'theme-toggle-btn';
+        btn.title = 'Alternar tema claro/escuro';
+        btn.onclick = alternarTemaAcsa;
         headerActions.insertBefore(btn, headerActions.firstChild);
     }
+    aplicarTemaAcsa(temaSalvo);
 }
 document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
