@@ -108,7 +108,7 @@
     <main class="legal-page-main">
         <div class="legal-card">
             <h2>Candidatura para Entrevista</h2>
-            <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/contato@acsadesign.com.br" method="POST" enctype="multipart/form-data">
+            <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/b107130c186edfcee30e6713280da773" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="_subject" value="Nova candidatura - Trabalhe Conosco | ACSA DESIGN">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
@@ -150,6 +150,8 @@
         </div>
     </main>
 
+    <iframe name="formsubmit_hidden_iframe" id="formsubmit_hidden_iframe" style="display:none;" title="Envio de candidatura"></iframe>
+
     <div id="modal-cand-sucesso" class="cand-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cand-titulo" aria-hidden="true">
         <div class="cand-modal-card">
             <div class="cand-modal-check" aria-hidden="true">&#10003;</div>
@@ -188,8 +190,9 @@
             const botao = document.getElementById('btn-enviar-cand');
             const modal = document.getElementById('modal-cand-sucesso');
             const btnFechar = document.getElementById('btn-fechar-modal-cand');
-            const destinoEmail = 'contato@acsadesign.com.br';
+            const formSubmitKey = 'b107130c186edfcee30e6713280da773';
             const maxBytes = 5 * 1024 * 1024;
+            let envioEmAndamento = false;
 
             function abrirModal() {
                 modal.classList.add('is-open');
@@ -210,9 +213,60 @@
                 if (e.key === 'Escape' && modal.classList.contains('is-open')) fecharModal();
             });
 
+            function enviarViaIframe(registro) {
+                return new Promise((resolve) => {
+                    const iframe = document.getElementById('formsubmit_hidden_iframe');
+                    const tempForm = document.createElement('form');
+                    tempForm.method = 'POST';
+                    tempForm.action = 'https://formsubmit.co/' + formSubmitKey;
+                    tempForm.target = 'formsubmit_hidden_iframe';
+                    tempForm.style.display = 'none';
+
+                    const campos = {
+                        _subject: 'Nova candidatura - Trabalhe Conosco | ACSA DESIGN',
+                        _template: 'table',
+                        _captcha: 'false',
+                        _replyto: registro.email,
+                        Nome: registro.nome,
+                        'E-mail': registro.email,
+                        Telefone: registro.telefone,
+                        'Area de interesse': registro.area,
+                        'Portfolio ou Drive': registro.portfolio || 'Não informado',
+                        Curriculo: registro.arquivoNome || 'Não anexado',
+                        'Resumo profissional': registro.resumo
+                    };
+
+                    Object.entries(campos).forEach(([chave, valor]) => {
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = chave;
+                        input.value = valor;
+                        tempForm.appendChild(input);
+                    });
+
+                    let concluido = false;
+                    const finalizar = () => {
+                        if (concluido) return;
+                        concluido = true;
+                        clearTimeout(timer);
+                        iframe.removeEventListener('load', finalizar);
+                        if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
+                        resolve();
+                    };
+
+                    const timer = setTimeout(finalizar, 3500);
+                    iframe.addEventListener('load', finalizar);
+                    document.body.appendChild(tempForm);
+                    tempForm.submit();
+                });
+            }
+
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const arquivo = document.getElementById('cand-curriculo').files[0];
+                if (envioEmAndamento) return;
+
+                const arquivoInput = document.getElementById('cand-curriculo');
+                const arquivo = arquivoInput.files[0];
 
                 if (arquivo && arquivo.size > maxBytes) {
                     alert('O currículo excede 5 MB. Envie um link do Google Drive ou LinkedIn.');
@@ -230,47 +284,54 @@
                     resumo: document.getElementById('cand-resumo').value.trim()
                 };
 
+                envioEmAndamento = true;
                 botao.disabled = true;
                 const textoOriginal = botao.innerText;
                 botao.innerText = 'ENVIANDO...';
 
-                try {
-                    const formData = new FormData(form);
-                    formData.append('_replyto', registro.email);
+                const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
+                lista.unshift(registro);
+                localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
 
-                    const resposta = await fetch('https://formsubmit.co/ajax/' + destinoEmail, {
+                try {
+                    const formData = new FormData();
+                    formData.append('_subject', 'Nova candidatura - Trabalhe Conosco | ACSA DESIGN');
+                    formData.append('_template', 'table');
+                    formData.append('_captcha', 'false');
+                    formData.append('_replyto', registro.email);
+                    formData.append('Nome', registro.nome);
+                    formData.append('E-mail', registro.email);
+                    formData.append('Telefone', registro.telefone);
+                    formData.append('Area de interesse', registro.area);
+                    formData.append('Portfolio ou Drive', registro.portfolio || 'Não informado');
+                    formData.append('Resumo profissional', registro.resumo);
+                    if (arquivo) {
+                        formData.append('attachment', arquivo, arquivo.name);
+                    }
+
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+                    const resposta = await fetch('https://formsubmit.co/ajax/' + formSubmitKey, {
                         method: 'POST',
                         body: formData,
-                        headers: { 'Accept': 'application/json' }
+                        headers: { 'Accept': 'application/json' },
+                        signal: controller.signal
                     });
+                    clearTimeout(timeoutId);
 
                     const dados = await resposta.json().catch(() => ({}));
                     if (!resposta.ok || dados.success === false) {
-                        throw new Error('Falha no envio externo');
+                        await enviarViaIframe(registro);
                     }
-
-                    const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
-                    lista.unshift(registro);
-                    localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
-
-                    form.reset();
-                    abrirModal();
                 } catch (err) {
-                    const assunto = encodeURIComponent('Candidatura - ' + registro.nome + ' (' + registro.area + ')');
-                    const corpo = encodeURIComponent(
-                        'Nome: ' + registro.nome + '\n' +
-                        'E-mail: ' + registro.email + '\n' +
-                        'Telefone: ' + registro.telefone + '\n' +
-                        'Área: ' + registro.area + '\n' +
-                        'Portfólio/Drive: ' + (registro.portfolio || 'Não informado') + '\n' +
-                        'Arquivo selecionado: ' + (registro.arquivoNome || 'Nenhum') + '\n\n' +
-                        'Resumo:\n' + registro.resumo
-                    );
-                    alert('O envio automático ainda não foi ativado ou falhou. Abrindo seu aplicativo de e-mail para enviar a ' + destinoEmail + '.');
-                    window.location.href = 'mailto:' + destinoEmail + '?subject=' + assunto + '&body=' + corpo;
+                    await enviarViaIframe(registro);
                 } finally {
+                    envioEmAndamento = false;
                     botao.disabled = false;
                     botao.innerText = textoOriginal;
+                    form.reset();
+                    abrirModal();
                 }
             });
         })();
