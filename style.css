@@ -3069,3 +3069,132 @@ body.dark-mode .historia-text p {
     font-size: 13px;
     padding: 6px 2px;
 }
+
+/* Editor Completo + Preview Ao Vivo do Detalhe do Produto */
+.editor-split-layout {
+    display: grid;
+    grid-template-columns: minmax(420px, 0.92fr) minmax(520px, 1.28fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.editor-preview-sticky {
+    position: sticky;
+    top: 24px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-gray);
+    padding: 18px;
+}
+
+.editor-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-gray);
+}
+
+.editor-preview-device-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.editor-device-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border-gray);
+    background: var(--bg-main);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.editor-device-btn.active {
+    background: var(--text-dark);
+    color: var(--text-light);
+    border-color: var(--text-dark);
+}
+
+.editor-preview-frame {
+    background: var(--bg-main);
+    border: 1px solid var(--border-gray);
+    padding: 20px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    transition: max-width 0.25s ease, margin 0.25s ease;
+}
+
+.editor-preview-frame.is-mobile {
+    max-width: 390px;
+    margin: 0 auto;
+    padding: 14px;
+}
+
+.preview-product-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.editor-preview-frame.is-mobile .preview-product-grid {
+    grid-template-columns: 1fr;
+}
+
+.preview-thumbs-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.preview-thumb-btn {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border: 1px solid var(--border-gray);
+    background: var(--bg-soft);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.preview-thumb-btn.active {
+    border-color: var(--accent-gold);
+}
+
+.preview-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-main-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-gray);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 1120px) {
+    .editor-split-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-preview-sticky {
+        position: static;
+    }
+}
