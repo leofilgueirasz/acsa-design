@@ -2761,3 +2761,9 @@ body.dark-mode .social-btn {
         transform: scale(1.35);
     }
 }
+
+/* Mantém o texto "PRONTA ENTREGA" preto no selo dourado */
+.promo-cat-badge.gold-alt span,
+body.dark-mode .promo-cat-badge.gold-alt span {
+    color: #1a1816 !important;
+}
