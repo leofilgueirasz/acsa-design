@@ -1004,12 +1004,20 @@ async function atualizarHeaderUsuario() {
 }
 
 document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('#header-auth-link, a[href="login.html"]');
     const menu = document.getElementById('acsa-account-dropdown');
-    const trigger = document.getElementById('header-auth-link') || document.querySelector('a[href="login.html"]');
-    if (menu && menu.classList.contains('open')) {
-        if (!menu.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
-            menu.classList.remove('open');
-        }
+
+    if (trigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!menu) renderAccountDropdownContent(getUsuarioLogado());
+        const menuAtual = document.getElementById('acsa-account-dropdown');
+        if (menuAtual) menuAtual.classList.toggle('open');
+        return;
+    }
+
+    if (menu && menu.classList.contains('open') && !menu.contains(e.target)) {
+        menu.classList.remove('open');
     }
 });
 
