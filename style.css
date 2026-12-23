@@ -2838,3 +2838,82 @@ body.dark-mode .historia-text p {
         order: initial;
     }
 }
+
+/* Menu mobile suspenso (evita empurrar o layout e ficar atrás do hero) */
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-gray, #d9d5ce);
+    color: var(--text-dark, #1a1816);
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    font-size: 20px;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobile-nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 16, 14, 0.45);
+    z-index: 990;
+}
+
+.mobile-nav-backdrop.open {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .header {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .header-content .nav-links {
+        display: none;
+        position: fixed;
+        top: var(--header-mobile-top, 104px);
+        left: 12px;
+        right: 12px;
+        z-index: 1005;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg-main, #ffffff);
+        border: 1px solid var(--border-gray, #dcd8d0);
+        border-radius: 6px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+        padding: 8px 0;
+        max-height: calc(100vh - 124px);
+        overflow-y: auto;
+    }
+
+    .header-content .nav-links.mobile-open {
+        display: flex;
+    }
+
+    .header-content .nav-links a {
+        padding: 14px 20px;
+        font-size: 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-gray, #ece9e2);
+        text-decoration: none;
+    }
+
+    .header-content .nav-links a:last-child {
+        border-bottom: none;
+    }
+
+    body.dark-mode .header-content .nav-links {
+        background: #171614;
+        border-color: #2e2b26;
+    }
+}
