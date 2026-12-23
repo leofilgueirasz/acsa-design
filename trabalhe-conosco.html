@@ -6,6 +6,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trabalhe Conosco | ACSA DESIGN</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .cand-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 15, 0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 9999;
+        }
+        .cand-modal-backdrop.is-open {
+            display: flex;
+        }
+        .cand-modal-card {
+            background: #ffffff;
+            color: #1a1a1a;
+            max-width: 440px;
+            width: 100%;
+            border-radius: 14px;
+            padding: 36px 28px 30px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+            border: 1px solid #e6dec8;
+        }
+        .cand-modal-check {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #d4af37;
+            color: #141414;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 64px;
+        }
+        .cand-modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+        .cand-modal-text {
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: #444444;
+            margin: 0 0 24px;
+        }
+        .cand-modal-btn {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #141414;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .cand-modal-btn:hover {
+            background: #2e2e2e;
+        }
+        body.dark-mode .cand-modal-card {
+            background: #181818;
+            color: #f3f3f3;
+            border-color: #3a3424;
+        }
+        body.dark-mode .cand-modal-text {
+            color: #cccccc;
+        }
+    </style>
 </head>
 <body>
     <div class="top-bar">PARCEIROS CADASTRADOS TÊM CONDIÇÕES EXCLUSIVAS EM PROJETOS | ENVIAMOS PARA TODO O BRASIL</div>
@@ -37,7 +108,7 @@
     <main class="legal-page-main">
         <div class="legal-card">
             <h2>Candidatura para Entrevista</h2>
-            <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/ajax/contato@acsadesign.com.br" method="POST" enctype="multipart/form-data">
+            <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/contato@acsadesign.com.br" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="_subject" value="Nova candidatura - Trabalhe Conosco | ACSA DESIGN">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
@@ -45,40 +116,48 @@
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-nome">Nome completo *</label>
-                        <input id="cand-nome" name="nome" type="text" required>
+                        <input id="cand-nome" name="Nome" type="text" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-email">E-mail *</label>
-                        <input id="cand-email" name="email" type="email" required>
+                        <input id="cand-email" name="E-mail" type="email" required>
                     </div>
                 </div>
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-telefone">WhatsApp / Telefone *</label>
-                        <input id="cand-telefone" name="telefone" type="tel" required>
+                        <input id="cand-telefone" name="Telefone" type="tel" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-area">Área de interesse *</label>
-                        <input id="cand-area" name="area" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
+                        <input id="cand-area" name="Area de interesse" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="cand-portfolio">LinkedIn, Portfólio ou Drive do Currículo</label>
-                    <input id="cand-portfolio" name="portfolio" type="url" placeholder="https://...">
+                    <input id="cand-portfolio" name="Portfolio ou Drive" type="url" placeholder="https://...">
                 </div>
                 <div class="form-group">
                     <label for="cand-curriculo">Anexar currículo (PDF, DOC ou DOCX)</label>
-                    <input id="cand-curriculo" name="curriculo" type="file" accept=".pdf,.doc,.docx">
+                    <input id="cand-curriculo" name="attachment" type="file" accept=".pdf,.doc,.docx">
                 </div>
                 <div class="form-group">
                     <label for="cand-resumo">Resumo profissional e disponibilidade *</label>
-                    <textarea id="cand-resumo" name="resumo" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
+                    <textarea id="cand-resumo" name="Resumo profissional" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
                 </div>
                 <button type="submit" id="btn-enviar-cand" class="btn-primary" style="border:none;cursor:pointer;">Enviar Candidatura</button>
-                <p id="cand-feedback" style="font-size:13px;color:var(--text-dark);" role="status" aria-live="polite"></p>
             </form>
         </div>
     </main>
+
+    <div id="modal-cand-sucesso" class="cand-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cand-titulo" aria-hidden="true">
+        <div class="cand-modal-card">
+            <div class="cand-modal-check" aria-hidden="true">&#10003;</div>
+            <h3 id="modal-cand-titulo" class="cand-modal-title">Candidatura registrada!</h3>
+            <p class="cand-modal-text">Se o seu perfil avançar, nossa equipe entrará em contato para agendar a entrevista.</p>
+            <button type="button" id="btn-fechar-modal-cand" class="cand-modal-btn">Fechar</button>
+        </div>
+    </div>
 
     <footer class="footer">
         <div class="container">
@@ -107,16 +186,36 @@
         (function () {
             const form = document.getElementById('form-trabalhe-conosco');
             const botao = document.getElementById('btn-enviar-cand');
-            const feedback = document.getElementById('cand-feedback');
-            const maxBytes = 5 * 1024 * 1024; // 5 MB
+            const modal = document.getElementById('modal-cand-sucesso');
+            const btnFechar = document.getElementById('btn-fechar-modal-cand');
+            const destinoEmail = 'contato@acsadesign.com.br';
+            const maxBytes = 5 * 1024 * 1024;
+
+            function abrirModal() {
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                btnFechar.focus();
+            }
+
+            function fecharModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            btnFechar.addEventListener('click', fecharModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) fecharModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) fecharModal();
+            });
 
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const arquivoInput = document.getElementById('cand-curriculo');
-                const arquivo = arquivoInput.files[0];
+                const arquivo = document.getElementById('cand-curriculo').files[0];
 
                 if (arquivo && arquivo.size > maxBytes) {
-                    feedback.innerText = 'O currículo excede o limite de 5 MB. Envie um link do Google Drive/LinkedIn ou reduza o arquivo.';
+                    alert('O currículo excede 5 MB. Envie um link do Google Drive ou LinkedIn.');
                     return;
                 }
 
@@ -131,20 +230,15 @@
                     resumo: document.getElementById('cand-resumo').value.trim()
                 };
 
-                const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
-                lista.unshift(registro);
-                localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
-
                 botao.disabled = true;
                 const textoOriginal = botao.innerText;
-                botao.innerText = 'Enviando...';
-                feedback.innerText = 'Enviando candidatura para contato@acsadesign.com.br...';
+                botao.innerText = 'ENVIANDO...';
 
                 try {
                     const formData = new FormData(form);
                     formData.append('_replyto', registro.email);
 
-                    const resposta = await fetch(form.action, {
+                    const resposta = await fetch('https://formsubmit.co/ajax/' + destinoEmail, {
                         method: 'POST',
                         body: formData,
                         headers: { 'Accept': 'application/json' }
@@ -152,13 +246,28 @@
 
                     const dados = await resposta.json().catch(() => ({}));
                     if (!resposta.ok || dados.success === false) {
-                        throw new Error('Falha no envio');
+                        throw new Error('Falha no envio externo');
                     }
 
-                    feedback.innerText = 'Candidatura enviada para contato@acsadesign.com.br! Se o seu perfil avançar, nossa equipe entrará em contato.';
+                    const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
+                    lista.unshift(registro);
+                    localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
+
                     form.reset();
+                    abrirModal();
                 } catch (err) {
-                    feedback.innerText = 'Não foi possível concluir o envio automático agora. Sua candidatura ficou salva localmente; tente novamente ou envie para contato@acsadesign.com.br.';
+                    const assunto = encodeURIComponent('Candidatura - ' + registro.nome + ' (' + registro.area + ')');
+                    const corpo = encodeURIComponent(
+                        'Nome: ' + registro.nome + '\n' +
+                        'E-mail: ' + registro.email + '\n' +
+                        'Telefone: ' + registro.telefone + '\n' +
+                        'Área: ' + registro.area + '\n' +
+                        'Portfólio/Drive: ' + (registro.portfolio || 'Não informado') + '\n' +
+                        'Arquivo selecionado: ' + (registro.arquivoNome || 'Nenhum') + '\n\n' +
+                        'Resumo:\n' + registro.resumo
+                    );
+                    alert('O envio automático ainda não foi ativado ou falhou. Abrindo seu aplicativo de e-mail para enviar a ' + destinoEmail + '.');
+                    window.location.href = 'mailto:' + destinoEmail + '?subject=' + assunto + '&body=' + corpo;
                 } finally {
                     botao.disabled = false;
                     botao.innerText = textoOriginal;
