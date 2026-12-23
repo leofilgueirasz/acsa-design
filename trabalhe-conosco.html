@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalhe Conosco | ACSA DESIGN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">PARCEIROS CADASTRADOS TÊM CONDIÇÕES EXCLUSIVAS EM PROJETOS | ENVIAMOS PARA TODO O BRASIL</div>
 
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav-links" id="main-nav">
+                <a href="index.html">Início</a>
+                <a href="home.html">Acsa Home</a>
+                <a href="baby.html">Acsa Baby</a>
+                <a href="marca.html">A Marca</a>
+                <a href="favoritos.html">Minhas Listas</a>
+            </nav>
+            <a href="index.html" class="brand-logo"><img src="logo-acsa.png" alt="ACSA DESIGN"></a>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
+                <a href="login.html" class="icon-btn" id="header-auth-link">Entrar</a>
+                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <span class="subtitle">CARREIRAS</span>
+        <h1>Trabalhe Conosco</h1>
+        <p>Envie seu currículo e suas informações para participar do nosso banco de talentos e entrevistas em Niterói/RJ ou remoto.</p>
+    </section>
+
+    <main class="legal-page-main">
+        <div class="legal-card">
+            <h2>Candidatura para Entrevista</h2>
+            <form id="form-trabalhe-conosco" class="auth-form">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="cand-nome">Nome completo *</label>
+                        <input id="cand-nome" type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cand-email">E-mail *</label>
+                        <input id="cand-email" type="email" required>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="cand-telefone">WhatsApp / Telefone *</label>
+                        <input id="cand-telefone" type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cand-area">Área de interesse *</label>
+                        <input id="cand-area" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cand-portfolio">LinkedIn, Portfólio ou Drive do Currículo</label>
+                    <input id="cand-portfolio" type="url" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="cand-curriculo">Anexar currículo (PDF, DOC ou DOCX)</label>
+                    <input id="cand-curriculo" type="file" accept=".pdf,.doc,.docx">
+                </div>
+                <div class="form-group">
+                    <label for="cand-resumo">Resumo profissional e disponibilidade *</label>
+                    <textarea id="cand-resumo" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Enviar Candidatura</button>
+                <p id="cand-feedback" style="font-size:13px;color:var(--text-dark);"></p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img"><img src="logo-acsa.png" alt="Acsa Design"></a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+                <div class="footer-social-center">
+                    <span class="subtitle">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('form-trabalhe-conosco').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const arquivo = document.getElementById('cand-curriculo').files[0];
+            const registro = {
+                data: new Date().toISOString(),
+                nome: document.getElementById('cand-nome').value.trim(),
+                email: document.getElementById('cand-email').value.trim(),
+                telefone: document.getElementById('cand-telefone').value.trim(),
+                area: document.getElementById('cand-area').value.trim(),
+                portfolio: document.getElementById('cand-portfolio').value.trim(),
+                arquivoNome: arquivo ? arquivo.name : null,
+                resumo: document.getElementById('cand-resumo').value.trim()
+            };
+            const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
+            lista.unshift(registro);
+            localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
+            document.getElementById('cand-feedback').innerText = 'Candidatura registrada! Se o seu perfil avançar, nossa equipe entrará em contato para agendar a entrevista.';
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
