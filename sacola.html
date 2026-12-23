@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Sacola | Acsa Design</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .bag-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: start;
+        }
+        .bag-item-row {
+            display: grid;
+            grid-template-columns: 88px 1fr auto auto;
+            gap: 18px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+        .bag-item-row:last-child {
+            border-bottom: none;
+        }
+        .bag-item-img {
+            width: 88px;
+            height: 88px;
+            object-fit: cover;
+            border: 1px solid var(--border-gray);
+            background: var(--bg-soft);
+        }
+        .bag-qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-gray);
+            background: var(--bg-main);
+        }
+        .bag-qty-control button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+        .bag-qty-control span {
+            min-width: 28px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .bag-remove-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 6px;
+            display: inline-block;
+        }
+        .bag-remove-btn:hover {
+            color: #b54b4b;
+        }
+        .bag-summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+        .bag-summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid var(--border-gray);
+            margin-bottom: 20px;
+        }
+        .bag-empty-box {
+            text-align: center;
+            padding: 56px 24px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-gray);
+        }
+        .btn-disabled {
+            opacity: 0.45;
+            cursor: not-allowed !important;
+            pointer-events: none;
+        }
+        @media (max-width: 850px) {
+            .bag-layout {
+                grid-template-columns: 1fr;
+            }
+            .bag-item-row {
+                grid-template-columns: 72px 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 • 5% OFF NO PIX</span>
+    </div>
+
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="home.html">Acsa Home</a>
+                <a href="baby.html">Acsa Baby</a>
+                <a href="marca.html">A Marca</a>
+                <a href="favoritos.html">Minhas Listas</a>
+            </nav>
+
+            <a href="index.html" class="brand-logo">
+                <img src="logo-acsa.png" alt="Acsa Design">
+            </a>
+
+            <div class="header-actions">
+                <a href="login.html" id="header-auth-link" class="icon-btn" style="text-decoration: none; white-space: nowrap;">Entrar</a>
+                <a href="sacola.html" class="icon-btn" aria-label="Sacola" title="Sacola" style="display: inline-flex; align-items: center; gap: 4px; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="cart-count" style="font-size: 12px; font-weight: 600;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 48px 24px 80px 24px;">
+        <div style="margin-bottom: 28px;">
+            <span class="subtitle">REVISÃO DO PEDIDO</span>
+            <h1 style="font-size: 28px;">Sua Sacola (<span id="sacola-qtd-titulo">0</span>)</h1>
+        </div>
+
+        <!-- Estado Vazio (exibido quando não há produtos) -->
+        <div id="sacola-vazia" class="bag-empty-box" style="display: none;">
+            <h2 style="font-size: 22px; margin-bottom: 8px;">Sua sacola está vazia</h2>
+            <p style="font-size: 14px; color: #777; margin-bottom: 24px;">
+                Você ainda não adicionou nenhum produto. Escolha uma peça das nossas coleções para continuar para o pagamento.
+            </p>
+            <a href="home.html" class="btn-primary">Explorar Coleções</a>
+        </div>
+
+        <!-- Lista de Produtos + Resumo (exibido quando há produtos) -->
+        <div id="sacola-conteudo" class="bag-layout" style="display: none;">
+            <div class="checkout-step-box">
+                <div id="sacola-lista-itens"></div>
+            </div>
+
+            <div class="checkout-step-box">
+                <span class="subtitle">RESUMO</span>
+                <h2 style="font-size: 20px; margin-bottom: 18px;">Total da Sacola</h2>
+
+                <div class="bag-summary-line">
+                    <span>Subtotal</span>
+                    <strong id="sacola-subtotal">R$ 0,00</strong>
+                </div>
+                <div class="bag-summary-line">
+                    <span>Frete</span>
+                    <span>Calculado no pagamento</span>
+                </div>
+
+                <div class="bag-summary-total">
+                    <span>Total</span>
+                    <span id="sacola-total">R$ 0,00</span>
+                </div>
+
+                <button type="button" id="btn-prosseguir-pagamento" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px; margin-bottom: 10px;" onclick="irParaPagamento()">
+                    Prosseguir para o Pagamento
+                </button>
+                <a href="home.html" class="btn-outline" style="width: 100%; text-align: center; display: block; margin-top: 0;">
+                    Continuar Comprando
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé Padronizado -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img">
+                        <img src="logo-acsa.png" alt="Acsa Design">
+                    </a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+
+                <div class="footer-social-center">
+                    <span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                    <div class="footer-legal-links">
+                        <a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
+                        <a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
+    <script>
+        function detectarChaveCarrinho() {
+            const candidatas = ['acsaCart', 'acsaCarrinho', 'cart', 'sacola', 'carrinho'];
+            for (const chave of candidatas) {
+                const raw = localStorage.getItem(chave);
+                if (raw) {
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) return chave;
+                    } catch (_) {}
+                }
+            }
+            return 'acsaCart';
+        }
+
+        function lerItensSacola() {
+            if (typeof cart !== 'undefined' && Array.isArray(cart)) return cart;
+            const chave = detectarChaveCarrinho();
+            try {
+                const dados = JSON.parse(localStorage.getItem(chave)) || [];
+                return Array.isArray(dados) ? dados : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function salvarItensSacola(itens) {
+            const chave = detectarChaveCarrinho();
+            localStorage.setItem(chave, JSON.stringify(itens));
+            if (typeof cart !== 'undefined') cart = itens;
+            if (typeof updateCartUI === 'function') updateCartUI();
+        }
+
+        function alterarQtdSacola(index, delta) {
+            const itens = lerItensSacola();
+            if (!itens[index]) return;
+            const novaQtd = (Number(itens[index].qty || itens[index].quantidade || 1)) + delta;
+            if (novaQtd <= 0) {
+                itens.splice(index, 1);
+            } else {
+                if ('qty' in itens[index]) itens[index].qty = novaQtd;
+                else itens[index].quantidade = novaQtd;
+            }
+            salvarItensSacola(itens);
+            renderizarSacola();
+        }
+
+        function removerItemSacola(index) {
+            const itens = lerItensSacola();
+            itens.splice(index, 1);
+            salvarItensSacola(itens);
+            renderizarSacola();
+        }
+
+        function formatarBRL(valor) {
+            return 'R$ ' + Number(valor || 0).toFixed(2).replace('.', ',');
+        }
+
+        function renderizarSacola() {
+            const itens = lerItensSacola();
+            const totalUnidades = itens.reduce((acc, item) => acc + Number(item.qty || item.quantidade || 1), 0);
+
+            document.getElementById('sacola-qtd-titulo').innerText = totalUnidades;
+            const badgeHeader = document.getElementById('cart-count');
+            if (badgeHeader) badgeHeader.innerText = totalUnidades;
+
+            const boxVazia = document.getElementById('sacola-vazia');
+            const boxConteudo = document.getElementById('sacola-conteudo');
+            const btnPagar = document.getElementById('btn-prosseguir-pagamento');
+
+            if (itens.length === 0) {
+                boxVazia.style.display = 'block';
+                boxConteudo.style.display = 'none';
+                btnPagar.classList.add('btn-disabled');
+                return;
+            }
+
+            boxVazia.style.display = 'none';
+            boxConteudo.style.display = 'grid';
+            btnPagar.classList.remove('btn-disabled');
+
+            let subtotal = 0;
+            const lista = document.getElementById('sacola-lista-itens');
+
+            lista.innerHTML = itens.map((item, idx) => {
+                const nome = item.name || item.nome || 'Produto Acsa Design';
+                const img = item.image || item.imagem || 'img/papel-xadrez-marrom.webp';
+                const preco = Number(item.price || item.preco || 0);
+                const qtd = Number(item.qty || item.quantidade || 1);
+                const totalItem = preco * qtd;
+                subtotal += totalItem;
+
+                return `
+                    <div class="bag-item-row">
+                        <img src="${img}" alt="${nome}" class="bag-item-img">
+                        <div>
+                            <strong style="font-size: 14px; display: block; margin-bottom: 4px;">${nome}</strong>
+                            <span style="font-size: 12px; color: #777;">Unitário: ${formatarBRL(preco)}</span>
+                            <br>
+                            <button type="button" class="bag-remove-btn" onclick="removerItemSacola(${idx})">Remover</button>
+                        </div>
+                        <div class="bag-qty-control">
+                            <button type="button" onclick="alterarQtdSacola(${idx}, -1)" aria-label="Diminuir">-</button>
+                            <span>${qtd}</span>
+                            <button type="button" onclick="alterarQtdSacola(${idx}, 1)" aria-label="Aumentar">+</button>
+                        </div>
+                        <div style="text-align: right; min-width: 90px;">
+                            <strong style="font-size: 14px;">${formatarBRL(totalItem)}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('sacola-subtotal').innerText = formatarBRL(subtotal);
+            document.getElementById('sacola-total').innerText = formatarBRL(subtotal);
+        }
+
+        function irParaPagamento() {
+            const itens = lerItensSacola();
+            if (itens.length === 0) {
+                alert('Sua sacola está vazia. Adicione pelo menos um produto antes de ir para o pagamento.');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', renderizarSacola);
+    </script>
+</body>
+</html>
