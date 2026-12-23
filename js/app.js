@@ -1552,10 +1552,10 @@ function inicializarRodapeInstitucionalGlobal() {
                 <a href="programa-de-parceiros.html">Programa de Parceiros</a>
             </nav>
             <div class="acsa-footer-legal-copy">
-                Copyright 2023-2026. Acsa Design
+                Copyright 2013-2026. Acsa Design
             </div>
             <div class="acsa-footer-legal-address">
-                CNPJ n.&deg; xxxxxxxxxxxxxxx / Rua Ator Paulo Gustavo, n.&deg; 150 - Loja 111 - Serra Dourada Mall - Icara&iacute;, Niter&oacute;i/RJ - CEP 24230-062 - empresa do grupo Acsa Design.
+                CNPJ n.&deg; 18.454.487/0001-48 / Rua Ator Paulo Gustavo, n.&deg; 150 - Loja 111 - Serra Dourada Mall - Icara&iacute;, Niter&oacute;i/RJ - CEP 24230-062 - empresa do grupo Acsa Design.
             </div>
         </div>
     `;
