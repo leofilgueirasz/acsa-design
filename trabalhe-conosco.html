@@ -37,41 +37,45 @@
     <main class="legal-page-main">
         <div class="legal-card">
             <h2>Candidatura para Entrevista</h2>
-            <form id="form-trabalhe-conosco" class="auth-form">
+            <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/ajax/contato@acsadesign.com.br" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="_subject" value="Nova candidatura - Trabalhe Conosco | ACSA DESIGN">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-nome">Nome completo *</label>
-                        <input id="cand-nome" type="text" required>
+                        <input id="cand-nome" name="nome" type="text" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-email">E-mail *</label>
-                        <input id="cand-email" type="email" required>
+                        <input id="cand-email" name="email" type="email" required>
                     </div>
                 </div>
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-telefone">WhatsApp / Telefone *</label>
-                        <input id="cand-telefone" type="tel" required>
+                        <input id="cand-telefone" name="telefone" type="tel" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-area">Área de interesse *</label>
-                        <input id="cand-area" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
+                        <input id="cand-area" name="area" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="cand-portfolio">LinkedIn, Portfólio ou Drive do Currículo</label>
-                    <input id="cand-portfolio" type="url" placeholder="https://...">
+                    <input id="cand-portfolio" name="portfolio" type="url" placeholder="https://...">
                 </div>
                 <div class="form-group">
                     <label for="cand-curriculo">Anexar currículo (PDF, DOC ou DOCX)</label>
-                    <input id="cand-curriculo" type="file" accept=".pdf,.doc,.docx">
+                    <input id="cand-curriculo" name="curriculo" type="file" accept=".pdf,.doc,.docx">
                 </div>
                 <div class="form-group">
                     <label for="cand-resumo">Resumo profissional e disponibilidade *</label>
-                    <textarea id="cand-resumo" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
+                    <textarea id="cand-resumo" name="resumo" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
                 </div>
-                <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Enviar Candidatura</button>
-                <p id="cand-feedback" style="font-size:13px;color:var(--text-dark);"></p>
+                <button type="submit" id="btn-enviar-cand" class="btn-primary" style="border:none;cursor:pointer;">Enviar Candidatura</button>
+                <p id="cand-feedback" style="font-size:13px;color:var(--text-dark);" role="status" aria-live="polite"></p>
             </form>
         </div>
     </main>
@@ -100,25 +104,67 @@
 
     <script src="js/app.js"></script>
     <script>
-        document.getElementById('form-trabalhe-conosco').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const arquivo = document.getElementById('cand-curriculo').files[0];
-            const registro = {
-                data: new Date().toISOString(),
-                nome: document.getElementById('cand-nome').value.trim(),
-                email: document.getElementById('cand-email').value.trim(),
-                telefone: document.getElementById('cand-telefone').value.trim(),
-                area: document.getElementById('cand-area').value.trim(),
-                portfolio: document.getElementById('cand-portfolio').value.trim(),
-                arquivoNome: arquivo ? arquivo.name : null,
-                resumo: document.getElementById('cand-resumo').value.trim()
-            };
-            const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
-            lista.unshift(registro);
-            localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
-            document.getElementById('cand-feedback').innerText = 'Candidatura registrada! Se o seu perfil avançar, nossa equipe entrará em contato para agendar a entrevista.';
-            e.target.reset();
-        });
+        (function () {
+            const form = document.getElementById('form-trabalhe-conosco');
+            const botao = document.getElementById('btn-enviar-cand');
+            const feedback = document.getElementById('cand-feedback');
+            const maxBytes = 5 * 1024 * 1024; // 5 MB
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const arquivoInput = document.getElementById('cand-curriculo');
+                const arquivo = arquivoInput.files[0];
+
+                if (arquivo && arquivo.size > maxBytes) {
+                    feedback.innerText = 'O currículo excede o limite de 5 MB. Envie um link do Google Drive/LinkedIn ou reduza o arquivo.';
+                    return;
+                }
+
+                const registro = {
+                    data: new Date().toISOString(),
+                    nome: document.getElementById('cand-nome').value.trim(),
+                    email: document.getElementById('cand-email').value.trim(),
+                    telefone: document.getElementById('cand-telefone').value.trim(),
+                    area: document.getElementById('cand-area').value.trim(),
+                    portfolio: document.getElementById('cand-portfolio').value.trim(),
+                    arquivoNome: arquivo ? arquivo.name : null,
+                    resumo: document.getElementById('cand-resumo').value.trim()
+                };
+
+                const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
+                lista.unshift(registro);
+                localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
+
+                botao.disabled = true;
+                const textoOriginal = botao.innerText;
+                botao.innerText = 'Enviando...';
+                feedback.innerText = 'Enviando candidatura para contato@acsadesign.com.br...';
+
+                try {
+                    const formData = new FormData(form);
+                    formData.append('_replyto', registro.email);
+
+                    const resposta = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    const dados = await resposta.json().catch(() => ({}));
+                    if (!resposta.ok || dados.success === false) {
+                        throw new Error('Falha no envio');
+                    }
+
+                    feedback.innerText = 'Candidatura enviada para contato@acsadesign.com.br! Se o seu perfil avançar, nossa equipe entrará em contato.';
+                    form.reset();
+                } catch (err) {
+                    feedback.innerText = 'Não foi possível concluir o envio automático agora. Sua candidatura ficou salva localmente; tente novamente ou envie para contato@acsadesign.com.br.';
+                } finally {
+                    botao.disabled = false;
+                    botao.innerText = textoOriginal;
+                }
+            });
+        })();
     </script>
 </body>
 </html>
