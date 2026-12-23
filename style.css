@@ -2620,3 +2620,98 @@ html, body {
 .fav-new-list-form input:focus {
     border-color: var(--accent-gold);
 }
+
+/* ========================================================== */
+/* MODO ESCURO (DARK MODE) - ACSA DESIGN                      */
+/* ========================================================== */
+body.dark-mode {
+    --bg-main: #121212;
+    --bg-soft: #1a1a1a;
+    --text-dark: #f2f2f2;
+    --border-gray: #2e2e2e;
+    background-color: #121212;
+    color: #f2f2f2;
+}
+
+body.dark-mode .header,
+body.dark-mode .footer,
+body.dark-mode .cart-drawer,
+body.dark-mode .checkout-step-box,
+body.dark-mode .checkout-summary-box,
+body.dark-mode .review-modal-card {
+    background-color: #181818;
+    border-color: #2e2e2e;
+    color: #f2f2f2;
+}
+
+body.dark-mode .top-bar {
+    background-color: #0a0a0a;
+    color: #d4af37;
+    border-bottom: 1px solid #262626;
+}
+
+/* Mantém o logo visível no fundo escuro (inverte preto para branco) */
+body.dark-mode .brand-logo img,
+body.dark-mode .footer-logo-img img {
+    filter: brightness(0) invert(1);
+}
+
+/* Links, textos e inputs */
+body.dark-mode .nav-links a,
+body.dark-mode .icon-btn,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode strong {
+    color: #f2f2f2;
+}
+
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode span {
+    color: #d4d4d4;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #222222 !important;
+    color: #f2f2f2 !important;
+    border-color: #3a3a3a !important;
+}
+
+body.dark-mode .btn-outline {
+    color: #f2f2f2;
+    border-color: #555;
+    background-color: transparent;
+}
+
+body.dark-mode .btn-outline:hover {
+    border-color: var(--accent-gold, #D4AF37);
+    color: var(--accent-gold, #D4AF37);
+}
+
+body.dark-mode .social-btn {
+    background-color: #222222;
+    border-color: #3a3a3a;
+    color: #f2f2f2;
+}
+
+/* Botão de alternância Lua/Sol no cabeçalho */
+.theme-toggle-btn {
+    background: none;
+    border: 1px solid var(--border-gray, #ddd);
+    color: var(--text-dark, #1a1816);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+    border-color: var(--accent-gold, #D4AF37);
+    transform: scale(1.06);
+}
