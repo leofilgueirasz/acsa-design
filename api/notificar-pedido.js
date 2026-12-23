@@ -49,11 +49,13 @@ export default async function handler(req, res) {
                     </p>
                 </div>
                 <div style="background: #F9F9F9; padding: 18px; text-align: center; font-size: 11px; color: #888; border-top: 1px solid #CFCFCF;">
-                    Acsa Design • Home & Baby • São Gonçalo / Niterói - RJ<br>
+                    Acsa Design • Home & Baby • Niterói - RJ<br>
                     Dúvidas? Fale conosco pelo WhatsApp: (21) 97684-6510
                 </div>
             </div>
         `;
+
+        const remetente = process.env.RESEND_FROM_EMAIL || 'Acsa Design <contato@acsadesign.com.br>';
 
         const resposta = await fetch('https://api.resend.com/emails', {
             method: 'POST',
@@ -62,7 +64,7 @@ export default async function handler(req, res) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                from: 'Acsa Design <onboarding@resend.dev>',
+                from: remetente,
                 to: [pedido.email],
                 subject: assunto,
                 html: htmlEmail
