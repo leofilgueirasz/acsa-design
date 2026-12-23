@@ -1217,3 +1217,19 @@ body.dark-mode .decl-icon-list {
         font-size: 34px;
     }
 }
+
+.page-banner.banner-trabalhe-conosco {
+    position: relative;
+    background:
+        linear-gradient(rgba(18, 18, 18, 0.62), rgba(18, 18, 18, 0.62)),
+        url("img/banner-trabalhe-conosco.jpg") center / cover no-repeat;
+    color: #ffffff;
+}
+
+.page-banner.banner-trabalhe-conosco .subtitle {
+    color: #d4af37;
+}
+
+.page-banner.banner-trabalhe-conosco p {
+    color: #f3f1ec;
+}
