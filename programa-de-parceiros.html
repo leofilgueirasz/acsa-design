@@ -8,14 +8,14 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .parc-hero {
-    position: relative;
-    background:
-        linear-gradient(135deg, rgba(18, 18, 18, 0.84) 0%, rgba(30, 28, 22, 0.72) 100%),
-        url("img/banner-programa-parceiros.webp") center 20% / cover no-repeat;
-    color: #ffffff;
-    padding: 64px 20px;
-    border-bottom: 3px solid #d4af37;
-}
+            position: relative;
+            background:
+                linear-gradient(135deg, rgba(18, 18, 18, 0.84) 0%, rgba(30, 28, 22, 0.72) 100%),
+                url("img/banner-programa-parceiros.webp") center 20% / cover no-repeat;
+            color: #ffffff;
+            padding: 64px 20px;
+            border-bottom: 3px solid #d4af37;
+        }
         .parc-hero-inner {
             max-width: 1120px;
             margin: 0 auto;
@@ -174,47 +174,42 @@
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
         }
         .parc-role-top {
-    position: relative;
-    padding: 24px 20px;
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 2px solid #d4af37;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    overflow: hidden;
-}
-
-.parc-role-top::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(rgba(18, 18, 18, 0.72), rgba(18, 18, 18, 0.85));
-    z-index: 1;
-}
-
-.parc-role-top > * {
-    position: relative;
-    z-index: 2;
-}
-
-.card-arq-top {
-    background-image: url("img/card-arquitetos.webp");
-}
-
-.card-des-top {
-    background-image: url("img/card-designers.webp");
-}
-
-.card-con-top {
-    background-image: url("img/card-construtores.webp");
-}
-
-.card-ins-top {
-    background-image: url("img/card-instaladores.webp");
-}
+            position: relative;
+            padding: 24px 20px;
+            height: 75px;
+            color: #d4af37;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #d4af37;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+        .parc-role-top::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(18, 18, 18, 0.72), rgba(18, 18, 18, 0.85));
+            z-index: 1;
+        }
+        .parc-role-top > * {
+            position: relative;
+            z-index: 2;
+        }
+        .card-arq-top {
+            background-image: url("img/card-arquitetos.webp");
+        }
+        .card-des-top {
+            background-image: url("img/card-designers.webp");
+        }
+        .card-con-top {
+            background-image: url("img/card-construtores.webp");
+        }
+        .card-ins-top {
+            background-image: url("img/card-instaladores.webp");
         }
         .parc-role-tag {
             font-size: 10.5px;
@@ -448,7 +443,7 @@
 
         <div class="parc-roles-grid">
             <article class="parc-role-card">
-                <div class="parc-role-top">
+                <div class="parc-role-top card-arq-top">
                     <span>&#9635;</span>
                     <span class="parc-role-tag">Projetos</span>
                 </div>
@@ -459,7 +454,7 @@
             </article>
 
             <article class="parc-role-card">
-                <div class="parc-role-top">
+                <div class="parc-role-top card-des-top">
                     <span>&#10022;</span>
                     <span class="parc-role-tag">Interiores</span>
                 </div>
@@ -470,7 +465,7 @@
             </article>
 
             <article class="parc-role-card">
-                <div class="parc-role-top">
+                <div class="parc-role-top card-con-top">
                     <span>&#9650;</span>
                     <span class="parc-role-tag">Obras</span>
                 </div>
@@ -481,7 +476,7 @@
             </article>
 
             <article class="parc-role-card">
-                <div class="parc-role-top">
+                <div class="parc-role-top card-ins-top">
                     <span>&#9881;</span>
                     <span class="parc-role-tag">Execução</span>
                 </div>
