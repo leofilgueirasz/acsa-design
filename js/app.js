@@ -15,11 +15,7 @@ const produtosIniciais = [
         tipoVenda: "rolo",
         coberturaRolo: 4.3,
         imagemPrincipal: "img/papel-xadrez-marrom.webp",
-        imagens: [
-            "img/papel-xadrez-marrom.webp",
-            "img/papel-xadrez-marrom.webp",
-            "img/papel-xadrez-marrom.webp"
-        ],
+        imagens: ["img/papel-xadrez-marrom.webp", "img/papel-xadrez-marrom.webp", "img/papel-xadrez-marrom.webp"],
         descricao: "Um modelo importado que agrega estilo e sofisticação. A cola já está inclusa no valor do rolo. Indicado para ambientes residenciais e comerciais.",
         fichaTecnica: {
             "Coleção": "Biarritz",
@@ -43,11 +39,7 @@ const produtosIniciais = [
         tipoVenda: "rolo",
         coberturaRolo: 4.3,
         imagemPrincipal: "img/papel-cimento-queimado.webp",
-        imagens: [
-            "img/papel-cimento-queimado.webp",
-            "img/papel-cimento-queimado.webp",
-            "img/papel-cimento-queimado.webp"
-        ],
+        imagens: ["img/papel-cimento-queimado.webp", "img/papel-cimento-queimado.webp", "img/papel-cimento-queimado.webp"],
         descricao: "O efeito cimento queimado traz um visual industrial e contemporâneo. A cola já está inclusa no valor do rolo. Indicado para salas, lofts e ambientes comerciais.",
         fichaTecnica: {
             "Coleção": "Biarritz",
@@ -71,11 +63,7 @@ const produtosIniciais = [
         tipoVenda: "rolo",
         coberturaRolo: 4.3,
         imagemPrincipal: "img/papel-floral-verde.webp",
-        imagens: [
-            "img/papel-floral-verde.webp",
-            "img/papel-floral-verde.webp",
-            "img/papel-floral-verde.webp"
-        ],
+        imagens: ["img/papel-floral-verde.webp", "img/papel-floral-verde.webp", "img/papel-floral-verde.webp"],
         descricao: "O padrão floral traz leveza, natureza e delicadeza. A cola já está inclusa no valor do rolo. Indicado para quartos, salas e áreas de estar.",
         fichaTecnica: {
             "Coleção": "Valence",
@@ -99,11 +87,7 @@ const produtosIniciais = [
         tipoVenda: "rolo",
         coberturaRolo: 4.3,
         imagemPrincipal: "img/papel-damask-rosa.webp",
-        imagens: [
-            "img/papel-damask-rosa.webp",
-            "img/papel-damask-rosa.webp",
-            "img/papel-damask-rosa.webp"
-        ],
+        imagens: ["img/papel-damask-rosa.webp", "img/papel-damask-rosa.webp", "img/papel-damask-rosa.webp"],
         descricao: "O padrão arabesco damask traz sofisticação clássica e imponência. A cola já está inclusa no valor do rolo. Indicado para salas e ambientes sofisticados.",
         fichaTecnica: {
             "Coleção": "Valence",
@@ -127,11 +111,7 @@ const produtosIniciais = [
         tipoVenda: "caixa",
         coberturaRolo: 2.09,
         imagemPrincipal: "img/piso-carvalho.webp",
-        imagens: [
-            "img/piso-carvalho.webp",
-            "img/piso-carvalho.webp",
-            "img/piso-carvalho.webp"
-        ],
+        imagens: ["img/piso-carvalho.webp", "img/piso-carvalho.webp", "img/piso-carvalho.webp"],
         descricao: "Cobre o piso existente imitando tábuas de madeira natural no padrão Carvalho, com instalação rápida e limpa.",
         fichaTecnica: {
             "Material": "Vinílico",
@@ -153,11 +133,7 @@ const produtosIniciais = [
         tipoVenda: "caixa",
         coberturaRolo: 2.09,
         imagemPrincipal: "img/piso-demolicao.webp",
-        imagens: [
-            "img/piso-demolicao.webp",
-            "img/piso-demolicao.webp",
-            "img/piso-demolicao.webp"
-        ],
+        imagens: ["img/piso-demolicao.webp", "img/piso-demolicao.webp", "img/piso-demolicao.webp"],
         descricao: "Cobre o piso existente imitando tábuas de madeira de demolição, com instalação rápida e limpa.",
         fichaTecnica: {
             "Material": "Vinílico",
@@ -179,11 +155,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.464,
         imagemPrincipal: "img/ripado-interno-preto.webp",
-        imagens: [
-            "img/ripado-interno-preto.webp",
-            "img/ripado-interno-preto.webp",
-            "img/ripado-interno-preto.webp"
-        ],
+        imagens: ["img/ripado-interno-preto.webp", "img/ripado-interno-preto.webp", "img/ripado-interno-preto.webp"],
         descricao: "Transforma painel de TV, cabeceira e paredes internas com efeito ripado moderno.",
         fichaTecnica: {
             "Uso": "Interno (Painel de TV, cabeceiras e paredes)",
@@ -204,11 +176,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.224,
         imagemPrincipal: "img/ripado-interno-cedro.webp",
-        imagens: [
-            "img/ripado-interno-cedro.webp",
-            "img/ripado-interno-cedro.webp",
-            "img/ripado-interno-cedro.webp"
-        ],
+        imagens: ["img/ripado-interno-cedro.webp", "img/ripado-interno-cedro.webp", "img/ripado-interno-cedro.webp"],
         descricao: "Transforma painel de TV, cabeceira e paredes internas com efeito ripado moderno.",
         fichaTecnica: {
             "Uso": "Interno (Meia parede, cabeceiras e detalhes)",
@@ -229,11 +197,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.638,
         imagemPrincipal: "img/ripado-externo-preto.webp",
-        imagens: [
-            "img/ripado-externo-preto.webp",
-            "img/ripado-externo-preto.webp",
-            "img/ripado-externo-preto.webp"
-        ],
+        imagens: ["img/ripado-externo-preto.webp", "img/ripado-externo-preto.webp", "img/ripado-externo-preto.webp"],
         descricao: "Reveste fachadas, áreas gourmet, muros e varandas com resistência às intempéries.",
         fichaTecnica: {
             "Uso": "Externo (Fachadas, áreas gourmet, muros e varandas)",
@@ -254,11 +218,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.638,
         imagemPrincipal: "img/ripado-externo-marrom.webp",
-        imagens: [
-            "img/ripado-externo-marrom.webp",
-            "img/ripado-externo-marrom.webp",
-            "img/ripado-externo-marrom.webp"
-        ],
+        imagens: ["img/ripado-externo-marrom.webp", "img/ripado-externo-marrom.webp", "img/ripado-externo-marrom.webp"],
         descricao: "Reveste fachadas, áreas gourmet, muros e varandas com resistência às intempéries.",
         fichaTecnica: {
             "Uso": "Externo (Fachadas, áreas gourmet, muros e varandas)",
@@ -279,11 +239,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.24,
         imagemPrincipal: "img/jardim-palma.webp",
-        imagens: [
-            "img/jardim-palma.webp",
-            "img/jardim-palma.webp",
-            "img/jardim-palma.webp"
-        ],
+        imagens: ["img/jardim-palma.webp", "img/jardim-palma.webp", "img/jardim-palma.webp"],
         descricao: "Cria paredes verdes e muros ingleses em áreas internas e externas, sem rega.",
         fichaTecnica: {
             "Modelo": "Palma",
@@ -303,11 +259,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.24,
         imagemPrincipal: "img/jardim-lume.webp",
-        imagens: [
-            "img/jardim-lume.webp",
-            "img/jardim-lume.webp",
-            "img/jardim-lume.webp"
-        ],
+        imagens: ["img/jardim-lume.webp", "img/jardim-lume.webp", "img/jardim-lume.webp"],
         descricao: "Cria paredes verdes e muros ingleses em áreas internas e externas, sem rega.",
         fichaTecnica: {
             "Modelo": "Lume",
@@ -327,11 +279,7 @@ const produtosIniciais = [
         tipoVenda: "placa",
         coberturaRolo: 0.24,
         imagemPrincipal: "img/jardim-serena.webp",
-        imagens: [
-            "img/jardim-serena.webp",
-            "img/jardim-serena.webp",
-            "img/jardim-serena.webp"
-        ],
+        imagens: ["img/jardim-serena.webp", "img/jardim-serena.webp", "img/jardim-serena.webp"],
         descricao: "Cria paredes verdes e muros ingleses em áreas internas e externas, sem rega.",
         fichaTecnica: {
             "Modelo": "Serena",
@@ -340,7 +288,6 @@ const produtosIniciais = [
         },
         destaque: false
     },
-    // --- PRODUTOS LINHA ACSA BABY ---
     {
         id: "baby-nuvens-azul",
         nome: "Papel de Parede Vinílico Nuvens Suaves Azul Céu",
@@ -560,14 +507,9 @@ function abrirProduto(nome, categoria, preco, precoAntigo, precisaMetragem) {
         return;
     }
     const dados = {
-        nome: nome,
-        categoria: categoria,
-        subcategoria: "",
-        preco: preco,
-        precoAntigo: precoAntigo,
+        nome, categoria, subcategoria: "", preco, precoAntigo,
         tipoVenda: precisaMetragem ? "m2" : "unidade",
-        imagemPrincipal: "",
-        imagens: [],
+        imagemPrincipal: "", imagens: [],
         descricao: "Peça exclusiva com curadoria Acsa Design.",
         fichaTecnica: {}
     };
@@ -576,7 +518,7 @@ function abrirProduto(nome, categoria, preco, precoAntigo, precisaMetragem) {
 }
 
 // ==========================================
-// 4. CARDS, VITRINE E FILTROS DE CATEGORIA / SUBCATEGORIA
+// 4. CARDS, VITRINE E FILTROS
 // ==========================================
 const HEART_SVG = `
 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -690,25 +632,42 @@ function filtrarProdutosPagina(linhaDesejada, categoria, subcategoria) {
 }
 
 // ==========================================
-// 5. SACOLA (CARRINHO) GLOBAL PERSISTENTE
+// 5. SACOLA (CARRINHO) ISOLADA POR CONTA & ZERADA AO SAIR
 // ==========================================
+function getCartStorageKey(userOverride = null) {
+    const user = userOverride || getUsuarioLogado();
+    if (!user) return null;
+    const id = user.id || user.email || user.nome;
+    return id ? `acsaCart_${id}` : null;
+}
+
 function getCart() {
-    return JSON.parse(localStorage.getItem('acsaCart')) || [];
+    const key = getCartStorageKey();
+    if (!key) return [];
+    return JSON.parse(localStorage.getItem(key)) || [];
 }
 
 function saveCart(cart) {
-    localStorage.setItem('acsaCart', JSON.stringify(cart));
+    const key = getCartStorageKey();
+    if (!key) {
+        renderCartUI();
+        return;
+    }
+    localStorage.setItem(key, JSON.stringify(cart));
     renderCartUI();
 }
 
-function addItemToGlobalCart(nome, detalhe, precoTotal) {
+async function addItemToGlobalCart(nome, detalhe, precoTotal) {
+    const user = await obterUsuarioAtualSeguro();
+    if (!user) {
+        alert('Faça login na sua conta para adicionar produtos à sacola.');
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(currentPage);
+        return;
+    }
+
     const cart = getCart();
-    cart.push({
-        id: Date.now(),
-        nome: nome,
-        detalhe: detalhe,
-        preco: precoTotal
-    });
+    cart.push({ id: Date.now(), nome, detalhe, preco: precoTotal });
     saveCart(cart);
 
     const drawer = document.getElementById('cart-drawer');
@@ -733,13 +692,20 @@ function toggleCart() {
 }
 
 function renderCartUI() {
-    const cart = getCart();
+    const user = getUsuarioLogado();
+    const cart = user ? getCart() : [];
     const countEl = document.getElementById('cart-count');
-    if (countEl) countEl.innerText = cart.length;
+    if (countEl) countEl.innerText = user ? cart.length : 0;
 
     const itemsContainer = document.getElementById('cart-items');
     const subtotalEl = document.getElementById('cart-subtotal');
     if (!itemsContainer || !subtotalEl) return;
+
+    if (!user) {
+        itemsContainer.innerHTML = '<p class="empty-cart-msg" style="color: #888; font-size: 14px;">Entre na sua conta para usar a sacola.</p>';
+        subtotalEl.innerText = 'R$ 0,00';
+        return;
+    }
 
     if (cart.length === 0) {
         itemsContainer.innerHTML = '<p class="empty-cart-msg" style="color: #888; font-size: 14px;">Sua sacola está vazia.</p>';
@@ -781,7 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 6. CONTROLE DE ACESSO (SUPABASE AUTH) & PEDIDOS
+// 6. CONTROLE DE ACESSO (SUPABASE AUTH) & DROPDOWN SOCIAL
 // ==========================================
 function getSupabaseClientSeguro() {
     return window.supabaseClient || window._supabase || window.sb || null;
@@ -890,7 +856,78 @@ async function sairDaConta() {
         }
     }
     localStorage.removeItem('acsaUsuarioLogado');
-    window.location.href = 'login.html';
+    renderCartUI();
+    window.location.href = 'index.html';
+}
+
+async function loginSocialSupabase(provider) {
+    const client = getSupabaseClientSeguro();
+    if (!client || !client.auth || typeof client.auth.signInWithOAuth !== 'function') {
+        window.location.href = 'login.html';
+        return;
+    }
+    const redirectTo = window.location.origin + '/' + (window.location.pathname.split('/').pop() || 'index.html');
+    await client.auth.signInWithOAuth({ provider, options: { redirectTo } });
+}
+
+function toggleAccountDropdown(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const menu = document.getElementById('acsa-account-dropdown');
+    if (menu) menu.classList.toggle('open');
+}
+
+function renderAccountDropdownContent(user) {
+    let menu = document.getElementById('acsa-account-dropdown');
+    const trigger = document.getElementById('header-auth-link') || document.querySelector('a[href="login.html"]');
+    if (!trigger) return;
+
+    const wrap = trigger.parentElement;
+    if (wrap && getComputedStyle(wrap).position === 'static') {
+        wrap.style.position = 'relative';
+    }
+
+    if (!menu) {
+        menu = document.createElement('div');
+        menu.id = 'acsa-account-dropdown';
+        menu.className = 'acsa-account-dropdown';
+        (wrap || document.body).appendChild(menu);
+    }
+
+    if (!user) {
+        menu.innerHTML = `
+            <button type="button" class="acsa-oauth-btn google" onclick="loginSocialSupabase('google')">
+                <span>G</span> Iniciar sessão com o Google
+            </button>
+            <button type="button" class="acsa-oauth-btn facebook" onclick="loginSocialSupabase('facebook')">
+                <span>f</span> Iniciar sessão com o Facebook
+            </button>
+            <a href="login.html" class="acsa-login-cta">Entrar</a>
+            <div class="acsa-signup-note">
+                Cliente novo? <a href="login.html?mode=cadastro">Cadastre-se</a>
+            </div>
+        `;
+    } else {
+        const nomeExibicao = escaparHTML(user.nome || 'Cliente');
+        const painelLink = user.perfil === 'admin'
+            ? `<a href="admin.html" class="acsa-dropdown-link">Gestão do Site</a>`
+            : (user.perfil === 'vendedor' ? `<a href="vendedor.html" class="acsa-dropdown-link">Painel Vendedor</a>` : '');
+
+        menu.innerHTML = `
+            <div class="acsa-dropdown-header">
+                <strong>${nomeExibicao}</strong>
+                <button type="button" class="acsa-logout-inline" onclick="sairDaConta()">Sair</button>
+            </div>
+            <a href="minha-conta.html" class="acsa-dropdown-link">Meu perfil</a>
+            <a href="minha-conta.html#compras" class="acsa-dropdown-link">Minhas compras</a>
+            ${painelLink}
+        `;
+    }
+
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.onclick = toggleAccountDropdown;
 }
 
 function cadastrarUsuarioEquipe(dadosVendedor) {
@@ -898,7 +935,6 @@ function cadastrarUsuarioEquipe(dadosVendedor) {
     if (contasSalvas.some(u => u.email.toLowerCase() === dadosVendedor.email.toLowerCase().trim())) {
         return { erro: "Este e-mail já está cadastrado no sistema." };
     }
-
     const novo = {
         nome: dadosVendedor.nome.trim(),
         cpf: dadosVendedor.cpf.trim(),
@@ -906,7 +942,6 @@ function cadastrarUsuarioEquipe(dadosVendedor) {
         comissao: parseFloat(dadosVendedor.comissao) || 0,
         perfil: "vendedor"
     };
-
     contasSalvas.push(novo);
     localStorage.setItem('acsaContasExtras', JSON.stringify(contasSalvas));
     return novo;
@@ -938,7 +973,6 @@ function darBaixaEstoque(produtoId, quantidadeBaixar) {
     const catalogo = getCatalogo();
     const index = catalogo.findIndex(p => p.id === produtoId);
     if (index === -1) return;
-
     const estoqueAtual = Number(catalogo[index].estoque ?? 0);
     catalogo[index].estoque = Math.max(0, estoqueAtual - Number(quantidadeBaixar || 1));
     saveCatalogo(catalogo);
@@ -948,29 +982,36 @@ function atualizarEstoqueManual(produtoId, novoSaldo) {
     const catalogo = getCatalogo();
     const index = catalogo.findIndex(p => p.id === produtoId);
     if (index === -1) return;
-
     catalogo[index].estoque = Math.max(0, parseInt(novoSaldo) || 0);
     saveCatalogo(catalogo);
 }
 
 async function atualizarHeaderUsuario() {
     const user = await sincronizarSessaoSupabase();
-    const loginLinks = document.querySelectorAll('a[href="login.html"]');
+    const loginLinks = document.querySelectorAll('#header-auth-link, a[href="login.html"]');
 
     loginLinks.forEach(link => {
         if (user) {
             const primeiroNome = (user.nome || 'Cliente').split(' ')[0];
             link.innerText = `Olá, ${primeiroNome}`;
-            if (user.perfil === 'admin') {
-                link.href = 'admin.html';
-            } else if (user.perfil === 'vendedor') {
-                link.href = 'vendedor.html';
-            } else {
-                link.href = 'minha-conta.html';
-            }
+        } else {
+            link.innerText = 'Entrar';
         }
     });
+
+    renderAccountDropdownContent(user);
+    renderCartUI();
 }
+
+document.addEventListener('click', (e) => {
+    const menu = document.getElementById('acsa-account-dropdown');
+    const trigger = document.getElementById('header-auth-link') || document.querySelector('a[href="login.html"]');
+    if (menu && menu.classList.contains('open')) {
+        if (!menu.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
+            menu.classList.remove('open');
+        }
+    }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     const client = getSupabaseClientSeguro();
@@ -978,6 +1019,8 @@ document.addEventListener('DOMContentLoaded', () => {
         client.auth.onAuthStateChange(async (event) => {
             if (event === 'SIGNED_OUT') {
                 localStorage.removeItem('acsaUsuarioLogado');
+                renderCartUI();
+                await atualizarHeaderUsuario();
             } else {
                 await atualizarHeaderUsuario();
                 if (document.getElementById('favorites-page-root')) {
@@ -989,15 +1032,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 7. COTAÇÃO MULTI-TRANSPORTADORAS (ORIGEM: 24455-340)
+// 7. COTAÇÃO MULTI-TRANSPORTADORAS
 // ==========================================
 const CEP_ORIGEM_ACSA = "24455340";
 
 async function cotarFreteMultiTransportadoras(cepDestino, listaItens, subtotalValor = 0) {
     const cepLimpo = (cepDestino || '').replace(/\D/g, '');
-    if (cepLimpo.length !== 8) {
-        throw new Error('Digite um CEP válido com 8 números.');
-    }
+    if (cepLimpo.length !== 8) throw new Error('Digite um CEP válido com 8 números.');
 
     try {
         const resposta = await fetch('/api/frete', {
@@ -1005,165 +1046,53 @@ async function cotarFreteMultiTransportadoras(cepDestino, listaItens, subtotalVa
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ cepDestino: cepLimpo, produtos: listaItens, subtotal: subtotalValor })
         });
-
         if (resposta.ok) {
             const data = await resposta.json();
-            if (data.opcoes && data.opcoes.length > 0) {
-                return data.opcoes;
-            }
+            if (data.opcoes && data.opcoes.length > 0) return data.opcoes;
         }
-    } catch (e) {
-        // Segue para simulação local
-    }
+    } catch (_) {}
 
     const prefixo = parseInt(cepLimpo.substring(0, 2), 10);
-    let fatorDistancia = 1.0;
-    let prazoBase = 3;
-
-    if (prefixo >= 20 && prefixo <= 28) {
-        fatorDistancia = 0.85;
-        prazoBase = 2;
-    } else if (prefixo >= 1 && prefixo <= 39) {
-        fatorDistancia = 1.15;
-        prazoBase = 4;
-    } else if (prefixo >= 80 && prefixo <= 99) {
-        fatorDistancia = 1.45;
-        prazoBase = 6;
-    } else if (prefixo >= 70 && prefixo <= 79) {
-        fatorDistancia = 1.55;
-        prazoBase = 7;
-    } else {
-        fatorDistancia = 1.95;
-        prazoBase = 9;
-    }
+    let fatorDistancia = 1.0, prazoBase = 3;
+    if (prefixo >= 20 && prefixo <= 28) { fatorDistancia = 0.85; prazoBase = 2; }
+    else if (prefixo >= 1 && prefixo <= 39) { fatorDistancia = 1.15; prazoBase = 4; }
+    else if (prefixo >= 80 && prefixo <= 99) { fatorDistancia = 1.45; prazoBase = 6; }
+    else if (prefixo >= 70 && prefixo <= 79) { fatorDistancia = 1.55; prazoBase = 7; }
+    else { fatorDistancia = 1.95; prazoBase = 9; }
 
     const totalPecas = listaItens.reduce((acc, i) => acc + (Number(i.quantidade) || 1), 0);
     const adicionalPeso = Math.max(0, totalPecas - 1) * 4.50;
     const freteGratisAtivo = subtotalValor >= 299;
 
     return [
-        {
-            id: 'jadlog-package',
-            transportadora: 'Jadlog',
-            servico: '.Package',
-            preco: freteGratisAtivo ? 0 : Number(((21.90 * fatorDistancia) + adicionalPeso).toFixed(2)),
-            prazoDias: prazoBase + 1
-        },
-        {
-            id: 'correios-pac',
-            transportadora: 'Correios',
-            servico: 'PAC',
-            preco: freteGratisAtivo ? 0 : Number(((24.50 * fatorDistancia) + adicionalPeso).toFixed(2)),
-            prazoDias: prazoBase + 2
-        },
-        {
-            id: 'jet-standard',
-            transportadora: 'JeT Express',
-            servico: 'Standard',
-            preco: Number(((26.80 * fatorDistancia) + adicionalPeso).toFixed(2)),
-            prazoDias: prazoBase
-        },
-        {
-            id: 'correios-sedex',
-            transportadora: 'Correios',
-            servico: 'SEDEX',
-            preco: Number(((38.90 * fatorDistancia) + adicionalPeso * 1.4).toFixed(2)),
-            prazoDias: Math.max(1, prazoBase - 1)
-        }
+        { id: 'jadlog-package', transportadora: 'Jadlog', servico: '.Package', preco: freteGratisAtivo ? 0 : Number(((21.90 * fatorDistancia) + adicionalPeso).toFixed(2)), prazoDias: prazoBase + 1 },
+        { id: 'correios-pac', transportadora: 'Correios', servico: 'PAC', preco: freteGratisAtivo ? 0 : Number(((24.50 * fatorDistancia) + adicionalPeso).toFixed(2)), prazoDias: prazoBase + 2 },
+        { id: 'jet-standard', transportadora: 'JeT Express', servico: 'Standard', preco: Number(((26.80 * fatorDistancia) + adicionalPeso).toFixed(2)), prazoDias: prazoBase },
+        { id: 'correios-sedex', transportadora: 'Correios', servico: 'SEDEX', preco: Number(((38.90 * fatorDistancia) + adicionalPeso * 1.4).toFixed(2)), prazoDias: Math.max(1, prazoBase - 1) }
     ];
 }
 
 // ==========================================
-// 8. CARROSSEL ROTATIVO MULTI-ABA + BANNERS EDITÁVEIS (SUPABASE + LOCAL)
+// 8. CARROSSEL ROTATIVO MULTI-ABA + BANNERS EDITÁVEIS
 // ==========================================
 const HERO_BANNERS_STORAGE_KEY = 'acsaHeroBannersPorAba';
 
 const HERO_BANNERS_PADRAO = {
     inicio: [
-        {
-            img: 'img/banner-loja-1.jpg',
-            alt: 'Showroom Acsa Design',
-            tag: 'NOVAS COLEÇÕES 2027',
-            titulo: 'Design atemporal para cada detalhe do seu lar.',
-            descricao: 'Projetos, papéis de parede vinílicos, painéis ripados em WPC e revestimentos exclusivos com envio para todo o Brasil.',
-            btnPrimarioTexto: 'Explorar Catálogo',
-            btnPrimarioLink: 'home.html',
-            btnSecundarioTexto: 'Conhecer Showroom',
-            btnSecundarioLink: 'marca.html'
-        },
-        {
-            img: 'img/banner-loja-2.jpg',
-            alt: 'Coleções Acsa Home e Acsa Baby',
-            tag: 'HOME & BABY CONCEPT',
-            titulo: 'Dois universos criados para acolher e transformar.',
-            descricao: 'Do acabamento sofisticado da linha Acsa Home à suavidade lavável e atóxica da linha infantil Acsa Baby.',
-            btnPrimarioTexto: 'Linha Acsa Home',
-            btnPrimarioLink: 'home.html',
-            btnSecundarioTexto: 'Linha Acsa Baby',
-            btnSecundarioLink: 'baby.html'
-        },
-        {
-            img: 'img/banner-loja-3.jpg',
-            alt: 'Ambientes Planejados e Revestimentos Acsa Design',
-            tag: '5% OFF NO PIX • FRETE GRÁTIS ACIMA DE R$ 299',
-            titulo: 'Ambientes corporativos e residenciais sem obra.',
-            descricao: 'Painéis ripados, cortinas, persianas e papéis de parede de alto relevo com cálculo exato por parede.',
-            btnPrimarioTexto: 'Ver Ofertas e Ripados',
-            btnPrimarioLink: 'home.html',
-            btnSecundarioTexto: 'Área do Arquiteto (10% OFF)',
-            btnSecundarioLink: 'marca.html#programa-parceiros'
-        }
+        { img: 'img/banner-loja-1.jpg', alt: 'Showroom Acsa Design', tag: 'NOVAS COLEÇÕES 2027', titulo: 'Design atemporal para cada detalhe do seu lar.', descricao: 'Projetos, papéis de parede vinílicos, painéis ripados em WPC e revestimentos exclusivos com envio para todo o Brasil.', btnPrimarioTexto: 'Explorar Catálogo', btnPrimarioLink: 'home.html', btnSecundarioTexto: 'Conhecer Showroom', btnSecundarioLink: 'marca.html' },
+        { img: 'img/banner-loja-2.jpg', alt: 'Coleções Acsa Home e Acsa Baby', tag: 'HOME & BABY CONCEPT', titulo: 'Dois universos criados para acolher e transformar.', descricao: 'Do acabamento sofisticado da linha Acsa Home à suavidade lavável e atóxica da linha infantil Acsa Baby.', btnPrimarioTexto: 'Linha Acsa Home', btnPrimarioLink: 'home.html', btnSecundarioTexto: 'Linha Acsa Baby', btnSecundarioLink: 'baby.html' },
+        { img: 'img/banner-loja-3.jpg', alt: 'Ambientes Planejados e Revestimentos Acsa Design', tag: '5% OFF NO PIX • FRETE GRÁTIS ACIMA DE R$ 299', titulo: 'Ambientes corporativos e residenciais sem obra.', descricao: 'Painéis ripados, cortinas, persianas e papéis de parede de alto relevo com cálculo exato por parede.', btnPrimarioTexto: 'Ver Ofertas e Ripados', btnPrimarioLink: 'home.html', btnSecundarioTexto: 'Área do Arquiteto (10% OFF)', btnSecundarioLink: 'marca.html#programa-parceiros' }
     ],
-    home: [
-        {
-            img: 'img/banner-loja-1.jpg',
-            alt: 'Linha Acsa Home',
-            tag: 'ACSA HOME',
-            titulo: 'Sofisticação e resistência para salas e fachadas.',
-            descricao: 'Papéis de parede vinílicos, pisos autocolantes, painéis ripados WPC e jardins artificiais.',
-            btnPrimarioTexto: 'Ver Catálogo Home',
-            btnPrimarioLink: '#catalogo',
-            btnSecundarioTexto: 'Falar no WhatsApp',
-            btnSecundarioLink: 'https://wa.me/5521976846510'
-        }
-    ],
-    baby: [
-        {
-            img: 'img/banner-loja-2.jpg',
-            alt: 'Linha Acsa Baby',
-            tag: 'ACSA BABY',
-            titulo: 'Aconchego, segurança e estética para o quarto infantil.',
-            descricao: 'Revestimentos laváveis, atóxicos e composições suaves para acompanhar cada fase.',
-            btnPrimarioTexto: 'Ver Catálogo Baby',
-            btnPrimarioLink: '#catalogo',
-            btnSecundarioTexto: 'Minhas Listas',
-            btnSecundarioLink: 'favoritos.html'
-        }
-    ],
-    marca: [
-        {
-            img: 'img/banner-loja-3.jpg',
-            alt: 'A Marca Acsa Design',
-            tag: 'SHOWROOM & PARCERIAS',
-            titulo: 'Curadoria técnica e atendimento consultivo em Niterói.',
-            descricao: 'Conheça nossa história, equipe especializada e programa para arquitetos e designers.',
-            btnPrimarioTexto: 'Explorar Produtos',
-            btnPrimarioLink: 'home.html',
-            btnSecundarioTexto: 'Voltar ao Início',
-            btnSecundarioLink: 'index.html'
-        }
-    ]
+    home: [{ img: 'img/banner-loja-1.jpg', alt: 'Linha Acsa Home', tag: 'ACSA HOME', titulo: 'Sofisticação e resistência para salas e fachadas.', descricao: 'Papéis de parede vinílicos, pisos autocolantes, painéis ripados WPC e jardins artificiais.', btnPrimarioTexto: 'Ver Catálogo Home', btnPrimarioLink: '#catalogo', btnSecundarioTexto: 'Falar no WhatsApp', btnSecundarioLink: 'https://wa.me/5521976846510' }],
+    baby: [{ img: 'img/banner-loja-2.jpg', alt: 'Linha Acsa Baby', tag: 'ACSA BABY', titulo: 'Aconchego, segurança e estética para o quarto infantil.', descricao: 'Revestimentos laváveis, atóxicos e composições suaves para acompanhar cada fase.', btnPrimarioTexto: 'Ver Catálogo Baby', btnPrimarioLink: '#catalogo', btnSecundarioTexto: 'Minhas Listas', btnSecundarioLink: 'favoritos.html' }],
+    marca: [{ img: 'img/banner-loja-3.jpg', alt: 'A Marca Acsa Design', tag: 'SHOWROOM & PARCERIAS', titulo: 'Curadoria técnica e atendimento consultivo em Niterói.', descricao: 'Conheça nossa história, equipe especializada e programa para arquitetos e designers.', btnPrimarioTexto: 'Explorar Produtos', btnPrimarioLink: 'home.html', btnSecundarioTexto: 'Voltar ao Início', btnSecundarioLink: 'index.html' }]
 };
 
 let slideAtualIndex = 0;
 let intervaloCarrossel = null;
 
 function escaparHTML(texto) {
-    return String(texto || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    return String(texto || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function getHeroBannersLocal() {
@@ -1177,16 +1106,12 @@ function getHeroBannersLocal() {
             baby: Array.isArray(parsed.baby) && parsed.baby.length ? parsed.baby : HERO_BANNERS_PADRAO.baby,
             marca: Array.isArray(parsed.marca) && parsed.marca.length ? parsed.marca : HERO_BANNERS_PADRAO.marca
         };
-    } catch (_) {
-        return HERO_BANNERS_PADRAO;
-    }
+    } catch (_) { return HERO_BANNERS_PADRAO; }
 }
 
 function detectarAbaHeroAtual() {
     const carousel = document.getElementById('hero-carousel');
-    if (carousel && carousel.dataset.heroPage) {
-        return carousel.dataset.heroPage.toLowerCase();
-    }
+    if (carousel && carousel.dataset.heroPage) return carousel.dataset.heroPage.toLowerCase();
     const path = window.location.pathname.toLowerCase();
     if (path.includes('home.html')) return 'home';
     if (path.includes('baby.html')) return 'baby';
@@ -1201,37 +1126,13 @@ function renderHeroBannersAba(aba, slides) {
 
     track.innerHTML = slides.map((s, idx) => {
         const headingTag = idx === 0 ? 'h1' : 'h2';
-        const btnPrim = (s.btnPrimarioTexto && s.btnPrimarioLink)
-            ? `<a href="${escaparHTML(s.btnPrimarioLink)}" class="btn-primary">${escaparHTML(s.btnPrimarioTexto)}</a>`
-            : '';
-        const btnSec = (s.btnSecundarioTexto && s.btnSecundarioLink)
-            ? `<a href="${escaparHTML(s.btnSecundarioLink)}" class="hero-btn-light">${escaparHTML(s.btnSecundarioTexto)}</a>`
-            : '';
+        const btnPrim = (s.btnPrimarioTexto && s.btnPrimarioLink) ? `<a href="${escaparHTML(s.btnPrimarioLink)}" class="btn-primary">${escaparHTML(s.btnPrimarioTexto)}</a>` : '';
+        const btnSec = (s.btnSecundarioTexto && s.btnSecundarioLink) ? `<a href="${escaparHTML(s.btnSecundarioLink)}" class="hero-btn-light">${escaparHTML(s.btnSecundarioTexto)}</a>` : '';
         const temTexto = s.tag || s.titulo || s.descricao || btnPrim || btnSec;
-
-        return `
-            <div class="hero-slide">
-                <img src="${escaparHTML(s.img)}" alt="${escaparHTML(s.alt || `Banner ${aba} ${idx + 1}`)}">
-                ${temTexto ? `
-                    <div class="container">
-                        <div class="hero-slide-content">
-                            ${s.tag ? `<span class="hero-slide-tag">${escaparHTML(s.tag)}</span>` : ''}
-                            ${s.titulo ? `<${headingTag}>${escaparHTML(s.titulo)}</${headingTag}>` : ''}
-                            ${s.descricao ? `<p>${escaparHTML(s.descricao)}</p>` : ''}
-                            <div class="hero-slide-actions">${btnPrim}${btnSec}</div>
-                        </div>
-                    </div>
-                ` : ''}
-            </div>
-        `;
+        return `<div class="hero-slide"><img src="${escaparHTML(s.img)}" alt="${escaparHTML(s.alt || `Banner ${aba} ${idx + 1}`)}">${temTexto ? `<div class="container"><div class="hero-slide-content">${s.tag ? `<span class="hero-slide-tag">${escaparHTML(s.tag)}</span>` : ''}${s.titulo ? `<${headingTag}>${escaparHTML(s.titulo)}</${headingTag}>` : ''}${s.descricao ? `<p>${escaparHTML(s.descricao)}</p>` : ''}<div class="hero-slide-actions">${btnPrim}${btnSec}</div></div></div>` : ''}</div>`;
     }).join('');
 
-    if (dots) {
-        dots.innerHTML = slides.map((_, idx) => `
-            <button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="irParaSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
-        `).join('');
-    }
-
+    if (dots) dots.innerHTML = slides.map((_, idx) => `<button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="irParaSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`).join('');
     slideAtualIndex = 0;
     atualizarPosicaoCarrossel();
 }
@@ -1240,17 +1141,10 @@ async function carregarHeroBannersDoBanco() {
     const aba = detectarAbaHeroAtual();
     const mapaLocal = getHeroBannersLocal();
     renderHeroBannersAba(aba, mapaLocal[aba] || HERO_BANNERS_PADRAO.inicio);
-
     const client = getSupabaseClientSeguro();
     if (!client) return mapaLocal;
-
     try {
-        const { data, error } = await client
-            .from('configuracoes_site')
-            .select('valor')
-            .eq('chave', 'hero_banners')
-            .maybeSingle();
-
+        const { data, error } = await client.from('configuracoes_site').select('valor').eq('chave', 'hero_banners').maybeSingle();
         if (!error && data && data.valor && typeof data.valor === 'object') {
             const mesclado = {
                 inicio: Array.isArray(data.valor.inicio) && data.valor.inicio.length ? data.valor.inicio : mapaLocal.inicio,
@@ -1262,9 +1156,7 @@ async function carregarHeroBannersDoBanco() {
             renderHeroBannersAba(aba, mesclado[aba] || HERO_BANNERS_PADRAO.inicio);
             return mesclado;
         }
-    } catch (err) {
-        console.warn('Falha ao carregar banners do Supabase:', err);
-    }
+    } catch (_) {}
     return mapaLocal;
 }
 
@@ -1272,37 +1164,19 @@ async function salvarHeroBannersNoBanco(mapaCompleto) {
     const normalizado = {};
     ['inicio', 'home', 'baby', 'marca'].forEach(aba => {
         const lista = Array.isArray(mapaCompleto[aba]) ? mapaCompleto[aba] : [];
-        normalizado[aba] = lista
-            .map((s, idx) => ({
-                img: String(s.img || '').trim(),
-                alt: String(s.alt || `Banner ${aba} ${idx + 1}`).trim(),
-                tag: String(s.tag || '').trim(),
-                titulo: String(s.titulo || '').trim(),
-                descricao: String(s.descricao || '').trim(),
-                btnPrimarioTexto: String(s.btnPrimarioTexto || '').trim(),
-                btnPrimarioLink: String(s.btnPrimarioLink || '').trim(),
-                btnSecundarioTexto: String(s.btnSecundarioTexto || '').trim(),
-                btnSecundarioLink: String(s.btnSecundarioLink || '').trim()
-            }))
-            .filter(s => s.img.length > 0);
+        normalizado[aba] = lista.map((s, idx) => ({
+            img: String(s.img || '').trim(), alt: String(s.alt || `Banner ${aba} ${idx + 1}`).trim(),
+            tag: String(s.tag || '').trim(), titulo: String(s.titulo || '').trim(),
+            descricao: String(s.descricao || '').trim(), btnPrimarioTexto: String(s.btnPrimarioTexto || '').trim(),
+            btnPrimarioLink: String(s.btnPrimarioLink || '').trim(), btnSecundarioTexto: String(s.btnSecundarioTexto || '').trim(),
+            btnSecundarioLink: String(s.btnSecundarioLink || '').trim()
+        })).filter(s => s.img.length > 0);
     });
-
-    if (normalizado.inicio.length === 0) {
-        normalizado.inicio = HERO_BANNERS_PADRAO.inicio;
-    }
-
+    if (normalizado.inicio.length === 0) normalizado.inicio = HERO_BANNERS_PADRAO.inicio;
     localStorage.setItem(HERO_BANNERS_STORAGE_KEY, JSON.stringify(normalizado));
-
     const client = getSupabaseClientSeguro();
     if (!client) return { ok: true, localOnly: true };
-
-    const { error } = await client
-        .from('configuracoes_site')
-        .upsert(
-            { chave: 'hero_banners', valor: normalizado, atualizado_em: new Date().toISOString() },
-            { onConflict: 'chave' }
-        );
-
+    const { error } = await client.from('configuracoes_site').upsert({ chave: 'hero_banners', valor: normalizado, atualizado_em: new Date().toISOString() }, { onConflict: 'chave' });
     if (error) throw error;
     return { ok: true, localOnly: false };
 }
@@ -1311,7 +1185,6 @@ function atualizarPosicaoCarrossel() {
     const track = document.getElementById('hero-slides-track');
     const dots = document.querySelectorAll('#carousel-dots .carousel-dot');
     if (!track) return;
-
     track.style.transform = `translateX(-${slideAtualIndex * 100}%)`;
     dots.forEach((dot, idx) => dot.classList.toggle('active', idx === slideAtualIndex));
 }
@@ -1323,154 +1196,72 @@ function mudarSlide(direcao) {
     atualizarPosicaoCarrossel();
 }
 
-function irParaSlide(index) {
-    slideAtualIndex = index;
-    atualizarPosicaoCarrossel();
-}
-
-function iniciarCarrossel() {
-    if (!document.getElementById('hero-slides-track')) return;
-    clearInterval(intervaloCarrossel);
-    intervaloCarrossel = setInterval(() => mudarSlide(1), 5000);
-}
-
-function pausarCarrossel() {
-    clearInterval(intervaloCarrossel);
-}
+function irParaSlide(index) { slideAtualIndex = index; atualizarPosicaoCarrossel(); }
+function iniciarCarrossel() { if (!document.getElementById('hero-slides-track')) return; clearInterval(intervaloCarrossel); intervaloCarrossel = setInterval(() => mudarSlide(1), 5000); }
+function pausarCarrossel() { clearInterval(intervaloCarrossel); }
 
 function ativarSwipeCarrossel() {
     const carousel = document.getElementById('hero-carousel');
     if (!carousel) return;
-
     let touchStartX = 0;
-    let touchEndX = 0;
-
-    carousel.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-        pausarCarrossel();
-    }, { passive: true });
-
+    carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; pausarCarrossel(); }, { passive: true });
     carousel.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diferenca = touchStartX - touchEndX;
-        if (Math.abs(diferenca) > 45) {
-            mudarSlide(diferenca > 0 ? 1 : -1);
-        }
+        const diferenca = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diferenca) > 45) mudarSlide(diferenca > 0 ? 1 : -1);
         iniciarCarrossel();
     }, { passive: true });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    carregarHeroBannersDoBanco().finally(() => {
-        iniciarCarrossel();
-        ativarSwipeCarrossel();
-    });
-});
+document.addEventListener('DOMContentLoaded', () => { carregarHeroBannersDoBanco().finally(() => { iniciarCarrossel(); ativarSwipeCarrossel(); }); });
 
 // ==========================================
-// 9. BOTÃO FLUTUANTE WHATSAPP CONSULTIVO (GLOBAL)
+// 9. BOTÃO FLUTUANTE WHATSAPP CONSULTIVO
 // ==========================================
 function inicializarBotaoWhatsApp() {
     const paginaAtual = window.location.pathname.toLowerCase();
-    if (paginaAtual.includes('admin.html') || paginaAtual.includes('vendedor.html')) return;
-    if (document.getElementById('acsa-whatsapp-float')) return;
-
+    if (paginaAtual.includes('admin.html') || paginaAtual.includes('vendedor.html') || document.getElementById('acsa-whatsapp-float')) return;
     const numeroWhatsApp = '5521976846510';
     let mensagem = 'Olá! Vim pelo site da Acsa Design e gostaria de tirar uma dúvida sobre revestimentos e medidas.';
-
     if (paginaAtual.includes('detalhe-produto.html')) {
         const prod = JSON.parse(localStorage.getItem('produtoSelecionado') || 'null');
-        if (prod && prod.nome) {
-            mensagem = `Olá! Estou vendo o produto "${prod.nome}" no site da Acsa Design e gostaria de ajuda com medidas/orçamento.`;
-        }
+        if (prod && prod.nome) mensagem = `Olá! Estou vendo o produto "${prod.nome}" no site da Acsa Design e gostaria de ajuda com medidas/orçamento.`;
     }
-
     const link = document.createElement('a');
     link.id = 'acsa-whatsapp-float';
     link.className = 'whatsapp-float-btn';
     link.href = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', 'Falar no WhatsApp com a Acsa Design');
-
-    link.innerHTML = `
-        <svg class="whatsapp-float-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.09 29.04l6.814-1.788A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.434a10.6 10.6 0 0 1-5.406-1.48l-.388-.23-4.044 1.06 1.08-3.942-.252-.404a10.58 10.58 0 0 1-1.624-5.638c0-5.864 4.772-10.634 10.634-10.634 2.84 0 5.51 1.106 7.518 3.116a10.56 10.56 0 0 1 3.116 7.518c0 5.864-4.77 10.634-10.634 10.634zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.214.32-.826 1.04-1.012 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.294-.214-.614-.374z"/>
-        </svg>
-        <span class="whatsapp-float-text">Consultoria WhatsApp</span>
-    `;
-
+    link.innerHTML = `<svg class="whatsapp-float-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.09 29.04l6.814-1.788A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.434a10.6 10.6 0 0 1-5.406-1.48l-.388-.23-4.044 1.06 1.08-3.942-.252-.404a10.58 10.58 0 0 1-1.624-5.638c0-5.864 4.772-10.634 10.634-10.634 2.84 0 5.51 1.106 7.518 3.116a10.56 10.56 0 0 1 3.116 7.518c0 5.864-4.77 10.634-10.634 10.634zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.214.32-.826 1.04-1.012 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.294-.214-.614-.374z"/></svg><span class="whatsapp-float-text">Consultoria WhatsApp</span>`;
     document.body.appendChild(link);
 }
-
 document.addEventListener('DOMContentLoaded', inicializarBotaoWhatsApp);
 
 // ==========================================
-// 10. MENU MOBILE AUTOMÁTICO (TODAS AS PÁGINAS)
+// 10. MENU MOBILE AUTOMÁTICO
 // ==========================================
 function inicializarMenuMobile() {
     const header = document.querySelector('.header');
     const headerContent = document.querySelector('.header-content');
     const navLinks = headerContent ? headerContent.querySelector('.nav-links') : null;
-    if (!header || !headerContent || !navLinks) return;
-    if (document.getElementById('acsa-mobile-menu-btn')) return;
+    if (!header || !headerContent || !navLinks || document.getElementById('acsa-mobile-menu-btn')) return;
 
     let backdrop = document.getElementById('acsa-mobile-nav-backdrop');
-    if (!backdrop) {
-        backdrop = document.createElement('div');
-        backdrop.id = 'acsa-mobile-nav-backdrop';
-        backdrop.className = 'mobile-nav-backdrop';
-        document.body.appendChild(backdrop);
-    }
+    if (!backdrop) { backdrop = document.createElement('div'); backdrop.id = 'acsa-mobile-nav-backdrop'; backdrop.className = 'mobile-nav-backdrop'; document.body.appendChild(backdrop); }
 
     const btn = document.createElement('button');
-    btn.id = 'acsa-mobile-menu-btn';
-    btn.type = 'button';
-    btn.className = 'mobile-menu-btn';
-    btn.setAttribute('aria-label', 'Abrir menu de navegação');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '&#9776;';
-
-    const posicionarMenu = () => {
-        const rect = header.getBoundingClientRect();
-        const topPx = Math.max(64, Math.round(rect.bottom + 6));
-        document.documentElement.style.setProperty('--header-mobile-top', `${topPx}px`);
-    };
-
-    const fecharMenu = () => {
-        navLinks.classList.remove('mobile-open');
-        backdrop.classList.remove('open');
-        btn.innerHTML = '&#9776;';
-        btn.setAttribute('aria-expanded', 'false');
-    };
-
-    btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        posicionarMenu();
-        const aberto = navLinks.classList.toggle('mobile-open');
-        backdrop.classList.toggle('open', aberto);
-        btn.innerHTML = aberto ? '&times;' : '&#9776;';
-        btn.setAttribute('aria-expanded', String(aberto));
-    });
-
+    btn.id = 'acsa-mobile-menu-btn'; btn.type = 'button'; btn.className = 'mobile-menu-btn'; btn.innerHTML = '&#9776;';
+    const posicionarMenu = () => { document.documentElement.style.setProperty('--header-mobile-top', `${Math.max(64, Math.round(header.getBoundingClientRect().bottom + 6))}px`); };
+    const fecharMenu = () => { navLinks.classList.remove('mobile-open'); backdrop.classList.remove('open'); btn.innerHTML = '&#9776;'; };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); posicionarMenu(); const aberto = navLinks.classList.toggle('mobile-open'); backdrop.classList.toggle('open', aberto); btn.innerHTML = aberto ? '&times;' : '&#9776;'; });
     backdrop.addEventListener('click', fecharMenu);
-
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', fecharMenu);
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 900) fecharMenu();
-        else if (navLinks.classList.contains('mobile-open')) posicionarMenu();
-    });
-
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
     headerContent.insertBefore(btn, navLinks);
 }
-
 document.addEventListener('DOMContentLoaded', inicializarMenuMobile);
 
 // ==========================================
-// 11. CALCULADORA DE MÃO DE OBRA (EXCLUSIVA ADM & VENDEDOR)
+// 11. CALCULADORA DE MÃO DE OBRA (ADM & VENDEDOR)
 // ==========================================
 const TABELA_MAO_DE_OBRA_PADRAO = {
     papel_parede: { nome: 'Instalação de Papel de Parede', unidade: 'm²', valorUnit: 45.00, minimo: 180.00 },
@@ -1480,191 +1271,53 @@ const TABELA_MAO_DE_OBRA_PADRAO = {
     boiserie: { nome: 'Instalação de Moldura / Boiserie', unidade: 'm linear', valorUnit: 25.00, minimo: 150.00 }
 };
 
-function getTabelaMaoDeObra() {
-    const salva = JSON.parse(localStorage.getItem('acsaTabelaMaoDeObra'));
-    return salva ? { ...TABELA_MAO_DE_OBRA_PADRAO, ...salva } : TABELA_MAO_DE_OBRA_PADRAO;
-}
+function getTabelaMaoDeObra() { const salva = JSON.parse(localStorage.getItem('acsaTabelaMaoDeObra')); return salva ? { ...TABELA_MAO_DE_OBRA_PADRAO, ...salva } : TABELA_MAO_DE_OBRA_PADRAO; }
 
 function inicializarCalculadoraMaoDeObra() {
-    const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-    if (!user || (user.perfil !== 'admin' && user.perfil !== 'vendedor')) return;
-    if (document.getElementById('acsa-calc-mo-btn')) return;
-
+    const user = getUsuarioLogado();
+    if (!user || (user.perfil !== 'admin' && user.perfil !== 'vendedor') || document.getElementById('acsa-calc-mo-btn')) return;
     const btn = document.createElement('button');
-    btn.id = 'acsa-calc-mo-btn';
-    btn.type = 'button';
-    btn.innerHTML = '&#9874; Calculadora Mão de Obra';
-    btn.style.cssText = `
-        position: fixed; bottom: 22px; left: 22px; z-index: 995;
-        background: #1a1816; color: #E6C068; border: 1px solid #E6C068;
-        padding: 11px 18px; border-radius: 50px; font-family: inherit;
-        font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
-        cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    `;
+    btn.id = 'acsa-calc-mo-btn'; btn.type = 'button'; btn.innerHTML = '&#9874; Calculadora Mão de Obra';
+    btn.style.cssText = 'position:fixed;bottom:22px;left:22px;z-index:995;background:#1a1816;color:#E6C068;border:1px solid #E6C068;padding:11px 18px;border-radius:50px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;';
     btn.onclick = abrirModalMaoDeObra;
     document.body.appendChild(btn);
 
     const modal = document.createElement('div');
     modal.id = 'acsa-modal-mao-obra';
-    modal.style.cssText = `
-        position: fixed; inset: 0; background: rgba(18,16,14,0.6);
-        z-index: 1200; display: none; align-items: center; justify-content: center; padding: 16px;
-    `;
-
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(18,16,14,0.6);z-index:1200;display:none;align-items:center;justify-content:center;padding:16px;';
     const isAdminUser = user.perfil === 'admin';
-
-    modal.innerHTML = `
-        <div style="background: #FFFFFF; border: 1px solid #CFCFCF; max-width: 520px; width: 100%; padding: 28px; position: relative; max-height: 92vh; overflow-y: auto;">
-            <button type="button" onclick="fecharModalMaoDeObra()" style="position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: #777;">&times;</button>
-            <span class="subtitle">USO INTERNO • EQUIPE ACSA DESIGN</span>
-            <h2 style="font-size: 24px; margin-bottom: 6px;">Calculadora de Mão de Obra</h2>
-            <p style="font-size: 12px; color: #777; margin-bottom: 18px;">Simule o valor exato de instalação por metragem para passar ao cliente.</p>
-
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label>Tipo de Serviço *</label>
-                <select id="mo-servico-select" onchange="atualizarCamposMaoDeObra()" style="padding: 11px; border: 1px solid #CFCFCF; font-family: inherit; font-size: 13px; background: #FFF;">
-                    <option value="papel_parede">Instalação de Papel de Parede (por m²)</option>
-                    <option value="piso_vinilico">Instalação de Piso Vinílico (por m²)</option>
-                    <option value="jardim_artificial">Instalação de Jardim Artificial / Placas (por m²)</option>
-                    <option value="painel_ripado">Instalação de Painel Ripado WPC (por m²)</option>
-                    <option value="boiserie">Instalação de Moldura / Boiserie (metro linear)</option>
-                </select>
-            </div>
-
-            <div id="mo-medidas-area" class="form-row-2" style="margin-bottom: 12px;">
-                <div class="form-group">
-                    <label>Largura (m)</label>
-                    <input type="number" id="mo-largura" value="3.00" min="0.1" step="0.1" oninput="calcularMaoDeObraInterna()">
-                </div>
-                <div class="form-group">
-                    <label>Altura / Comprimento (m)</label>
-                    <input type="number" id="mo-altura" value="4.00" min="0.1" step="0.1" oninput="calcularMaoDeObraInterna()">
-                </div>
-            </div>
-
-            <div id="mo-medida-linear-box" class="form-group" style="display: none; margin-bottom: 12px;">
-                <label>Metragem Linear Total (m)</label>
-                <input type="number" id="mo-linear" value="10.00" min="0.5" step="0.5" oninput="calcularMaoDeObraInterna()">
-            </div>
-
-            <div class="form-row-2" style="margin-bottom: 16px;">
-                <div class="form-group">
-                    <label>Valor Base / m² ou m (R$)</label>
-                    <input type="number" id="mo-valor-unit" step="0.50" ${isAdminUser ? '' : 'readonly'} oninput="calcularMaoDeObraInterna()" style="${isAdminUser ? '' : 'background: #F4F4F4;'}">
-                </div>
-                <div class="form-group">
-                    <label>Taxa Mínima de Visita (R$)</label>
-                    <input type="number" id="mo-valor-minimo" step="1.00" ${isAdminUser ? '' : 'readonly'} oninput="calcularMaoDeObraInterna()" style="${isAdminUser ? '' : 'background: #F4F4F4;'}">
-                </div>
-            </div>
-
-            <div style="margin-bottom: 16px;">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
-                    <input type="checkbox" id="mo-adicional-altura" onchange="calcularMaoDeObraInterna()">
-                    Pé-direito duplo / andaime (+20% de complexidade)
-                </label>
-            </div>
-
-            <div id="mo-resultado-box" style="background: #F9F9F9; border: 1px solid #E6C068; padding: 18px; margin-bottom: 16px;"></div>
-
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn-primary" style="flex: 1; border: none; cursor: pointer; padding: 12px;" onclick="copiarOrcamentoMaoDeObra()">Copiar Resumo p/ WhatsApp</button>
-                ${isAdminUser ? `<button type="button" class="btn-outline" style="padding: 12px 14px; font-size: 11px;" onclick="salvarTabelaMaoDeObraADM()">Salvar Tabela Base</button>` : ''}
-            </div>
-        </div>
-    `;
-
+    modal.innerHTML = `<div style="background:#FFF;border:1px solid #CFCFCF;max-width:520px;width:100%;padding:28px;position:relative;"><button type="button" onclick="fecharModalMaoDeObra()" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:26px;cursor:pointer;">&times;</button><span class="subtitle">USO INTERNO</span><h2 style="font-size:24px;margin-bottom:14px;">Calculadora de Mão de Obra</h2><div class="form-group" style="margin-bottom:12px;"><label>Serviço</label><select id="mo-servico-select" onchange="atualizarCamposMaoDeObra()" style="padding:11px;border:1px solid #CFCFCF;"><option value="papel_parede">Papel de Parede (m²)</option><option value="piso_vinilico">Piso Vinílico (m²)</option><option value="jardim_artificial">Jardim Artificial (m²)</option><option value="painel_ripado">Painel Ripado WPC (m²)</option><option value="boiserie">Boiserie (m linear)</option></select></div><div id="mo-medidas-area" class="form-row-2" style="margin-bottom:12px;"><div class="form-group"><label>Largura (m)</label><input type="number" id="mo-largura" value="3" step="0.1" oninput="calcularMaoDeObraInterna()"></div><div class="form-group"><label>Altura (m)</label><input type="number" id="mo-altura" value="4" step="0.1" oninput="calcularMaoDeObraInterna()"></div></div><div id="mo-medida-linear-box" class="form-group" style="display:none;margin-bottom:12px;"><label>Metragem Linear (m)</label><input type="number" id="mo-linear" value="10" step="0.5" oninput="calcularMaoDeObraInterna()"></div><div class="form-row-2" style="margin-bottom:12px;"><div class="form-group"><label>Valor Base</label><input type="number" id="mo-valor-unit" step="0.5" ${isAdminUser ? '' : 'readonly'} oninput="calcularMaoDeObraInterna()"></div><div class="form-group"><label>Taxa Mínima</label><input type="number" id="mo-valor-minimo" step="1" ${isAdminUser ? '' : 'readonly'} oninput="calcularMaoDeObraInterna()"></div></div><label style="display:flex;gap:8px;font-size:12px;margin-bottom:12px;"><input type="checkbox" id="mo-adicional-altura" onchange="calcularMaoDeObraInterna()">Pé-direito duplo (+20%)</label><div id="mo-resultado-box" style="background:#F9F9F9;border:1px solid #E6C068;padding:14px;margin-bottom:14px;"></div><button type="button" class="btn-primary" style="width:100%;border:none;cursor:pointer;" onclick="copiarOrcamentoMaoDeObra()">Copiar Resumo p/ WhatsApp</button></div>`;
     document.body.appendChild(modal);
     atualizarCamposMaoDeObra();
 }
-
-function abrirModalMaoDeObra() {
-    const modal = document.getElementById('acsa-modal-mao-obra');
-    if (modal) {
-        modal.style.display = 'flex';
-        atualizarCamposMaoDeObra();
-    }
-}
-
-function fecharModalMaoDeObra() {
-    const modal = document.getElementById('acsa-modal-mao-obra');
-    if (modal) modal.style.display = 'none';
-}
-
+function abrirModalMaoDeObra() { const m = document.getElementById('acsa-modal-mao-obra'); if (m) { m.style.display = 'flex'; atualizarCamposMaoDeObra(); } }
+function fecharModalMaoDeObra() { const m = document.getElementById('acsa-modal-mao-obra'); if (m) m.style.display = 'none'; }
 function atualizarCamposMaoDeObra() {
     const tipo = document.getElementById('mo-servico-select').value;
-    const tabela = getTabelaMaoDeObra();
-    const item = tabela[tipo];
-
+    const item = getTabelaMaoDeObra()[tipo];
     document.getElementById('mo-medidas-area').style.display = (tipo === 'boiserie') ? 'none' : 'grid';
     document.getElementById('mo-medida-linear-box').style.display = (tipo === 'boiserie') ? 'block' : 'none';
-
     document.getElementById('mo-valor-unit').value = item.valorUnit.toFixed(2);
     document.getElementById('mo-valor-minimo').value = item.minimo.toFixed(2);
     calcularMaoDeObraInterna();
 }
-
 function calcularMaoDeObraInterna() {
     const tipo = document.getElementById('mo-servico-select').value;
-    const tabela = getTabelaMaoDeObra();
-    const item = tabela[tipo];
-
-    let metragem = 0;
-    if (tipo === 'boiserie') {
-        metragem = Math.max(0.1, parseFloat(document.getElementById('mo-linear').value) || 0);
-    } else {
-        const l = Math.max(0.1, parseFloat(document.getElementById('mo-largura').value) || 0);
-        const a = Math.max(0.1, parseFloat(document.getElementById('mo-altura').value) || 0);
-        metragem = l * a;
-    }
-
+    const item = getTabelaMaoDeObra()[tipo];
+    const metragem = tipo === 'boiserie' ? Math.max(0.1, parseFloat(document.getElementById('mo-linear').value) || 0) : Math.max(0.1, (parseFloat(document.getElementById('mo-largura').value) || 0) * (parseFloat(document.getElementById('mo-altura').value) || 0));
     const valorUnit = parseFloat(document.getElementById('mo-valor-unit').value) || 0;
     const valorMinimo = parseFloat(document.getElementById('mo-valor-minimo').value) || 0;
-    const extraAltura = document.getElementById('mo-adicional-altura').checked ? 1.20 : 1.00;
-
-    const bruto = metragem * valorUnit * extraAltura;
-    const finalCobrar = Math.max(valorMinimo, bruto);
-    const aplicouMinimo = bruto < valorMinimo;
-
+    const extraAltura = document.getElementById('mo-adicional-altura').checked ? 1.2 : 1;
+    const finalCobrar = Math.max(valorMinimo, metragem * valorUnit * extraAltura);
     const box = document.getElementById('mo-resultado-box');
-    box.dataset.resumoCopiar = `*Orçamento Mão de Obra — Acsa Design*\nServiço: ${item.nome}\nÁrea/Medida: ${metragem.toFixed(2).replace('.', ',')} ${item.unidade}\nValor da Instalação: *R$ ${finalCobrar.toFixed(2).replace('.', ',')}*`;
-
-    box.innerHTML = `
-        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
-            <span>Área / Medida Total:</span>
-            <strong>${metragem.toFixed(2).replace('.', ',')} ${item.unidade}</strong>
-        </div>
-        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
-            <span>Cálculo por metragem:</span>
-            <span>R$ ${bruto.toFixed(2).replace('.', ',')} ${aplicouMinimo ? '(ajustado p/ taxa mínima)' : ''}</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed #CFCFCF;">
-            <strong style="font-size: 14px;">Valor a Cobrar do Cliente:</strong>
-            <strong style="font-size: 22px; color: #1a1816;">R$ ${finalCobrar.toFixed(2).replace('.', ',')}</strong>
-        </div>
-    `;
+    box.dataset.resumoCopiar = `*Orçamento Mão de Obra — Acsa Design*\nServiço: ${item.nome}\nÁrea: ${metragem.toFixed(2)} ${item.unidade}\nTotal: *R$ ${finalCobrar.toFixed(2).replace('.', ',')}*`;
+    box.innerHTML = `<strong>Valor a Cobrar: R$ ${finalCobrar.toFixed(2).replace('.', ',')}</strong>`;
 }
-
-function copiarOrcamentoMaoDeObra() {
-    const texto = document.getElementById('mo-resultado-box')?.dataset?.resumoCopiar || '';
-    navigator.clipboard.writeText(texto).then(() => {
-        alert('Orçamento de mão de obra copiado! Cole direto no WhatsApp do cliente.');
-    });
-}
-
-function salvarTabelaMaoDeObraADM() {
-    const tipo = document.getElementById('mo-servico-select').value;
-    const tabela = getTabelaMaoDeObra();
-    tabela[tipo].valorUnit = parseFloat(document.getElementById('mo-valor-unit').value) || tabela[tipo].valorUnit;
-    tabela[tipo].minimo = parseFloat(document.getElementById('mo-valor-minimo').value) || tabela[tipo].minimo;
-    localStorage.setItem('acsaTabelaMaoDeObra', JSON.stringify(tabela));
-    alert('Valores base atualizados para toda a equipe!');
-}
-
+function copiarOrcamentoMaoDeObra() { navigator.clipboard.writeText(document.getElementById('mo-resultado-box')?.dataset?.resumoCopiar || '').then(() => alert('Copiado!')); }
 document.addEventListener('DOMContentLoaded', inicializarCalculadoraMaoDeObra);
 
 // ==========================================
-// 12. OFERTAS RELÂMPAGO COM CRONÔMETRO & ROTAÇÃO REAL
+// 12. OFERTAS RELÂMPAGO
 // ==========================================
 const CICLO_OFERTA_MS = 8 * 60 * 60 * 1000;
 let indiceLoteFlashAtual = -1;
@@ -1672,398 +1325,152 @@ let indiceLoteFlashAtual = -1;
 function renderOfertasRelampagoLote(indiceCiclo) {
     const grid = document.getElementById('flash-deals-grid');
     if (!grid) return;
-
     const catalogo = getCatalogo().filter(p => (p.imagemPrincipal || (p.imagens && p.imagens[0])));
     if (catalogo.length === 0) return;
-
-    const tamanhoLote = 4;
-    const totalLotes = Math.max(1, Math.ceil(catalogo.length / tamanhoLote));
-    const loteIndex = indiceCiclo % totalLotes;
-
-    const selecionados = [];
-    for (let i = 0; i < Math.min(tamanhoLote, catalogo.length); i++) {
-        const pos = (loteIndex * tamanhoLote + i) % catalogo.length;
-        selecionados.push(catalogo[pos]);
-    }
-
+    const loteIndex = indiceCiclo % Math.max(1, Math.ceil(catalogo.length / 4));
     const descontosCiclo = [15, 20, 18, 25];
-
+    const selecionados = [0, 1, 2, 3].map(i => catalogo[(loteIndex * 4 + i) % catalogo.length]);
     grid.innerHTML = selecionados.map((p, idx) => {
         const percOff = descontosCiclo[idx % descontosCiclo.length];
         const precoBase = Number(p.preco);
         const precoPromo = Number((precoBase * (1 - percOff / 100)).toFixed(2));
         const imgUrl = p.imagemPrincipal || p.imagens[0];
         const favoritado = isProductFavorited(p.id);
-
-        return `
-            <article class="flash-card" data-id="${p.id}">
-                <div class="flash-card-img" onclick="abrirProdutoPorId('${p.id}')">
-                    <button type="button" class="fav-card-btn ${favoritado ? 'active' : ''}" data-fav-id="${p.id}" onclick="toggleFavorite(event, '${p.id}')" title="Salvar nos Favoritos">
-                        ${HEART_SVG}
-                    </button>
-                    <img src="${imgUrl}" alt="${p.nome}">
-                </div>
-                <div class="flash-tag-bar">
-                    <span>OFERTA</span>
-                    <span>-${percOff}%</span>
-                </div>
-                <div class="flash-card-body">
-                    <h3>${p.nome}</h3>
-                    <span class="flash-old-price">R$ ${precoBase.toFixed(2).replace('.', ',')}</span>
-                    <span class="flash-new-price">R$ ${precoPromo.toFixed(2).replace('.', ',')}</span>
-                    <button type="button" class="flash-buy-btn" onclick="addItemToGlobalCart('${p.nome.replace(/'/g, "\\'")} (Oferta Relâmpago -${percOff}%)', '1 un. promocional', ${precoPromo})">
-                        Adicionar à Sacola
-                    </button>
-                </div>
-            </article>
-        `;
+        return `<article class="flash-card" data-id="${p.id}"><div class="flash-card-img" onclick="abrirProdutoPorId('${p.id}')"><button type="button" class="fav-card-btn ${favoritado ? 'active' : ''}" data-fav-id="${p.id}" onclick="toggleFavorite(event, '${p.id}')">${HEART_SVG}</button><img src="${imgUrl}" alt="${p.nome}"></div><div class="flash-tag-bar"><span>OFERTA</span><span>-${percOff}%</span></div><div class="flash-card-body"><h3>${p.nome}</h3><span class="flash-old-price">R$ ${precoBase.toFixed(2).replace('.', ',')}</span><span class="flash-new-price">R$ ${precoPromo.toFixed(2).replace('.', ',')}</span><button type="button" class="flash-buy-btn" onclick="addItemToGlobalCart('${p.nome.replace(/'/g, "\\'")} (Oferta -${percOff}%)', '1 un. promocional', ${precoPromo})">Adicionar à Sacola</button></div></article>`;
     }).join('');
 }
 
 function iniciarCronometroOfertasRelampago() {
-    const hEl = document.getElementById('flash-hours');
-    const mEl = document.getElementById('flash-minutes');
-    const sEl = document.getElementById('flash-seconds');
+    const hEl = document.getElementById('flash-hours'), mEl = document.getElementById('flash-minutes'), sEl = document.getElementById('flash-seconds');
     if (!hEl || !mEl || !sEl) return;
-
     function atualizarRelogio() {
-        const agora = Date.now();
-        const indiceCiclo = Math.floor(agora / CICLO_OFERTA_MS);
-        const restanteMs = CICLO_OFERTA_MS - (agora % CICLO_OFERTA_MS);
-
-        if (indiceCiclo !== indiceLoteFlashAtual) {
-            indiceLoteFlashAtual = indiceCiclo;
-            renderOfertasRelampagoLote(indiceCiclo);
-        }
-
+        const agora = Date.now(), indiceCiclo = Math.floor(agora / CICLO_OFERTA_MS), restanteMs = CICLO_OFERTA_MS - (agora % CICLO_OFERTA_MS);
+        if (indiceCiclo !== indiceLoteFlashAtual) { indiceLoteFlashAtual = indiceCiclo; renderOfertasRelampagoLote(indiceCiclo); }
         const totalSegundos = Math.floor(restanteMs / 1000);
-        const horas = Math.floor(totalSegundos / 3600);
-        const minutos = Math.floor((totalSegundos % 3600) / 60);
-        const segundos = totalSegundos % 60;
-
-        hEl.innerText = String(horas).padStart(2, '0');
-        mEl.innerText = String(minutos).padStart(2, '0');
-        sEl.innerText = String(segundos).padStart(2, '0');
+        hEl.innerText = String(Math.floor(totalSegundos / 3600)).padStart(2, '0');
+        mEl.innerText = String(Math.floor((totalSegundos % 3600) / 60)).padStart(2, '0');
+        sEl.innerText = String(totalSegundos % 60).padStart(2, '0');
     }
-
     atualizarRelogio();
     setInterval(atualizarRelogio, 1000);
 }
-
 document.addEventListener('DOMContentLoaded', iniciarCronometroOfertasRelampago);
 
 // ==========================================
-// 13. SISTEMA DE FAVORITOS & MINHAS LISTAS (COM LOGIN)
+// 13. FAVORITOS & MINHAS LISTAS
 // ==========================================
-function getFavoritesStorageKey(user) {
-    if (!user) return null;
-    return 'acsa_favorites_' + (user.email || user.id || user.nome || 'cliente');
-}
-
+function getFavoritesStorageKey(user) { return user ? 'acsa_favorites_' + (user.email || user.id || user.nome || 'cliente') : null; }
 function getUserFavoritesData(userOverride = null) {
     const user = userOverride || getUsuarioLogado();
     if (!user) return { activeList: 'Meus Favoritos', lists: { 'Meus Favoritos': [] } };
-    const key = getFavoritesStorageKey(user);
-    const saved = JSON.parse(localStorage.getItem(key) || 'null');
-    if (!saved || !saved.lists) {
-        return { activeList: 'Meus Favoritos', lists: { 'Meus Favoritos': [] } };
-    }
-    return saved;
+    return JSON.parse(localStorage.getItem(getFavoritesStorageKey(user)) || 'null') || { activeList: 'Meus Favoritos', lists: { 'Meus Favoritos': [] } };
 }
-
 function saveUserFavoritesData(data, userOverride = null) {
     const user = userOverride || getUsuarioLogado();
-    if (!user) return;
-    const key = getFavoritesStorageKey(user);
-    localStorage.setItem(key, JSON.stringify(data));
+    if (user) localStorage.setItem(getFavoritesStorageKey(user), JSON.stringify(data));
 }
-
 function isProductFavorited(productId) {
     const user = getUsuarioLogado();
     if (!user) return false;
-    const data = getUserFavoritesData(user);
-    return Object.values(data.lists).some(arr => arr.includes(String(productId)));
+    return Object.values(getUserFavoritesData(user).lists).some(arr => arr.includes(String(productId)));
 }
-
 async function toggleFavorite(event, productId) {
-    if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
-
+    if (event) { event.preventDefault(); event.stopPropagation(); }
     const user = await obterUsuarioAtualSeguro();
-    if (!user) {
-        alert('Faça login ou cadastre-se para salvar produtos em suas Listas de Favoritos.');
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        window.location.href = 'login.html?redirect=' + encodeURIComponent(currentPage);
-        return;
-    }
-
-    const idStr = String(productId);
-    const data = getUserFavoritesData(user);
-    const targetList = data.activeList || 'Meus Favoritos';
+    if (!user) { alert('Faça login para salvar favoritos.'); window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname.split('/').pop() || 'index.html'); return; }
+    const idStr = String(productId), data = getUserFavoritesData(user), targetList = data.activeList || 'Meus Favoritos';
     if (!data.lists[targetList]) data.lists[targetList] = [];
-
     let removed = false;
-    Object.keys(data.lists).forEach(listName => {
-        const idx = data.lists[listName].indexOf(idStr);
-        if (idx > -1) {
-            data.lists[listName].splice(idx, 1);
-            removed = true;
-        }
-    });
-
-    if (!removed) {
-        data.lists[targetList].push(idStr);
-    }
-
+    Object.keys(data.lists).forEach(k => { const idx = data.lists[k].indexOf(idStr); if (idx > -1) { data.lists[k].splice(idx, 1); removed = true; } });
+    if (!removed) data.lists[targetList].push(idStr);
     saveUserFavoritesData(data, user);
-
-    document.querySelectorAll(`.fav-card-btn[data-fav-id="${idStr}"]`).forEach(btn => {
-        btn.classList.toggle('active', !removed);
-    });
-
-    if (document.getElementById('favorites-page-root')) {
-        renderFavoritesPage(user);
-    }
+    document.querySelectorAll(`.fav-card-btn[data-fav-id="${idStr}"]`).forEach(btn => btn.classList.toggle('active', !removed));
+    if (document.getElementById('favorites-page-root')) renderFavoritesPage(user);
 }
-
 function injectFavoriteButtonsOnCards() {
     document.querySelectorAll('.product-card, .flash-card').forEach(card => {
         const imgBox = card.querySelector('.product-img, .flash-card-img');
         if (!imgBox || imgBox.querySelector('.fav-card-btn')) return;
-
-        let prodId = card.getAttribute('data-id') || '';
-        if (!prodId) {
-            const titleEl = card.querySelector('h3');
-            if (titleEl) {
-                const found = getCatalogo().find(p => p.nome.trim() === titleEl.textContent.trim());
-                if (found) prodId = found.id;
-            }
-        }
+        const prodId = card.getAttribute('data-id') || '';
         if (!prodId) return;
-
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'fav-card-btn' + (isProductFavorited(prodId) ? ' active' : '');
-        btn.setAttribute('data-fav-id', prodId);
-        btn.setAttribute('title', 'Salvar nos Favoritos');
-        btn.innerHTML = HEART_SVG;
+        btn.type = 'button'; btn.className = 'fav-card-btn' + (isProductFavorited(prodId) ? ' active' : '');
+        btn.setAttribute('data-fav-id', prodId); btn.innerHTML = HEART_SVG;
         btn.addEventListener('click', (e) => toggleFavorite(e, prodId));
-
         imgBox.appendChild(btn);
     });
 }
-
 async function createFavoriteList(event) {
     event.preventDefault();
     const user = await obterUsuarioAtualSeguro();
-    if (!user) {
-        alert('Faça login ou cadastre-se para criar listas de favoritos.');
-        window.location.href = 'login.html?redirect=favoritos.html';
-        return;
-    }
-
-    const input = document.getElementById('new-fav-list-name');
-    const name = (input.value || '').trim();
+    if (!user) return;
+    const name = (document.getElementById('new-fav-list-name').value || '').trim();
     if (!name) return;
-
     const data = getUserFavoritesData(user);
-    if (!data.lists[name]) {
-        data.lists[name] = [];
-    }
+    if (!data.lists[name]) data.lists[name] = [];
     data.activeList = name;
     saveUserFavoritesData(data, user);
-    input.value = '';
     renderFavoritesPage(user);
 }
-
 async function selectFavoriteList(listName) {
     const user = await obterUsuarioAtualSeguro();
     if (!user) return;
-
     const data = getUserFavoritesData(user);
     data.activeList = listName;
     saveUserFavoritesData(data, user);
     renderFavoritesPage(user);
 }
-
 async function renderFavoritesPage(userOverride = null) {
     const root = document.getElementById('favorites-page-root');
     if (!root) return;
-
     const user = userOverride || await obterUsuarioAtualSeguro();
-    if (!user) {
-        root.innerHTML = `
-            <div class="fav-login-gate">
-                <span class="subtitle">ACESSO RESTRITO A CLIENTES</span>
-                <h2>Entre na sua conta para acessar suas listas</h2>
-                <p>Para visualizar, criar listas personalizadas por ambiente e salvar seus produtos favoritos da ACSA DESIGN, faça login ou crie seu cadastro gratuito.</p>
-                <a href="login.html?redirect=favoritos.html" class="btn-primary">Entrar ou Cadastrar-se</a>
-            </div>
-        `;
-        return;
-    }
-
-    const data = getUserFavoritesData(user);
-    const listNames = Object.keys(data.lists);
-    const activeList = data.lists[data.activeList] ? data.activeList : listNames[0];
-    const savedIds = data.lists[activeList] || [];
-
-    const catalogo = getCatalogo();
-    const listProducts = catalogo.filter(p => savedIds.includes(String(p.id)));
-
-    const tabsHtml = listNames.map(name => `
-        <button type="button" class="filter-btn ${name === activeList ? 'active' : ''}" onclick="selectFavoriteList('${name.replace(/'/g, "\\'")}')">
-            ${name} (${data.lists[name].length})
-        </button>
-    `).join('');
-
-    const cardsHtml = listProducts.length > 0
-        ? `<div class="product-grid">${listProducts.map(p => criarCardProdutoHTML(p)).join('')}</div>`
-        : `<div class="fav-login-gate" style="max-width: 100%;">
-            <h3>Nenhum produto salvo na lista "${activeList}"</h3>
-            <p>Clique no coração no canto superior direito de qualquer produto do catálogo para salvá-lo aqui.</p>
-            <a href="index.html#catalogo" class="btn-primary">Explorar Catálogo</a>
-           </div>`;
-
-    root.innerHTML = `
-        <div class="fav-toolbar">
-            <div class="fav-lists-tabs">${tabsHtml}</div>
-            <form class="fav-new-list-form" onsubmit="createFavoriteList(event)">
-                <input type="text" id="new-fav-list-name" placeholder="Nova lista (ex: Quarto Bebê)" required>
-                <button type="submit" class="btn-outline" style="margin-top:0;">+ Criar Lista</button>
-            </form>
-        </div>
-        ${cardsHtml}
-    `;
+    if (!user) { root.innerHTML = `<div class="fav-login-gate"><h2>Entre na sua conta para acessar suas listas</h2><a href="login.html?redirect=favoritos.html" class="btn-primary">Entrar ou Cadastrar-se</a></div>`; return; }
+    const data = getUserFavoritesData(user), listNames = Object.keys(data.lists), activeList = data.lists[data.activeList] ? data.activeList : listNames[0];
+    const listProducts = getCatalogo().filter(p => (data.lists[activeList] || []).includes(String(p.id)));
+    root.innerHTML = `<div class="fav-toolbar"><div class="fav-lists-tabs">${listNames.map(name => `<button type="button" class="filter-btn ${name === activeList ? 'active' : ''}" onclick="selectFavoriteList('${name.replace(/'/g, "\\'")}')">${name} (${data.lists[name].length})</button>`).join('')}</div><form class="fav-new-list-form" onsubmit="createFavoriteList(event)"><input type="text" id="new-fav-list-name" placeholder="Nova lista" required><button type="submit" class="btn-outline">+ Criar Lista</button></form></div>${listProducts.length ? `<div class="product-grid">${listProducts.map(p => criarCardProdutoHTML(p)).join('')}</div>` : '<p style="text-align:center;color:#888;">Nenhum produto salvo nesta lista.</p>'}`;
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    injectFavoriteButtonsOnCards();
-    renderFavoritesPage();
-
-    const observer = new MutationObserver(() => {
-        injectFavoriteButtonsOnCards();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-});
+document.addEventListener('DOMContentLoaded', () => { injectFavoriteButtonsOnCards(); renderFavoritesPage(); });
 
 // ==========================================
-// 14. PÁGINA DO CATÁLOGO COMPLETO (5 POR LINHA + TOTAL À DIREITA)
+// 14. PÁGINA DO CATÁLOGO COMPLETO
 // ==========================================
 let filtroPaginaCatalogoAtual = 'todos';
-
-function redirecionarLinksCatalogo() {
-    document.querySelectorAll('a[href="#catalogo"], a[href="index.html#catalogo"]').forEach(link => {
-        link.setAttribute('href', 'catalogo.html');
-    });
-}
-
-function filtrarPaginaCatalogo(filtro) {
-    filtroPaginaCatalogoAtual = filtro || 'todos';
-
-    document.querySelectorAll('#catalogo-filtros .filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filtro === filtroPaginaCatalogoAtual);
-    });
-
-    renderPaginaCatalogoCompleto();
-}
-
+function redirecionarLinksCatalogo() { document.querySelectorAll('a[href="#catalogo"], a[href="index.html#catalogo"]').forEach(link => link.setAttribute('href', 'catalogo.html')); }
+function filtrarPaginaCatalogo(filtro) { filtroPaginaCatalogoAtual = filtro || 'todos'; document.querySelectorAll('#catalogo-filtros .filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.filtro === filtroPaginaCatalogoAtual)); renderPaginaCatalogoCompleto(); }
 function renderPaginaCatalogoCompleto() {
-    const grid = document.getElementById('pagina-catalogo-grid');
-    const totalEl = document.getElementById('catalogo-total-count');
+    const grid = document.getElementById('pagina-catalogo-grid'), totalEl = document.getElementById('catalogo-total-count');
     if (!grid) return;
-
-    const catalogo = getCatalogo();
-    const filtrados = catalogo.filter(p => {
-        if (!filtroPaginaCatalogoAtual || filtroPaginaCatalogoAtual === 'todos') return true;
-        return p.linha === filtroPaginaCatalogoAtual || p.categoria === filtroPaginaCatalogoAtual;
-    });
-
-    if (totalEl) {
-        totalEl.innerText = `${filtrados.length} ${filtrados.length === 1 ? 'produto' : 'produtos'}`;
-    }
-
-    if (filtrados.length === 0) {
-        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #888; padding: 40px 0;">Nenhum produto encontrado neste filtro.</p>`;
-        return;
-    }
-
-    grid.innerHTML = filtrados.map(p => criarCardProdutoHTML(p)).join('');
+    const filtrados = getCatalogo().filter(p => !filtroPaginaCatalogoAtual || filtroPaginaCatalogoAtual === 'todos' || p.linha === filtroPaginaCatalogoAtual || p.categoria === filtroPaginaCatalogoAtual);
+    if (totalEl) totalEl.innerText = `${filtrados.length} ${filtrados.length === 1 ? 'produto' : 'produtos'}`;
+    grid.innerHTML = filtrados.length ? filtrados.map(p => criarCardProdutoHTML(p)).join('') : '<p style="grid-column:1/-1;text-align:center;color:#888;">Nenhum produto encontrado.</p>';
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    redirecionarLinksCatalogo();
-    renderPaginaCatalogoCompleto();
-});
+document.addEventListener('DOMContentLoaded', () => { redirecionarLinksCatalogo(); renderPaginaCatalogoCompleto(); });
 
 // ==========================================
-// 15. VISIBILIDADE DO BOTÃO "GERAR ORÇAMENTO EM PDF"
-//     (VISÍVEL APENAS PARA ADMIN E VENDEDOR)
+// 15. VISIBILIDADE ORÇAMENTO PDF (ADMIN & VENDEDOR)
 // ==========================================
 function controlarVisibilidadeBotaoOrcamentoPDF() {
-    const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-    const podeGerarPDF = Boolean(user && (user.perfil === 'admin' || user.perfil === 'vendedor'));
-
+    const user = getUsuarioLogado();
+    const pode = Boolean(user && (user.perfil === 'admin' || user.perfil === 'vendedor'));
     document.querySelectorAll('button, a').forEach(el => {
-        const texto = (el.textContent || '').toUpperCase();
-        if (texto.includes('ORÇAMENTO EM PDF') || texto.includes('ORCAMENTO EM PDF')) {
-            el.style.display = podeGerarPDF ? '' : 'none';
-        }
+        const t = (el.textContent || '').toUpperCase();
+        if (t.includes('ORÇAMENTO EM PDF') || t.includes('ORCAMENTO EM PDF')) el.style.display = pode ? '' : 'none';
     });
 }
+document.addEventListener('DOMContentLoaded', controlarVisibilidadeBotaoOrcamentoPDF);
 
-document.addEventListener('DOMContentLoaded', () => {
-    controlarVisibilidadeBotaoOrcamentoPDF();
-
-    const pdfObserver = new MutationObserver(() => {
-        controlarVisibilidadeBotaoOrcamentoPDF();
-    });
-    pdfObserver.observe(document.body, { childList: true, subtree: true });
-});
-
-/* ========================================================== */
-/* 16. ALTERNADOR DE MODO ESCURO (DARK MODE)                  */
-/* ========================================================== */
-function aplicarTemaAcsa(tema) {
-    const isDark = tema === 'dark';
-    document.body.classList.toggle('dark-mode', isDark);
-
-    const btn = document.getElementById('acsa-theme-toggle');
-    if (btn) {
-        btn.title = isDark ? 'Ativar modo claro' : 'Ativar modo escuro';
-        btn.setAttribute('aria-label', btn.title);
-        btn.innerHTML = isDark
-            ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
-            : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-    }
-}
-
-function alternarTemaAcsa() {
-    const novoTema = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
-    localStorage.setItem('acsaTheme', novoTema);
-    aplicarTemaAcsa(novoTema);
-}
-
+// ==========================================
+// 16. DARK MODE
+// ==========================================
+function aplicarTemaAcsa(tema) { document.body.classList.toggle('dark-mode', tema === 'dark'); }
+function alternarTemaAcsa() { const novo = document.body.classList.contains('dark-mode') ? 'light' : 'dark'; localStorage.setItem('acsaTheme', novo); aplicarTemaAcsa(novo); }
 function inicializarBotaoTema() {
     const temaSalvo = localStorage.getItem('acsaTheme') || 'light';
     aplicarTemaAcsa(temaSalvo);
-
     const headerActions = document.querySelector('.header-actions');
     if (headerActions && !document.getElementById('acsa-theme-toggle')) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = 'acsa-theme-toggle';
-        btn.className = 'theme-toggle-btn';
-        btn.onclick = alternarTemaAcsa;
+        const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'acsa-theme-toggle'; btn.className = 'theme-toggle-btn'; btn.innerHTML = '&#9789;'; btn.onclick = alternarTemaAcsa;
         headerActions.insertBefore(btn, headerActions.firstChild);
-        aplicarTemaAcsa(temaSalvo);
     }
 }
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
-} else {
-    inicializarBotaoTema();
-}
+document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
