@@ -40,9 +40,23 @@
             </a>
 
             <div class="header-actions">
-                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none;">Entrar</a>
-                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+                <button type="button" class="icon-btn" onclick="toggleSearch()" aria-label="Buscar" title="Buscar" style="display: inline-flex; align-items: center;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <a href="login.html" id="header-auth-link" class="icon-btn" style="text-decoration: none; white-space: nowrap;">Entrar</a>
+
+                <button type="button" class="icon-btn" onclick="toggleCart()" aria-label="Sacola" title="Sacola" style="display: inline-flex; align-items: center; gap: 4px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="cart-count" style="font-size: 12px; font-weight: 600;">0</span>
+                </button>
             </div>
         </div>
     </header>
