@@ -36,9 +36,9 @@
             </a>
 
             <div class="header-actions">
-                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none;">Entrar</a>
-                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+                <button type="button" class="icon-btn" onclick="toggleSearch()">Buscar</button>
+                <a href="login.html" id="header-auth-link" class="icon-btn" style="text-decoration: none;">Entrar</a>
+                <button type="button" class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
             </div>
         </div>
     </header>
@@ -101,7 +101,7 @@
                 <span class="subtitle" id="item-categoria">ACSA DESIGN</span>
                 <h1 id="item-nome">Carregando...</h1>
 
-                <!-- Indicador de Estoque -->
+                <!-- Indicador de Estoque (Exibe aviso apenas quando esgotado) -->
                 <div id="estoque-status-badge" style="margin-top: 10px; font-size: 12px; font-weight: 600;"></div>
 
                 <!-- Bloco de Valores -->
@@ -253,7 +253,7 @@
     <div id="cart-drawer" class="cart-drawer">
         <div class="cart-header">
             <h3>Sua Sacola</h3>
-            <button class="close-cart" onclick="toggleCart()">&times;</button>
+            <button type="button" class="close-cart" onclick="toggleCart()">&times;</button>
         </div>
         <div id="cart-items" class="cart-items">
             <p class="empty-cart-msg">Sua sacola está vazia.</p>
@@ -296,22 +296,20 @@
             document.getElementById('item-valor-antigo').style.display = 'none';
         }
 
-        // Exibe status do estoque
+        // Bloqueia compra se esgotado (sem exibir bolinha/contagem de estoque)
         const badgeEstoque = document.getElementById('estoque-status-badge');
         const btnComprar = document.getElementById('btn-comprar-agora');
         const btnAddSacola = document.getElementById('btn-adicionar-sacola');
 
         if (estoqueDisponivel <= 0) {
-            badgeEstoque.innerHTML = `<span style="color: #b54b4b;">● PRODUTO ESGOTADO NO MOMENTO</span>`;
+            badgeEstoque.innerHTML = `<span style="color: #b54b4b;">PRODUTO ESGOTADO NO MOMENTO</span>`;
             btnComprar.disabled = true;
             btnComprar.innerText = "Produto Esgotado";
             btnComprar.style.opacity = "0.5";
             btnComprar.style.cursor = "not-allowed";
             btnAddSacola.style.display = "none";
-        } else if (estoqueDisponivel <= 5) {
-            badgeEstoque.innerHTML = `<span style="color: #c47f17;">● Últimas ${estoqueDisponivel} unidades em estoque</span>`;
         } else {
-            badgeEstoque.innerHTML = `<span style="color: #2e7d32;">● Em estoque (${estoqueDisponivel} disponíveis)</span>`;
+            badgeEstoque.style.display = "none";
         }
 
         // Monta as 3 miniaturas e a foto principal
@@ -381,7 +379,8 @@
             const tiposPorPeca = {
                 rolo: { sing: 'rolo', plur: 'rolos' },
                 barra: { sing: 'barra', plur: 'barras' },
-                placa: { sing: 'placa', plur: 'placas' }
+                placa: { sing: 'placa', plur: 'placas' },
+                caixa: { sing: 'caixa', plur: 'caixas' }
             };
 
             if (tiposPorPeca[produtoSalvo.tipoVenda]) {
@@ -415,7 +414,20 @@
                 return false;
             }
             if (qtdPecasAtual > estoqueDisponivel) {
-                alert(`Quantidade solicitada (${qtdPecasAtual}) ultrapassa nosso estoque disponível (${estoqueDisponivel} unidades).`);
+                alert(`A quantidade solicitada (${qtdPecasAtual}) não está disponível no momento.`);
+                return false;
+            }
+            return true;
+        }
+
+        async function garantirUsuarioParaCompra() {
+            const user = typeof obterUsuarioAtualSeguro === 'function'
+                ? await obterUsuarioAtualSeguro()
+                : (typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null);
+
+            if (!user) {
+                alert('Faça login na sua conta para adicionar produtos à sacola.');
+                window.location.href = 'login.html?redirect=detalhe-produto.html';
                 return false;
             }
             return true;
@@ -434,8 +446,9 @@
             saveCart(cart);
         }
 
-        function adicionarSacola() {
+        async function adicionarSacola() {
             if (!validarEstoqueAntesDeAdicionar()) return;
+            if (!(await garantirUsuarioParaCompra())) return;
             adicionarItemComEstoqueNaSacola();
             const drawer = document.getElementById('cart-drawer');
             const overlay = document.getElementById('cart-overlay');
@@ -445,8 +458,9 @@
             }
         }
 
-        function comprarAgora() {
+        async function comprarAgora() {
             if (!validarEstoqueAntesDeAdicionar()) return;
+            if (!(await garantirUsuarioParaCompra())) return;
             adicionarItemComEstoqueNaSacola();
             window.location.href = 'checkout.html';
         }
@@ -464,6 +478,14 @@
             };
             localStorage.setItem('acsaOrcamentoAtual', JSON.stringify(payloadOrcamento));
             window.location.href = 'orcamento.html';
+        }
+
+        function verificarBotaoOrcamentoPerfil() {
+            const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
+            const btnPdf = document.getElementById('btn-orcamento-pdf');
+            if (!btnPdf) return;
+            const podeVer = Boolean(user && (user.perfil === 'admin' || user.perfil === 'vendedor'));
+            btnPdf.style.display = podeVer ? 'block' : 'none';
         }
 
         async function calcularOpcoesEntrega() {
@@ -642,6 +664,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            verificarBotaoOrcamentoPerfil();
             renderProdutosRelacionados();
             renderAvaliacoesLoja();
         });
