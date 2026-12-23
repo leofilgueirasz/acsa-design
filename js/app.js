@@ -785,12 +785,24 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // Senhas fixas removidas por segurança. Toda autenticação agora é feita no Supabase Auth.
 
+function getSupabaseClientSeguro() {
+    return window.supabaseClient || window._supabase || window.sb || null;
+}
+
 function getUsuarioLogado() {
-    return JSON.parse(localStorage.getItem('acsaUsuarioLogado')) || null;
+    try {
+        const raw = localStorage.getItem('acsaUsuarioLogado');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.email || parsed.id || parsed.nome)) return parsed;
+        return null;
+    } catch (_) {
+        return null;
+    }
 }
 
 async function sincronizarSessaoSupabase() {
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientSeguro();
     if (!client || !client.auth) return getUsuarioLogado();
 
     try {
@@ -832,6 +844,38 @@ async function sincronizarSessaoSupabase() {
     }
 }
 
+async function obterUsuarioAtualSeguro() {
+    const localUser = getUsuarioLogado();
+    if (localUser) return localUser;
+
+    const synced = await sincronizarSessaoSupabase();
+    if (synced) return synced;
+
+    const client = getSupabaseClientSeguro();
+    if (client && client.auth && typeof client.auth.getUser === 'function') {
+        try {
+            const { data } = await client.auth.getUser();
+            const supaUser = data && data.user ? data.user : null;
+            if (supaUser) {
+                const userObj = {
+                    id: supaUser.id,
+                    nome:
+                        supaUser.user_metadata?.full_name ||
+                        supaUser.user_metadata?.name ||
+                        (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente'),
+                    email: supaUser.email || '',
+                    perfil: 'cliente'
+                };
+                localStorage.setItem('acsaUsuarioLogado', JSON.stringify(userObj));
+                return userObj;
+            }
+        } catch (err) {
+            console.warn('Falha ao obter usuário autenticado no Supabase:', err);
+        }
+    }
+    return null;
+}
+
 function cadastrarNovoCliente(nome, email, senha, perfil = "cliente") {
     const novo = { nome, email: email.trim(), perfil };
     localStorage.setItem('acsaUsuarioLogado', JSON.stringify(novo));
@@ -839,7 +883,7 @@ function cadastrarNovoCliente(nome, email, senha, perfil = "cliente") {
 }
 
 async function sairDaConta() {
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientSeguro();
     if (client && client.auth) {
         try {
             await client.auth.signOut();
@@ -929,6 +973,22 @@ async function atualizarHeaderUsuario() {
         }
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const client = getSupabaseClientSeguro();
+    if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
+        client.auth.onAuthStateChange(async (event) => {
+            if (event === 'SIGNED_OUT') {
+                localStorage.removeItem('acsaUsuarioLogado');
+            } else {
+                await atualizarHeaderUsuario();
+                if (document.getElementById('favorites-page-root')) {
+                    renderFavoritesPage();
+                }
+            }
+        });
+    }
+});
 
 // ==========================================
 // 7. COTAÇÃO MULTI-TRANSPORTADORAS (ORIGEM: 24455-340)
@@ -1467,10 +1527,15 @@ document.addEventListener('DOMContentLoaded', iniciarCronometroOfertasRelampago)
 // ==========================================
 // 13. SISTEMA DE FAVORITOS & MINHAS LISTAS (COM LOGIN)
 // ==========================================
-function getUserFavoritesData() {
-    const user = getUsuarioLogado();
+function getFavoritesStorageKey(user) {
+    if (!user) return null;
+    return 'acsa_favorites_' + (user.email || user.id || user.nome || 'cliente');
+}
+
+function getUserFavoritesData(userOverride = null) {
+    const user = userOverride || getUsuarioLogado();
     if (!user) return { activeList: 'Meus Favoritos', lists: { 'Meus Favoritos': [] } };
-    const key = 'acsa_favorites_' + (user.email || user.nome || 'cliente');
+    const key = getFavoritesStorageKey(user);
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
     if (!saved || !saved.lists) {
         return { activeList: 'Meus Favoritos', lists: { 'Meus Favoritos': [] } };
@@ -1478,27 +1543,27 @@ function getUserFavoritesData() {
     return saved;
 }
 
-function saveUserFavoritesData(data) {
-    const user = getUsuarioLogado();
+function saveUserFavoritesData(data, userOverride = null) {
+    const user = userOverride || getUsuarioLogado();
     if (!user) return;
-    const key = 'acsa_favorites_' + (user.email || user.nome || 'cliente');
+    const key = getFavoritesStorageKey(user);
     localStorage.setItem(key, JSON.stringify(data));
 }
 
 function isProductFavorited(productId) {
     const user = getUsuarioLogado();
     if (!user) return false;
-    const data = getUserFavoritesData();
+    const data = getUserFavoritesData(user);
     return Object.values(data.lists).some(arr => arr.includes(String(productId)));
 }
 
-function toggleFavorite(event, productId) {
+async function toggleFavorite(event, productId) {
     if (event) {
         event.preventDefault();
         event.stopPropagation();
     }
 
-    const user = getUsuarioLogado();
+    const user = await obterUsuarioAtualSeguro();
     if (!user) {
         alert('Faça login ou cadastre-se para salvar produtos em suas Listas de Favoritos.');
         const currentPage = window.location.pathname.split('/').pop() || 'index.html';
@@ -1507,7 +1572,7 @@ function toggleFavorite(event, productId) {
     }
 
     const idStr = String(productId);
-    const data = getUserFavoritesData();
+    const data = getUserFavoritesData(user);
     const targetList = data.activeList || 'Meus Favoritos';
     if (!data.lists[targetList]) data.lists[targetList] = [];
 
@@ -1524,14 +1589,14 @@ function toggleFavorite(event, productId) {
         data.lists[targetList].push(idStr);
     }
 
-    saveUserFavoritesData(data);
+    saveUserFavoritesData(data, user);
 
     document.querySelectorAll(`.fav-card-btn[data-fav-id="${idStr}"]`).forEach(btn => {
         btn.classList.toggle('active', !removed);
     });
 
     if (document.getElementById('favorites-page-root')) {
-        renderFavoritesPage();
+        renderFavoritesPage(user);
     }
 }
 
@@ -1562,34 +1627,44 @@ function injectFavoriteButtonsOnCards() {
     });
 }
 
-function createFavoriteList(event) {
+async function createFavoriteList(event) {
     event.preventDefault();
+    const user = await obterUsuarioAtualSeguro();
+    if (!user) {
+        alert('Faça login ou cadastre-se para criar listas de favoritos.');
+        window.location.href = 'login.html?redirect=favoritos.html';
+        return;
+    }
+
     const input = document.getElementById('new-fav-list-name');
     const name = (input.value || '').trim();
     if (!name) return;
 
-    const data = getUserFavoritesData();
+    const data = getUserFavoritesData(user);
     if (!data.lists[name]) {
         data.lists[name] = [];
     }
     data.activeList = name;
-    saveUserFavoritesData(data);
+    saveUserFavoritesData(data, user);
     input.value = '';
-    renderFavoritesPage();
+    renderFavoritesPage(user);
 }
 
-function selectFavoriteList(listName) {
-    const data = getUserFavoritesData();
+async function selectFavoriteList(listName) {
+    const user = await obterUsuarioAtualSeguro();
+    if (!user) return;
+
+    const data = getUserFavoritesData(user);
     data.activeList = listName;
-    saveUserFavoritesData(data);
-    renderFavoritesPage();
+    saveUserFavoritesData(data, user);
+    renderFavoritesPage(user);
 }
 
-function renderFavoritesPage() {
+async function renderFavoritesPage(userOverride = null) {
     const root = document.getElementById('favorites-page-root');
     if (!root) return;
 
-    const user = getUsuarioLogado();
+    const user = userOverride || await obterUsuarioAtualSeguro();
     if (!user) {
         root.innerHTML = `
             <div class="fav-login-gate">
@@ -1602,7 +1677,7 @@ function renderFavoritesPage() {
         return;
     }
 
-    const data = getUserFavoritesData();
+    const data = getUserFavoritesData(user);
     const listNames = Object.keys(data.lists);
     const activeList = data.lists[data.activeList] ? data.activeList : listNames[0];
     const savedIds = data.lists[activeList] || [];
