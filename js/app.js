@@ -1540,12 +1540,12 @@ function inicializarRodapeInstitucionalGlobal() {
         <div class="acsa-footer-legal-inner">
             <nav class="acsa-footer-legal-links" aria-label="Links institucionais">
                 <a href="trabalhe-conosco.html">Trabalhe conosco</a>
-                <a href="privacidade-e-termos.html#termos-e-servicos">Termos e serviços</a>
-                <a href="privacidade-e-termos.html#set-your-preferences">Como cuidamos da sua privacidade</a>
+                <a href="termos-e-servicos.html">Termos e serviços</a>
+                <a href="privacidade.html">Como cuidamos da sua privacidade</a>
                 <a href="acessibilidade.html" title="Acessibilidade e Libras">
                     <span aria-hidden="true">♿</span> Acessibilidade
                 </a>
-                <a href="marca.html#programa-parceiros">Programa de Parceiros</a>
+                <a href="programa-de-parceiros.html">Programa de Parceiros</a>
             </nav>
             <div class="acsa-footer-legal-copy">
                 Copyright 2023-2026. Acsa Design
