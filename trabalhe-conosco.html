@@ -109,14 +109,14 @@
         <div class="legal-card">
             <h2>Candidatura para Entrevista</h2>
             <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/b107130c186edfcee30e6713280da773" method="POST" enctype="multipart/form-data">
-                <input type="hidden" name="_subject" value="Nova candidatura - Trabalhe Conosco | ACSA DESIGN">
-                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_subject" value="Acsa Design | Nova candidatura — Trabalhe Conosco">
+                <input type="hidden" name="_template" value="box">
                 <input type="hidden" name="_captcha" value="false">
 
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-nome">Nome completo *</label>
-                        <input id="cand-nome" name="Nome" type="text" required>
+                        <input id="cand-nome" name="Candidato" type="text" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-email">E-mail *</label>
@@ -126,16 +126,16 @@
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-telefone">WhatsApp / Telefone *</label>
-                        <input id="cand-telefone" name="Telefone" type="tel" required>
+                        <input id="cand-telefone" name="WhatsApp / Telefone" type="tel" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-area">Área de interesse *</label>
-                        <input id="cand-area" name="Area de interesse" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
+                        <input id="cand-area" name="Área de interesse" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="cand-portfolio">LinkedIn, Portfólio ou Drive do Currículo</label>
-                    <input id="cand-portfolio" name="Portfolio ou Drive" type="url" placeholder="https://...">
+                    <input id="cand-portfolio" name="Portfólio / Drive" type="url" placeholder="https://...">
                 </div>
                 <div class="form-group">
                     <label for="cand-curriculo">Anexar currículo (PDF, DOC ou DOCX)</label>
@@ -143,7 +143,7 @@
                 </div>
                 <div class="form-group">
                     <label for="cand-resumo">Resumo profissional e disponibilidade *</label>
-                    <textarea id="cand-resumo" name="Resumo profissional" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
+                    <textarea id="cand-resumo" name="Resumo e disponibilidade" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
                 </div>
                 <button type="submit" id="btn-enviar-cand" class="btn-primary" style="border:none;cursor:pointer;">Enviar Candidatura</button>
             </form>
@@ -214,51 +214,40 @@
             });
 
             function enviarViaIframe(registro) {
-                return new Promise((resolve) => {
-                    const iframe = document.getElementById('formsubmit_hidden_iframe');
-                    const tempForm = document.createElement('form');
-                    tempForm.method = 'POST';
-                    tempForm.action = 'https://formsubmit.co/' + formSubmitKey;
-                    tempForm.target = 'formsubmit_hidden_iframe';
-                    tempForm.style.display = 'none';
+                const iframe = document.getElementById('formsubmit_hidden_iframe');
+                const tempForm = document.createElement('form');
+                tempForm.method = 'POST';
+                tempForm.action = 'https://formsubmit.co/' + formSubmitKey;
+                tempForm.target = 'formsubmit_hidden_iframe';
+                tempForm.style.display = 'none';
 
-                    const campos = {
-                        _subject: 'Nova candidatura - Trabalhe Conosco | ACSA DESIGN',
-                        _template: 'table',
-                        _captcha: 'false',
-                        _replyto: registro.email,
-                        Nome: registro.nome,
-                        'E-mail': registro.email,
-                        Telefone: registro.telefone,
-                        'Area de interesse': registro.area,
-                        'Portfolio ou Drive': registro.portfolio || 'Não informado',
-                        Curriculo: registro.arquivoNome || 'Não anexado',
-                        'Resumo profissional': registro.resumo
-                    };
+                const campos = {
+                    _subject: 'Acsa Design | Nova candidatura — Trabalhe Conosco',
+                    _template: 'box',
+                    _captcha: 'false',
+                    _replyto: registro.email,
+                    Candidato: registro.nome,
+                    'E-mail': registro.email,
+                    'WhatsApp / Telefone': registro.telefone,
+                    'Área de interesse': registro.area,
+                    'Portfólio / Drive': registro.portfolio || 'Não informado',
+                    'Currículo anexado': registro.arquivoNome || 'Não anexado',
+                    'Resumo e disponibilidade': registro.resumo
+                };
 
-                    Object.entries(campos).forEach(([chave, valor]) => {
-                        const input = document.createElement('input');
-                        input.type = 'hidden';
-                        input.name = chave;
-                        input.value = valor;
-                        tempForm.appendChild(input);
-                    });
-
-                    let concluido = false;
-                    const finalizar = () => {
-                        if (concluido) return;
-                        concluido = true;
-                        clearTimeout(timer);
-                        iframe.removeEventListener('load', finalizar);
-                        if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
-                        resolve();
-                    };
-
-                    const timer = setTimeout(finalizar, 3500);
-                    iframe.addEventListener('load', finalizar);
-                    document.body.appendChild(tempForm);
-                    tempForm.submit();
+                Object.entries(campos).forEach(([chave, valor]) => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = chave;
+                    input.value = valor;
+                    tempForm.appendChild(input);
                 });
+
+                document.body.appendChild(tempForm);
+                tempForm.submit();
+                setTimeout(() => {
+                    if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
+                }, 4000);
             }
 
             form.addEventListener('submit', async (e) => {
@@ -293,40 +282,49 @@
                 lista.unshift(registro);
                 localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
 
+                const formData = new FormData();
+                formData.append('_subject', 'Acsa Design | Nova candidatura — Trabalhe Conosco');
+                formData.append('_template', 'box');
+                formData.append('_captcha', 'false');
+                formData.append('_replyto', registro.email);
+                formData.append('Candidato', registro.nome);
+                formData.append('E-mail', registro.email);
+                formData.append('WhatsApp / Telefone', registro.telefone);
+                formData.append('Área de interesse', registro.area);
+                formData.append('Portfólio / Drive', registro.portfolio || 'Não informado');
+                formData.append('Currículo anexado', registro.arquivoNome || 'Não anexado');
+                formData.append('Resumo e disponibilidade', registro.resumo);
+                if (arquivo) {
+                    formData.append('attachment', arquivo, arquivo.name);
+                }
+
+                const controller = new AbortController();
+                const limiteModal = setTimeout(() => {
+                    if (!arquivo) enviarViaIframe(registro);
+                    envioEmAndamento = false;
+                    botao.disabled = false;
+                    botao.innerText = textoOriginal;
+                    form.reset();
+                    abrirModal();
+                }, 2500);
+
                 try {
-                    const formData = new FormData();
-                    formData.append('_subject', 'Nova candidatura - Trabalhe Conosco | ACSA DESIGN');
-                    formData.append('_template', 'table');
-                    formData.append('_captcha', 'false');
-                    formData.append('_replyto', registro.email);
-                    formData.append('Nome', registro.nome);
-                    formData.append('E-mail', registro.email);
-                    formData.append('Telefone', registro.telefone);
-                    formData.append('Area de interesse', registro.area);
-                    formData.append('Portfolio ou Drive', registro.portfolio || 'Não informado');
-                    formData.append('Resumo profissional', registro.resumo);
-                    if (arquivo) {
-                        formData.append('attachment', arquivo, arquivo.name);
-                    }
-
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 10000);
-
                     const resposta = await fetch('https://formsubmit.co/ajax/' + formSubmitKey, {
                         method: 'POST',
                         body: formData,
                         headers: { 'Accept': 'application/json' },
                         signal: controller.signal
                     });
-                    clearTimeout(timeoutId);
-
+                    clearTimeout(limiteModal);
                     const dados = await resposta.json().catch(() => ({}));
                     if (!resposta.ok || dados.success === false) {
-                        await enviarViaIframe(registro);
+                        if (!arquivo) enviarViaIframe(registro);
                     }
                 } catch (err) {
-                    await enviarViaIframe(registro);
+                    clearTimeout(limiteModal);
+                    if (!arquivo) enviarViaIframe(registro);
                 } finally {
+                    controller.abort();
                     envioEmAndamento = false;
                     botao.disabled = false;
                     botao.innerText = textoOriginal;
