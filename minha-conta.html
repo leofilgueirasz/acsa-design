@@ -45,6 +45,43 @@
             color: var(--text-dark);
             font-weight: 600;
         }
+        .orders-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .orders-year-filter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .orders-year-filter label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #777;
+            white-space: nowrap;
+        }
+        .orders-year-filter select {
+            padding: 8px 14px;
+            border: 1px solid var(--border-gray);
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .orders-year-filter select:focus,
+        .orders-year-filter select:hover {
+            border-color: var(--accent-gold);
+        }
         .review-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -65,6 +102,8 @@
         }
         @media (max-width: 650px) {
             .order-tracker { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .orders-year-filter { width: 100%; justify-content: space-between; }
+            .orders-year-filter select { flex: 1; }
         }
     </style>
 </head>
@@ -139,9 +178,19 @@
 
         <!-- Histórico de Pedidos do Cliente / Parceiro -->
         <div class="checkout-step-box">
-            <span class="subtitle">HISTÓRICO DE COMPRAS</span>
-            <h2 style="margin-bottom: 6px;">Meus Pedidos (<span id="conta-total-pedidos">0</span>)</h2>
-            <p style="font-size: 13px; color: #777; margin-bottom: 20px;">Acompanhe em tempo real cada etapa dos seus pedidos realizados com seu cadastro ou e-mail na Acsa Design.</p>
+            <div class="orders-header-bar">
+                <div>
+                    <span class="subtitle">HISTÓRICO DE COMPRAS</span>
+                    <h2 style="margin-bottom: 6px;">Meus Pedidos (<span id="conta-total-pedidos">0</span>)</h2>
+                    <p style="font-size: 13px; color: #777; margin: 0;">Acompanhe em tempo real cada etapa dos seus pedidos realizados com seu cadastro ou e-mail na Acsa Design.</p>
+                </div>
+                <div class="orders-year-filter">
+                    <label for="filtro-ano-pedidos">Ano:</label>
+                    <select id="filtro-ano-pedidos" onchange="renderizarPedidosFiltrados()">
+                        <option value="todos">Todos os anos</option>
+                    </select>
+                </div>
+            </div>
 
             <div id="lista-meus-pedidos" style="display: flex; flex-direction: column; gap: 16px;"></div>
         </div>
@@ -234,6 +283,7 @@
     <script src="/supabase-config.js"></script>
     <script>
         let userConta = null;
+        let todosMeusPedidos = [];
         let pedidoSendoAvaliado = null;
         let notaContaSelecionada = 5;
 
@@ -257,6 +307,34 @@
             navigator.clipboard.writeText('ACSAPRO10').then(() => {
                 alert('Cupom ACSAPRO10 copiado! Cole no campo de cupom ao finalizar sua compra.');
             });
+        }
+
+        function extrairAnoDoPedido(dataStr) {
+            if (!dataStr) return null;
+            const match = String(dataStr).match(/\b(20\d{2})\b/);
+            return match ? match[1] : null;
+        }
+
+        function popularFiltroAnos(pedidos) {
+            const select = document.getElementById('filtro-ano-pedidos');
+            if (!select) return;
+
+            const valorAtual = select.value || 'todos';
+            const anosSet = new Set();
+            anosSet.add(String(new Date().getFullYear()));
+
+            pedidos.forEach(p => {
+                const ano = extrairAnoDoPedido(p.data);
+                if (ano) anosSet.add(ano);
+            });
+
+            const anosOrdenados = Array.from(anosSet).sort((a, b) => Number(b) - Number(a));
+            select.innerHTML = `<option value="todos">Todos os anos</option>` +
+                anosOrdenados.map(ano => `<option value="${ano}">${ano}</option>`).join('');
+
+            if (valorAtual === 'todos' || anosOrdenados.includes(valorAtual)) {
+                select.value = valorAtual;
+            }
         }
 
         function gerarBarraEtapasHTML(status) {
@@ -338,39 +416,32 @@
             alert('Avaliação publicada com sucesso! Ela já aparece na página dos produtos para ajudar novos clientes.');
         }
 
-        function carregarPainelConta() {
-            if (!userConta) return;
+        function renderizarPedidosFiltrados() {
+            const selectAno = document.getElementById('filtro-ano-pedidos');
+            const anoSelecionado = selectAno ? selectAno.value : 'todos';
 
-            const isParceiro = userConta.perfil === 'parceiro';
-            document.getElementById('conta-badge-perfil').innerText = isParceiro ? 'ÁREA DO ARQUITETO / PARCEIRO' : 'MINHA CONTA • CLIENTE';
-            document.getElementById('conta-nome-usuario').innerText = `Olá, ${userConta.nome}`;
-            document.getElementById('conta-email-usuario').innerText = `E-mail cadastrado: ${userConta.email}`;
+            const filtrados = anoSelecionado === 'todos'
+                ? todosMeusPedidos
+                : todosMeusPedidos.filter(p => extrairAnoDoPedido(p.data) === anoSelecionado);
 
-            document.getElementById('box-beneficio-parceiro').style.display = isParceiro ? 'block' : 'none';
-
-            const todosPedidos = typeof getPedidosRegistrados === 'function' ? getPedidosRegistrados() : [];
-            const nomeBase = userConta.nome.split('(')[0].trim().toLowerCase();
-
-            const meusPedidos = todosPedidos.filter(p => {
-                const matchEmail = p.clienteEmail && userConta.email && p.clienteEmail.toLowerCase() === userConta.email.toLowerCase();
-                const matchNome = p.cliente && nomeBase && p.cliente.toLowerCase().includes(nomeBase);
-                return matchEmail || matchNome;
-            });
-
-            document.getElementById('conta-total-pedidos').innerText = meusPedidos.length;
+            document.getElementById('conta-total-pedidos').innerText = filtrados.length;
             const container = document.getElementById('lista-meus-pedidos');
 
-            if (meusPedidos.length === 0) {
+            if (filtrados.length === 0) {
+                const msgVazio = anoSelecionado === 'todos'
+                    ? 'Você ainda não possui pedidos registrados nesta conta.'
+                    : `Nenhum pedido encontrado em ${anoSelecionado}.`;
+
                 container.innerHTML = `
                     <div style="background: var(--bg-soft); padding: 24px; border: 1px solid var(--border-gray); text-align: center;">
-                        <p style="font-size: 14px; color: #777; margin-bottom: 14px;">Você ainda não possui pedidos registrados nesta conta.</p>
+                        <p style="font-size: 14px; color: #777; margin-bottom: 14px;">${msgVazio}</p>
                         <a href="home.html" class="btn-primary">Conhecer Coleções</a>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = meusPedidos.map(p => {
+            container.innerHTML = filtrados.map(p => {
                 const statusAtual = p.status || 'Confirmado';
                 const podeAvaliar = statusAtual !== 'Cancelado' && !p.avaliado;
                 const resumoEscapado = (p.itemResumo || '').replace(/'/g, "\\'");
@@ -397,6 +468,29 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        function carregarPainelConta() {
+            if (!userConta) return;
+
+            const isParceiro = userConta.perfil === 'parceiro';
+            document.getElementById('conta-badge-perfil').innerText = isParceiro ? 'ÁREA DO ARQUITETO / PARCEIRO' : 'MINHA CONTA • CLIENTE';
+            document.getElementById('conta-nome-usuario').innerText = `Olá, ${userConta.nome}`;
+            document.getElementById('conta-email-usuario').innerText = `E-mail cadastrado: ${userConta.email}`;
+
+            document.getElementById('box-beneficio-parceiro').style.display = isParceiro ? 'block' : 'none';
+
+            const todosPedidos = typeof getPedidosRegistrados === 'function' ? getPedidosRegistrados() : [];
+            const nomeBase = userConta.nome.split('(')[0].trim().toLowerCase();
+
+            todosMeusPedidos = todosPedidos.filter(p => {
+                const matchEmail = p.clienteEmail && userConta.email && p.clienteEmail.toLowerCase() === userConta.email.toLowerCase();
+                const matchNome = p.cliente && nomeBase && p.cliente.toLowerCase().includes(nomeBase);
+                return matchEmail || matchNome;
+            });
+
+            popularFiltroAnos(todosMeusPedidos);
+            renderizarPedidosFiltrados();
         }
 
         async function inicializarConta() {
