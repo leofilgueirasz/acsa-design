@@ -107,7 +107,7 @@
                     <input type="password" id="login-senha" placeholder="••••••" required>
                 </div>
 
-                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px;">Entrar</button>
+                <button type="submit" id="btn-login-submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px;">Entrar</button>
             </form>
 
             <!-- Formulário de Cadastro (Apenas Cliente ou Parceiro) -->
@@ -135,10 +135,10 @@
 
                 <div class="form-group" style="margin-bottom: 20px;">
                     <label>Criar Senha</label>
-                    <input type="password" id="cad-senha" placeholder="Mínimo 4 caracteres" required>
+                    <input type="password" id="cad-senha" placeholder="Mínimo 6 caracteres" minlength="6" required>
                 </div>
 
-                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px;">Cadastrar</button>
+                <button type="submit" id="btn-cadastro-submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px;">Cadastrar</button>
             </form>
 
             <!-- Divisor & Login Social -->
@@ -201,7 +201,13 @@
     </footer>
 
     <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
     <script>
+        function getSupabaseClient() {
+            return window.supabaseClient || window._supabase || window.sb;
+        }
+
         function alternarAbaAuth(aba) {
             const isLogin = aba === 'login';
             document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
@@ -214,42 +220,130 @@
             document.getElementById('tab-cadastro').style.color = !isLogin ? 'var(--text-dark)' : '#888';
         }
 
-        function redirecionarPorPerfil(user) {
-            if (user.perfil === 'admin') {
+        function redirecionarPorPerfil(perfil) {
+            const redirectParam = new URLSearchParams(window.location.search).get('redirect');
+            if (perfil === 'admin') {
                 window.location.href = 'admin.html';
-            } else if (user.perfil === 'vendedor') {
+            } else if (perfil === 'vendedor') {
                 window.location.href = 'vendedor.html';
+            } else if (redirectParam) {
+                window.location.href = `${window.location.origin}/${redirectParam}`;
             } else {
                 window.location.href = 'minha-conta.html';
             }
         }
 
-        function processarLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('login-email').value;
-            const senha = document.getElementById('login-senha').value;
-            const user = fazerLoginSistema(email, senha);
-            
-            if (!user) {
-                alert('E-mail ou senha incorretos.');
-                return;
+        async function buscarPerfilUsuario(client, userId) {
+            try {
+                const { data: perfilRow } = await client
+                    .from('perfis')
+                    .select('perfil')
+                    .eq('id', userId)
+                    .maybeSingle();
+
+                return (perfilRow && perfilRow.perfil) ? perfilRow.perfil : 'cliente';
+            } catch (_) {
+                return 'cliente';
             }
-            redirecionarPorPerfil(user);
         }
 
-        function processarCadastro(e) {
+        async function processarLogin(e) {
             e.preventDefault();
-            const nome = document.getElementById('cad-nome').value;
+            const email = document.getElementById('login-email').value.trim();
+            const senha = document.getElementById('login-senha').value;
+            const btn = document.getElementById('btn-login-submit');
+
+            const client = getSupabaseClient();
+            if (!client || !client.auth) {
+                alert('Configuração do Supabase não encontrada. Verifique o arquivo /supabase-config.js.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'Entrando...';
+
+            try {
+                const { data, error } = await client.auth.signInWithPassword({
+                    email: email,
+                    password: senha
+                });
+
+                if (error) {
+                    alert('E-mail ou senha incorretos.');
+                    btn.disabled = false;
+                    btn.innerText = 'Entrar';
+                    return;
+                }
+
+                const perfil = await buscarPerfilUsuario(client, data.user.id);
+                redirecionarPorPerfil(perfil);
+            } catch (err) {
+                alert('Erro ao tentar entrar: ' + err.message);
+                btn.disabled = false;
+                btn.innerText = 'Entrar';
+            }
+        }
+
+        async function processarCadastro(e) {
+            e.preventDefault();
+            const nome = document.getElementById('cad-nome').value.trim();
             const perfil = document.getElementById('cad-perfil').value;
-            const email = document.getElementById('cad-email').value;
+            const email = document.getElementById('cad-email').value.trim();
             const senha = document.getElementById('cad-senha').value;
-            
-            const user = cadastrarNovoCliente(nome, email, senha, perfil);
-            redirecionarPorPerfil(user);
+            const btn = document.getElementById('btn-cadastro-submit');
+
+            const client = getSupabaseClient();
+            if (!client || !client.auth) {
+                alert('Configuração do Supabase não encontrada. Verifique o arquivo /supabase-config.js.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'Cadastrando...';
+
+            try {
+                const { data, error } = await client.auth.signUp({
+                    email: email,
+                    password: senha,
+                    options: {
+                        data: {
+                            full_name: nome,
+                            name: nome
+                        }
+                    }
+                });
+
+                if (error) {
+                    alert('Erro ao criar conta: ' + error.message);
+                    btn.disabled = false;
+                    btn.innerText = 'Cadastrar';
+                    return;
+                }
+
+                if (data.user) {
+                    await client
+                        .from('perfis')
+                        .update({ nome: nome, perfil: perfil })
+                        .eq('id', data.user.id);
+                }
+
+                if (data.session) {
+                    redirecionarPorPerfil(perfil);
+                } else {
+                    alert('Conta criada com sucesso! Verifique seu e-mail para confirmar o cadastro antes de entrar.');
+                    alternarAbaAuth('login');
+                    btn.disabled = false;
+                    btn.innerText = 'Cadastrar';
+                }
+            } catch (err) {
+                alert('Erro ao criar conta: ' + err.message);
+                btn.disabled = false;
+                btn.innerText = 'Cadastrar';
+            }
         }
 
         async function entrarComProvedor(provider) {
-            const client = window.supabaseClient || window._supabase || window.sb;
+            const client = getSupabaseClient();
             if (!client || !client.auth) {
                 alert('Configuração do Supabase não encontrada. Verifique o arquivo /supabase-config.js.');
                 return;
@@ -267,19 +361,15 @@
                 alert(`Não foi possível iniciar o login com ${provider}: ${error.message}`);
             }
         }
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/supabase-config.js"></script>
-    <script>
+
         window.addEventListener('load', async () => {
-            const client = window.supabaseClient || window._supabase || window.sb;
+            const client = getSupabaseClient();
             if (!client || !client.auth) return;
 
             const { data: { session } } = await client.auth.getSession();
-            if (session) {
-                const redirectParam = new URLSearchParams(window.location.search).get('redirect');
-                const destino = redirectParam ? `${window.location.origin}/${redirectParam}` : 'minha-conta.html';
-                window.location.href = destino;
+            if (session && session.user) {
+                const perfil = await buscarPerfilUsuario(client, session.user.id);
+                redirecionarPorPerfil(perfil);
             }
         });
     </script>
