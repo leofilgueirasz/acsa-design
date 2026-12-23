@@ -476,7 +476,7 @@ function toggleSearch() {
     const searchBar = document.getElementById('search-overlay');
     const searchInput = document.getElementById('global-search-input');
     if (!searchBar) return;
-    
+
     searchBar.classList.toggle('open');
     if (searchBar.classList.contains('open') && searchInput) {
         searchInput.value = '';
@@ -494,7 +494,7 @@ function executeSearch(event) {
 function renderSearchResults(termo) {
     let resultsBox = document.getElementById('search-results-dropdown');
     const searchBar = document.getElementById('search-overlay');
-    
+
     if (!resultsBox && searchBar) {
         resultsBox = document.createElement('div');
         resultsBox.id = 'search-results-dropdown';
@@ -510,8 +510,8 @@ function renderSearchResults(termo) {
     }
 
     const catalogo = getCatalogo();
-    const encontrados = catalogo.filter(p => 
-        p.nome.toLowerCase().includes(filtro) || 
+    const encontrados = catalogo.filter(p =>
+        p.nome.toLowerCase().includes(filtro) ||
         p.categoria.toLowerCase().includes(filtro) ||
         p.subcategoria.toLowerCase().includes(filtro) ||
         (p.descricao && p.descricao.toLowerCase().includes(filtro))
@@ -587,8 +587,8 @@ function criarCardProdutoHTML(p) {
     const sufixo = getSufixoVenda(p.tipoVenda);
     const imgUrl = p.imagemPrincipal || (p.imagens && p.imagens[0]) || '';
     const semEstoque = Number(p.estoque ?? 0) <= 0;
-    const badgeTexto = semEstoque 
-        ? 'ESGOTADO' 
+    const badgeTexto = semEstoque
+        ? 'ESGOTADO'
         : ((p.fichaTecnica && p.fichaTecnica['Coleção']) ? p.fichaTecnica['Coleção'].toUpperCase() : p.subcategoria.toUpperCase());
     const favoritado = isProductFavorited(p.id);
 
@@ -599,8 +599,8 @@ function criarCardProdutoHTML(p) {
                 <button type="button" class="fav-card-btn ${favoritado ? 'active' : ''}" data-fav-id="${p.id}" onclick="toggleFavorite(event, '${p.id}')" title="Salvar nos Favoritos">
                     ${HEART_SVG}
                 </button>
-                ${imgUrl 
-                    ? `<img src="${imgUrl}" alt="${p.nome}" style="width: 100%; height: 100%; object-fit: cover;">` 
+                ${imgUrl
+                    ? `<img src="${imgUrl}" alt="${p.nome}" style="width: 100%; height: 100%; object-fit: cover;">`
                     : `<span>[ Foto ${p.categoria} ]</span>`}
             </div>
             <div class="product-details">
@@ -650,7 +650,7 @@ function filtrarProdutosPagina(linhaDesejada, categoria, subcategoria) {
 
     const catalogo = getCatalogo();
     const produtosDaLinha = catalogo.filter(p => !linhaDesejada || p.linha === linhaDesejada);
-    
+
     if (subFilterBar) {
         if (categoriaAtiva === 'Todas') {
             subFilterBar.style.display = 'none';
@@ -664,7 +664,7 @@ function filtrarProdutosPagina(linhaDesejada, categoria, subcategoria) {
             if (subcategoriasUnicas.length > 1) {
                 subFilterBar.style.display = 'flex';
                 subFilterBar.innerHTML = `<span class="sub-label">Estilo / Padrão:</span>` + subcategoriasUnicas.map(sub => `
-                    <button type="button" class="sub-btn ${sub === subcategoriaAtiva ? 'active' : ''}" 
+                    <button type="button" class="sub-btn ${sub === subcategoriaAtiva ? 'active' : ''}"
                         onclick="filtrarProdutosPagina('${linhaDesejada}', null, '${sub}')">
                         ${sub}
                     </button>
@@ -710,7 +710,7 @@ function addItemToGlobalCart(nome, detalhe, precoTotal) {
         preco: precoTotal
     });
     saveCart(cart);
-    
+
     const drawer = document.getElementById('cart-drawer');
     const overlay = document.getElementById('cart-overlay');
     if (drawer && !drawer.classList.contains('open')) {
@@ -833,7 +833,6 @@ async function sincronizarSessaoSupabase() {
 }
 
 function cadastrarNovoCliente(nome, email, senha, perfil = "cliente") {
-    // Mantido apenas como fallback de compatibilidade para páginas que ainda chamam a função
     const novo = { nome, email: email.trim(), perfil };
     localStorage.setItem('acsaUsuarioLogado', JSON.stringify(novo));
     return novo;
@@ -915,7 +914,7 @@ function atualizarEstoqueManual(produtoId, novoSaldo) {
 async function atualizarHeaderUsuario() {
     const user = await sincronizarSessaoSupabase();
     const loginLinks = document.querySelectorAll('a[href="login.html"]');
-    
+
     loginLinks.forEach(link => {
         if (user) {
             const primeiroNome = (user.nome || 'Cliente').split(' ')[0];
@@ -1122,10 +1121,19 @@ document.addEventListener('DOMContentLoaded', inicializarBotaoWhatsApp);
 // 10. MENU MOBILE AUTOMÁTICO (TODAS AS PÁGINAS)
 // ==========================================
 function inicializarMenuMobile() {
+    const header = document.querySelector('.header');
     const headerContent = document.querySelector('.header-content');
     const navLinks = headerContent ? headerContent.querySelector('.nav-links') : null;
-    if (!headerContent || !navLinks) return;
+    if (!header || !headerContent || !navLinks) return;
     if (document.getElementById('acsa-mobile-menu-btn')) return;
+
+    let backdrop = document.getElementById('acsa-mobile-nav-backdrop');
+    if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'acsa-mobile-nav-backdrop';
+        backdrop.className = 'mobile-nav-backdrop';
+        document.body.appendChild(backdrop);
+    }
 
     const btn = document.createElement('button');
     btn.id = 'acsa-mobile-menu-btn';
@@ -1135,27 +1143,37 @@ function inicializarMenuMobile() {
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '&#9776;';
 
+    const posicionarMenu = () => {
+        const rect = header.getBoundingClientRect();
+        const topPx = Math.max(64, Math.round(rect.bottom + 6));
+        document.documentElement.style.setProperty('--header-mobile-top', `${topPx}px`);
+    };
+
+    const fecharMenu = () => {
+        navLinks.classList.remove('mobile-open');
+        backdrop.classList.remove('open');
+        btn.innerHTML = '&#9776;';
+        btn.setAttribute('aria-expanded', 'false');
+    };
+
     btn.addEventListener('click', (e) => {
         e.stopPropagation();
+        posicionarMenu();
         const aberto = navLinks.classList.toggle('mobile-open');
+        backdrop.classList.toggle('open', aberto);
         btn.innerHTML = aberto ? '&times;' : '&#9776;';
         btn.setAttribute('aria-expanded', String(aberto));
     });
 
+    backdrop.addEventListener('click', fecharMenu);
+
     navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('mobile-open');
-            btn.innerHTML = '&#9776;';
-            btn.setAttribute('aria-expanded', 'false');
-        });
+        link.addEventListener('click', fecharMenu);
     });
 
-    document.addEventListener('click', (e) => {
-        if (!headerContent.contains(e.target) && navLinks.classList.contains('mobile-open')) {
-            navLinks.classList.remove('mobile-open');
-            btn.innerHTML = '&#9776;';
-            btn.setAttribute('aria-expanded', 'false');
-        }
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) fecharMenu();
+        else if (navLinks.classList.contains('mobile-open')) posicionarMenu();
     });
 
     headerContent.insertBefore(btn, navLinks);
