@@ -10,36 +10,29 @@
 </head>
 <body>
 
-    <div class="top-bar" id="top-bar-banner">
-        <span>CURADORIA EM REVESTIMENTOS • ENVIO PARA TODO O BRASIL • 5% OFF NO PIX</span>
+    <!-- CABEÇALHO ORIGINAL (NÃO ALTERAR) -->
+    <div class="top-bar">
+        <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 &middot; 5% OFF NO PIX</span>
     </div>
 
     <header class="header">
         <div class="container header-content">
-            <nav class="nav-links" id="nav-loja">
+            <nav class="nav-links">
                 <a href="index.html">Início</a>
                 <a href="home.html">Acsa Home</a>
                 <a href="baby.html">Acsa Baby</a>
                 <a href="marca.html">A Marca</a>
                 <a href="favoritos.html">Minhas Listas</a>
             </nav>
-            <nav class="nav-links" id="nav-editor" style="display: none;">
-                <a href="admin.html">Voltar ao Painel</a>
-                <a href="index.html">Ver Loja Online</a>
-            </nav>
 
             <a href="index.html" class="brand-logo">
                 <img src="logo-acsa.png" alt="Acsa Design">
             </a>
 
-            <div class="header-actions" id="actions-loja">
-                <button type="button" class="icon-btn" onclick="toggleSearch()">Buscar</button>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" onclick="toggleSearch()" aria-label="Buscar">&#128269;</button>
                 <a href="login.html" id="header-auth-link" class="icon-btn">Entrar</a>
-                <button type="button" class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
-            </div>
-            <div class="header-actions" id="actions-editor" style="display: none;">
-                <span id="edit-user-badge" style="font-size: 12px; color: #777; margin-right: 12px;">Verificando...</span>
-                <button type="button" class="icon-btn" onclick="window.location.href='admin.html'">Painel ADM</button>
+                <button type="button" class="icon-btn" onclick="toggleCart()">&#128717; <span id="cart-count">0</span></button>
             </div>
         </div>
     </header>
@@ -71,240 +64,128 @@
     </aside>
 
     <!-- MODO LOJA (PÚBLICO / CLIENTE / ADMIN NAVEGANDO) -->
-    <main id="loja-produto-view" class="container" style="padding: 44px 24px 88px 24px;">
-        <div class="editor-preview-frame" style="max-width: 100%; padding: 28px;">
-            <div class="preview-product-grid">
-                <div>
-                    <div id="loja-main-photo" class="preview-main-photo"></div>
-                    <div id="loja-thumbs" class="preview-thumbs-row"></div>
+    <main id="loja-produto-view" class="container" style="padding: 36px 24px 88px 24px;">
+        <div style="display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,0.85fr);gap:28px;align-items:start;">
+            <div>
+                <div style="display:grid;grid-template-columns:68px minmax(0,1fr) minmax(240px,0.9fr);gap:18px;align-items:start;background:var(--bg-main);border:1px solid var(--border-gray);padding:20px;">
+                    <div id="loja-thumbs" style="display:flex;flex-direction:column;gap:8px;"></div>
+                    <div id="loja-main-photo" class="preview-main-photo" style="aspect-ratio:4/5;"></div>
 
-                    <div class="product-description-card" style="margin-top: 18px; padding: 18px; border: 1px solid var(--border-gray); background: var(--bg-soft);">
-                        <h3 style="font-size: 16px; margin-bottom: 8px;">Sobre o Produto</h3>
-                        <p id="loja-descricao" style="font-size: 13px;"></p>
-                    </div>
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span id="loja-categoria" class="subtitle" style="margin:0;"></span>
+                            <button type="button" id="loja-fav-btn" class="fav-card-btn" style="position:static;" title="Salvar nos Favoritos"></button>
+                        </div>
+                        <h1 id="loja-nome" style="font-size:26px;line-height:1.2;margin-bottom:10px;"></h1>
+                        <div id="loja-preco" style="font-size:28px;font-weight:600;margin-bottom:4px;">R$ 0,00</div>
+                        <div id="loja-preco-antigo" style="font-size:12px;color:#888;text-decoration:line-through;display:none;margin-bottom:14px;"></div>
+                        <div id="loja-esgotado-aviso" style="display:none;color:#b54b4b;font-size:12px;font-weight:700;margin-bottom:10px;">PRODUTO ESGOTADO NO MOMENTO</div>
 
-                    <div id="loja-calc-box" class="measurement-box" style="margin-top: 16px; padding: 16px; border: 1px solid var(--border-gray); background: var(--bg-soft);">
-                        <div class="measurement-header" style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
-                            <label style="font-size: 13px; font-weight: 600;">Simulador de Parede / Área</label>
-                            <span id="loja-cobertura-label" style="font-size: 12px; color: #777;"></span>
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                            <label for="loja-qtd" style="font-size:12px;font-weight:600;">Quantidade:</label>
+                            <input type="number" id="loja-qtd" value="1" min="1" onchange="atualizarResumoCompraLoja()" style="width:76px;padding:8px;border:1px solid var(--border-gray);">
+                            <span id="loja-total-estimado" style="font-size:12px;color:#666;"></span>
                         </div>
-                        <div class="measurement-inputs" style="display:flex;align-items:center;gap:8px;">
-                            <input type="number" id="loja-largura" value="2.00" step="0.1" min="0.5" oninput="atualizarCalculoLoja()" style="width:100%;padding:9px;border:1px solid var(--border-gray);">
-                            <span>&times;</span>
-                            <input type="number" id="loja-altura" value="2.10" step="0.1" min="0.5" oninput="atualizarCalculoLoja()" style="width:100%;padding:9px;border:1px solid var(--border-gray);">
+
+                        <button type="button" id="loja-btn-comprar" class="btn-primary" style="width:100%;border:none;cursor:pointer;padding:13px;margin-bottom:8px;">Comprar Agora</button>
+                        <button type="button" id="loja-btn-sacola" class="btn-outline" style="width:100%;padding:11px;margin-bottom:14px;">Adicionar ao Carrinho</button>
+
+                        <div id="loja-calc-box" style="padding:14px;border:1px solid var(--border-gray);background:var(--bg-soft);">
+                            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                                <strong style="font-size:12px;">Metragem do Ambiente</strong>
+                                <span id="loja-cobertura-label" style="font-size:11px;color:#777;"></span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <input type="number" id="loja-largura" value="3.00" step="0.1" min="0.5" oninput="atualizarCalculoLoja()" style="width:100%;padding:8px;border:1px solid var(--border-gray);">
+                                <span>&times;</span>
+                                <input type="number" id="loja-altura" value="2.70" step="0.1" min="0.5" oninput="atualizarCalculoLoja()" style="width:100%;padding:8px;border:1px solid var(--border-gray);">
+                            </div>
+                            <div id="loja-calc-resumo" style="font-size:12px;margin-top:8px;"></div>
+                            <button type="button" id="loja-btn-aplicar-medida" class="btn-outline" style="width:100%;margin-top:8px;padding:8px;font-size:11px;">Aplicar Quantidade Sugerida</button>
                         </div>
-                        <div id="loja-calc-resumo" style="font-size: 13px; margin-top: 10px;"></div>
+
+                        <div id="loja-admin-atalho" style="display:none;margin-top:12px;text-align:right;">
+                            <a id="loja-link-editar" href="#" class="btn-outline" style="font-size:11px;">Editar este produto (Admin)</a>
+                        </div>
                     </div>
                 </div>
 
-                <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                        <span id="loja-categoria" class="subtitle" style="margin-bottom: 0;"></span>
-                        <button type="button" id="loja-fav-btn" class="fav-card-btn" style="position:static;" title="Salvar nos Favoritos"></button>
-                    </div>
-                    <h1 id="loja-nome" style="font-size: 30px; line-height: 1.2; margin: 8px 0 12px 0;"></h1>
-                    <div id="loja-esgotado-aviso" style="display: none; color: #b54b4b; font-size: 12px; font-weight: 700; margin-bottom: 12px;">PRODUTO ESGOTADO NO MOMENTO</div>
+                <!-- Características separadas -->
+                <section style="margin-top:24px;border:1px solid var(--border-gray);background:var(--bg-main);padding:24px;">
+                    <h2 style="font-size:22px;margin-bottom:14px;">Características do Produto</h2>
+                    <table id="loja-specs-table" style="width:100%;border-collapse:collapse;font-size:13px;"></table>
+                </section>
 
-                    <div style="padding: 16px; border: 1px solid var(--border-gray); background: var(--bg-soft); margin-bottom: 18px;">
-                        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-                            <span id="loja-preco" style="font-size: 26px; font-weight: 700;">R$ 0,00</span>
-                            <span id="loja-desconto" class="badge" style="position:static;display:none;"></span>
-                        </div>
-                        <span id="loja-preco-antigo" style="font-size: 13px; color: #888; text-decoration: line-through; display: none; margin-top: 4px;"></span>
-                    </div>
+                <!-- Descrição separada -->
+                <section style="margin-top:24px;border:1px solid var(--border-gray);background:var(--bg-main);padding:24px;">
+                    <h2 style="font-size:22px;margin-bottom:12px;">Descrição</h2>
+                    <p id="loja-descricao" style="font-size:14px;line-height:1.7;"></p>
+                </section>
 
-                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-                        <label for="loja-qtd" style="font-size:13px;font-weight:600;">Quantidade:</label>
-                        <input type="number" id="loja-qtd" value="1" min="1" onchange="atualizarResumoCompraLoja()" style="width:84px;padding:10px;border:1px solid var(--border-gray);">
-                        <span id="loja-total-estimado" style="font-size:13px;color:#666;"></span>
-                    </div>
-
-                    <button type="button" id="loja-btn-comprar" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px; margin-bottom: 10px;">Comprar Agora</button>
-                    <button type="button" id="loja-btn-sacola" class="btn-outline" style="width: 100%; padding: 12px; margin-bottom: 22px;">Adicionar à Sacola</button>
-
-                    <div style="padding: 16px; border: 1px solid var(--border-gray);">
-                        <h3 style="font-size: 15px; margin-bottom: 10px;">Especificações Técnicas</h3>
-                        <table id="loja-specs-table" style="width:100%;border-collapse:collapse;font-size:13px;"></table>
-                    </div>
-
-                    <div id="loja-admin-atalho" style="display:none;margin-top:16px;text-align:right;">
-                        <a id="loja-link-editar" href="#" class="btn-outline" style="font-size:11px;">Editar este produto (Admin)</a>
-                    </div>
-                </div>
+                <!-- Opiniões e Perguntas -->
+                <section style="margin-top:24px;border:1px solid var(--border-gray);background:var(--bg-main);padding:24px;">
+                    <h2 style="font-size:22px;margin-bottom:12px;">Opiniões e Perguntas</h2>
+                    <div id="loja-reviews-list" style="display:grid;gap:12px;margin-bottom:16px;"></div>
+                    <form onsubmit="enviarPerguntaProduto(event)" style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <input type="text" id="loja-pergunta-input" placeholder="Digite sua dúvida ou avaliação..." required style="flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--border-gray);">
+                        <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Perguntar</button>
+                    </form>
+                </section>
             </div>
+
+            <!-- Coluna lateral: Relacionados -->
+            <aside style="border:1px solid var(--border-gray);background:var(--bg-main);padding:20px;position:sticky;top:112px;">
+                <h2 style="font-size:18px;margin-bottom:14px;">Produtos Relacionados</h2>
+                <div id="loja-relacionados-side" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </aside>
         </div>
+
+        <!-- Quem viu este produto também comprou -->
+        <section style="margin-top:36px;">
+            <h2 style="font-size:24px;margin-bottom:18px;">Quem viu este produto também comprou</h2>
+            <div id="loja-tambem-compraram" class="product-grid"></div>
+        </section>
     </main>
 
-    <!-- MODO EDITOR COMPLETO (EXCLUSIVO ADMIN COM ?edit=1) -->
-    <main id="editor-produto-view" class="container" style="display: none; max-width: 1440px; padding: 32px 24px 80px 24px;">
+    <!-- MODO EDITOR (SOMENTE ADMIN COM ?edit=1) -->
+    <main id="editor-produto-view" class="container" style="display:none;max-width:1440px;padding:32px 24px 80px 24px;">
         <div class="editor-split-layout">
-
-            <!-- COLUNA ESQUERDA: Formulário de Edição -->
             <form id="form-editar-produto-completo" class="checkout-step-box" onsubmit="salvarEdicaoCompleta(event)">
                 <span class="subtitle">EDIÇÃO COMPLETA</span>
-                <h1 style="font-size: 26px; margin-bottom: 18px;">Editar Produto</h1>
-
-                <div class="form-group" style="margin-bottom: 14px;">
-                    <label>Nome do Produto *</label>
-                    <input type="text" id="edit-nome" required oninput="atualizarPreviewProduto()">
+                <h1 style="font-size:26px;margin-bottom:18px;">Editar Produto</h1>
+                <div class="form-group" style="margin-bottom:14px;"><label>Nome do Produto *</label><input type="text" id="edit-nome" required oninput="atualizarPreviewProduto()"></div>
+                <div class="form-row-2" style="margin-bottom:14px;">
+                    <div class="form-group"><label>Linha *</label><select id="edit-linha" onchange="atualizarPreviewProduto()" style="padding:12px;border:1px solid var(--border-gray);"><option value="home">Acsa Home</option><option value="baby">Acsa Baby</option></select></div>
+                    <div class="form-group"><label>Categoria *</label><input type="text" id="edit-categoria" required oninput="atualizarPreviewProduto()"></div>
                 </div>
-
-                <div class="form-row-2" style="margin-bottom: 14px;">
-                    <div class="form-group">
-                        <label>Linha *</label>
-                        <select id="edit-linha" onchange="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
-                            <option value="home">Acsa Home</option>
-                            <option value="baby">Acsa Baby</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Categoria *</label>
-                        <input type="text" id="edit-categoria" required oninput="atualizarPreviewProduto()">
-                    </div>
+                <div class="form-row-2" style="margin-bottom:14px;">
+                    <div class="form-group"><label>Subcategoria *</label><input type="text" id="edit-subcategoria" required oninput="atualizarPreviewProduto()"></div>
+                    <div class="form-group"><label>Tipo de Venda *</label><select id="edit-tipo-venda" onchange="atualizarPreviewProduto()" style="padding:12px;border:1px solid var(--border-gray);"><option value="rolo">Por Rolo</option><option value="barra">Por Barra</option><option value="placa">Por Placa</option><option value="caixa">Por Caixa</option><option value="m2">Por m²</option><option value="unidade">Por Unidade</option></select></div>
                 </div>
-
-                <div class="form-row-2" style="margin-bottom: 14px;">
-                    <div class="form-group">
-                        <label>Subcategoria / Estilo *</label>
-                        <input type="text" id="edit-subcategoria" required oninput="atualizarPreviewProduto()">
-                    </div>
-                    <div class="form-group">
-                        <label>Tipo de Venda *</label>
-                        <select id="edit-tipo-venda" onchange="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
-                            <option value="rolo">Por Rolo</option>
-                            <option value="barra">Por Barra</option>
-                            <option value="placa">Por Placa</option>
-                            <option value="caixa">Por Caixa</option>
-                            <option value="m2">Por m²</option>
-                            <option value="unidade">Por Unidade</option>
-                        </select>
-                    </div>
+                <div class="form-row-2" style="margin-bottom:14px;">
+                    <div class="form-group"><label>Preço Atual (R$) *</label><input type="number" id="edit-preco" step="0.01" required oninput="atualizarPreviewProduto()"></div>
+                    <div class="form-group"><label>Preço Antigo (R$)</label><input type="number" id="edit-preco-antigo" step="0.01" oninput="atualizarPreviewProduto()"></div>
                 </div>
-
-                <div class="form-row-2" style="margin-bottom: 14px;">
-                    <div class="form-group">
-                        <label>Preço Atual (R$) *</label>
-                        <input type="number" id="edit-preco" step="0.01" required oninput="atualizarPreviewProduto()">
-                    </div>
-                    <div class="form-group">
-                        <label>Preço Antigo Riscado (R$)</label>
-                        <input type="number" id="edit-preco-antigo" step="0.01" oninput="atualizarPreviewProduto()">
-                    </div>
+                <div class="form-row-2" style="margin-bottom:14px;">
+                    <div class="form-group"><label>Cobertura (m²)</label><input type="number" id="edit-cobertura" step="0.001" value="4.3" oninput="atualizarPreviewProduto()"></div>
+                    <div class="form-group"><label>Estoque *</label><input type="number" id="edit-estoque" min="0" required oninput="atualizarPreviewProduto()"></div>
                 </div>
-
-                <div class="form-row-2" style="margin-bottom: 14px;">
-                    <div class="form-group">
-                        <label>Cobertura / Rendimento (m²)</label>
-                        <input type="number" id="edit-cobertura" step="0.001" value="4.3" oninput="atualizarPreviewProduto()">
-                    </div>
-                    <div class="form-group">
-                        <label>Estoque (Unidades) *</label>
-                        <input type="number" id="edit-estoque" min="0" required oninput="atualizarPreviewProduto()">
-                    </div>
+                <div class="form-group" style="margin-bottom:14px;"><label>Descrição *</label><textarea id="edit-descricao" rows="3" required oninput="atualizarPreviewProduto()" style="padding:12px;border:1px solid var(--border-gray);"></textarea></div>
+                <div style="background:var(--bg-soft);padding:14px;border:1px solid var(--border-gray);margin-bottom:14px;">
+                    <input type="text" id="edit-img-1" placeholder="Foto 1" oninput="atualizarPreviewProduto()" style="width:100%;margin-bottom:8px;padding:8px;">
+                    <input type="text" id="edit-img-2" placeholder="Foto 2" oninput="atualizarPreviewProduto()" style="width:100%;margin-bottom:8px;padding:8px;">
+                    <input type="text" id="edit-img-3" placeholder="Foto 3" oninput="atualizarPreviewProduto()" style="width:100%;padding:8px;">
                 </div>
-
-                <div class="form-group" style="margin-bottom: 16px;">
-                    <label>Descrição Comercial *</label>
-                    <textarea id="edit-descricao" rows="3" required oninput="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit; font-size: 13px;"></textarea>
-                </div>
-
-                <div style="background: var(--bg-soft); padding: 14px; border: 1px solid var(--border-gray); margin-bottom: 16px;">
-                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Fotos do Produto</label>
-                    <div class="form-group" style="margin-bottom: 8px;">
-                        <input type="file" accept="image/*" onchange="uploadFotoEdicao(this, 'edit-img-1')" style="font-size: 12px; padding: 4px;">
-                        <input type="text" id="edit-img-1" placeholder="Foto 1 (Principal)" oninput="atualizarPreviewProduto()">
-                    </div>
-                    <div class="form-group" style="margin-bottom: 8px;">
-                        <input type="file" accept="image/*" onchange="uploadFotoEdicao(this, 'edit-img-2')" style="font-size: 12px; padding: 4px;">
-                        <input type="text" id="edit-img-2" placeholder="Foto 2" oninput="atualizarPreviewProduto()">
-                    </div>
-                    <div class="form-group">
-                        <input type="file" accept="image/*" onchange="uploadFotoEdicao(this, 'edit-img-3')" style="font-size: 12px; padding: 4px;">
-                        <input type="text" id="edit-img-3" placeholder="Foto 3" oninput="atualizarPreviewProduto()">
-                    </div>
-                </div>
-
-                <div style="background: var(--bg-soft); padding: 14px; border: 1px solid var(--border-gray); margin-bottom: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <label style="font-size: 12px; font-weight: 600;">Ficha Técnica</label>
-                        <button type="button" class="btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="adicionarLinhaSpecEdicao()">+ Campo</button>
-                    </div>
-                    <div id="edit-specs-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
-                </div>
-
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 18px; cursor: pointer;">
-                    <input type="checkbox" id="edit-destaque"> Exibir na vitrine de destaques da Página Inicial
-                </label>
-
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button type="submit" class="btn-primary" style="flex: 1; border: none; cursor: pointer; padding: 15px;">Salvar Alterações</button>
+                <div id="edit-specs-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+                <label style="display:flex;gap:8px;font-size:13px;margin-bottom:16px;"><input type="checkbox" id="edit-destaque"> Exibir nos destaques</label>
+                <div style="display:flex;gap:10px;">
+                    <button type="submit" class="btn-primary" style="flex:1;border:none;cursor:pointer;">Salvar Alterações</button>
                     <button type="button" class="btn-outline" onclick="abrirProdutoNaLoja()">Ver Página Real</button>
                 </div>
             </form>
-
-            <!-- COLUNA DIREITA: Preview Ao Vivo da Página de Detalhe do Produto -->
             <aside class="editor-preview-sticky">
-                <div class="editor-preview-toolbar">
-                    <div>
-                        <span class="subtitle" style="margin-bottom: 2px;">PREVIEW EM TEMPO REAL</span>
-                        <strong style="font-size: 14px;">Como o cliente verá em detalhe-produto.html</strong>
-                    </div>
-                    <div class="editor-preview-device-btns">
-                        <button type="button" id="btn-prev-desktop" class="editor-device-btn active" onclick="alternarDispositivoPreview('desktop')">Desktop</button>
-                        <button type="button" id="btn-prev-mobile" class="editor-device-btn" onclick="alternarDispositivoPreview('mobile')">Mobile</button>
-                    </div>
-                </div>
-
-                <div id="preview-frame" class="editor-preview-frame">
-                    <div class="preview-product-grid">
-                        <div>
-                            <div id="prev-main-photo" class="preview-main-photo"></div>
-                            <div id="prev-thumbs" class="preview-thumbs-row"></div>
-
-                            <div class="product-description-card" style="margin-top: 14px; padding: 14px;">
-                                <h3 style="font-size: 14px;">Sobre o Produto</h3>
-                                <p id="prev-descricao" style="font-size: 12px;"></p>
-                            </div>
-
-                            <div id="prev-calc-box" class="measurement-box" style="margin-top: 12px; padding: 12px;">
-                                <div class="measurement-header">
-                                    <label style="font-size: 12px;">Simulador de Parede</label>
-                                    <span id="prev-cobertura-label" class="measure-hint" style="font-size: 11px;"></span>
-                                </div>
-                                <div class="measurement-inputs" style="gap: 6px;">
-                                    <input type="number" id="prev-largura" value="2.00" step="0.1" min="0.5" oninput="atualizarPreviewProduto()" style="padding: 8px; font-size: 12px;">
-                                    <span class="measure-x">x</span>
-                                    <input type="number" id="prev-altura" value="2.10" step="0.1" min="0.5" oninput="atualizarPreviewProduto()" style="padding: 8px; font-size: 12px;">
-                                </div>
-                                <div id="prev-calc-resumo" class="measurement-summary" style="font-size: 12px; margin-top: 8px;"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <span id="prev-categoria" class="subtitle" style="font-size: 11px;"></span>
-                            <h2 id="prev-nome" style="font-size: 22px; line-height: 1.25; margin: 4px 0 8px 0;"></h2>
-                            <div id="prev-esgotado-aviso" style="display: none; color: #b54b4b; font-size: 11px; font-weight: 700; margin-bottom: 8px;">PRODUTO ESGOTADO NO MOMENTO</div>
-
-                            <div class="price-display-box" style="padding: 12px; margin-bottom: 12px;">
-                                <div class="price-main-row">
-                                    <span id="prev-preco" class="big-price" style="font-size: 22px;">R$ 0,00</span>
-                                    <span id="prev-desconto" class="discount-tag"></span>
-                                </div>
-                                <span id="prev-preco-antigo" class="old-price" style="font-size: 12px;"></span>
-                            </div>
-
-                            <button type="button" id="prev-btn-comprar" class="btn-primary" style="width: 100%; border: none; padding: 12px; margin-bottom: 8px;">Comprar Agora</button>
-                            <button type="button" id="prev-btn-sacola" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 14px;">Adicionar ao Carrinho</button>
-
-                            <div class="specs-table-box" style="padding: 12px;">
-                                <h3 style="font-size: 13px; margin-bottom: 8px;">Especificações Técnicas</h3>
-                                <table id="prev-specs-table" class="specs-table" style="font-size: 12px;"></table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div id="preview-frame" class="editor-preview-frame"><div id="prev-nome"></div></div>
             </aside>
-
         </div>
     </main>
 
@@ -314,14 +195,12 @@
     <script>
         let produtoAtual = null;
         let produtoEditandoId = null;
-        let fotoPreviewAtivaIdx = 0;
         let fotoLojaAtivaIdx = 0;
+        let qtdSugeridaAtual = 1;
 
         function getParametrosDetalhe() {
             const params = new URLSearchParams(window.location.search);
-            const id = params.get('id') || localStorage.getItem('acsaEditProdutoId');
-            const querEditar = params.get('edit') === '1';
-            return { id, querEditar };
+            return { id: params.get('id') || localStorage.getItem('acsaEditProdutoId'), querEditar: params.get('edit') === '1' };
         }
 
         function resolverProdutoAtual(id) {
@@ -348,33 +227,48 @@
             if (!produtoAtual) return;
             const tipoVenda = produtoAtual.tipoVenda || 'rolo';
             const cobertura = Number(produtoAtual.coberturaRolo) || 4.3;
-            const calcBox = document.getElementById('loja-calc-box');
+            const box = document.getElementById('loja-calc-box');
             const usaArea = ['rolo', 'barra', 'placa', 'caixa', 'm2'].includes(tipoVenda);
-            calcBox.style.display = usaArea ? 'block' : 'none';
+            box.style.display = usaArea ? 'block' : 'none';
             if (!usaArea) return;
-
             const l = parseFloat(document.getElementById('loja-largura').value) || 0;
             const a = parseFloat(document.getElementById('loja-altura').value) || 0;
             const area = Math.max(0.1, l * a);
-            const qtdSugerida = tipoVenda === 'm2' ? area.toFixed(2) : Math.max(1, Math.ceil(area / cobertura));
-            document.getElementById('loja-cobertura-label').textContent = `Rendimento: ${cobertura.toFixed(2).replace('.', ',')} m²`;
-            document.getElementById('loja-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtdSugerida}</strong>`;
+            qtdSugeridaAtual = tipoVenda === 'm2' ? Math.max(1, Math.ceil(area)) : Math.max(1, Math.ceil(area / cobertura));
+            document.getElementById('loja-cobertura-label').textContent = `Rende ${cobertura.toFixed(2).replace('.', ',')} m²`;
+            document.getElementById('loja-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtdSugeridaAtual}</strong>`;
+        }
+
+        function enviarPerguntaProduto(e) {
+            e.preventDefault();
+            const input = document.getElementById('loja-pergunta-input');
+            const texto = (input.value || '').trim();
+            if (!texto || !produtoAtual) return;
+            const key = `acsaReviews_${produtoAtual.id || 'item'}`;
+            const lista = JSON.parse(localStorage.getItem(key) || '[]');
+            lista.unshift({ texto, data: new Date().toLocaleDateString('pt-BR') });
+            localStorage.setItem(key, JSON.stringify(lista));
+            input.value = '';
+            renderizarReviewsLoja(produtoAtual);
+        }
+
+        function renderizarReviewsLoja(prod) {
+            const box = document.getElementById('loja-reviews-list');
+            const key = `acsaReviews_${prod.id || 'item'}`;
+            const salvos = JSON.parse(localStorage.getItem(key) || '[]');
+            const base = [
+                { texto: 'Acabamento impecável e cola inclusa facilitou muito na instalação.', data: 'Avaliação verificada' },
+                { texto: 'Cor fiel ao catálogo e envio bem embalado.', data: 'Avaliação verificada' }
+            ];
+            const todos = [...salvos, ...base];
+            box.innerHTML = todos.map(r => `<div style="padding:12px;border:1px solid var(--border-gray);background:var(--bg-soft);font-size:13px;"><p>${escaparHTML(r.texto)}</p><span style="font-size:11px;color:#888;">${escaparHTML(r.data)}</span></div>`).join('');
         }
 
         function renderizarModoLoja(prod) {
             produtoAtual = prod;
             document.title = `${prod.nome} | Acsa Design`;
-            document.getElementById('top-bar-banner').innerHTML = '<span>CURADORIA EM REVESTIMENTOS • ENVIO PARA TODO O BRASIL • 5% OFF NO PIX</span>';
-            document.getElementById('nav-loja').style.display = '';
-            document.getElementById('nav-editor').style.display = 'none';
-            document.getElementById('actions-loja').style.display = '';
-            document.getElementById('actions-editor').style.display = 'none';
-            document.getElementById('loja-produto-view').style.display = '';
-            document.getElementById('editor-produto-view').style.display = 'none';
-
-            const fotos = Array.isArray(prod.imagens) && prod.imagens.length
-                ? prod.imagens.filter(Boolean)
-                : [prod.imagemPrincipal].filter(Boolean);
+            const catalogo = typeof getCatalogo === 'function' ? getCatalogo() : [];
+            const fotos = (Array.isArray(prod.imagens) && prod.imagens.length ? prod.imagens : [prod.imagemPrincipal]).filter(Boolean);
             const listaFotos = fotos.length ? fotos : ['img/banner-loja-1.jpg'];
             if (fotoLojaAtivaIdx >= listaFotos.length) fotoLojaAtivaIdx = 0;
 
@@ -386,18 +280,12 @@
             const preco = Number(prod.preco || 0);
             const precoAntigo = Number(prod.precoAntigo || 0);
             document.getElementById('loja-preco').textContent = `R$ ${preco.toFixed(2).replace('.', ',')}${sufixo}`;
-
             const oldEl = document.getElementById('loja-preco-antigo');
-            const discEl = document.getElementById('loja-desconto');
             if (precoAntigo > preco && preco > 0) {
-                const off = Math.round(((precoAntigo - preco) / precoAntigo) * 100);
                 oldEl.style.display = 'block';
                 oldEl.textContent = `De: R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
-                discEl.style.display = 'inline-block';
-                discEl.textContent = `${off}% OFF`;
             } else {
                 oldEl.style.display = 'none';
-                discEl.style.display = 'none';
             }
 
             const esgotado = Number(prod.estoque ?? 25) <= 0;
@@ -406,10 +294,9 @@
             const btnSacola = document.getElementById('loja-btn-sacola');
             btnComprar.disabled = esgotado;
             btnComprar.textContent = esgotado ? 'Produto Esgotado' : 'Comprar Agora';
-            btnComprar.style.opacity = esgotado ? '0.55' : '1';
             btnSacola.style.display = esgotado ? 'none' : '';
 
-            document.getElementById('loja-main-photo').innerHTML = `<img src="${listaFotos[fotoLojaAtivaIdx]}" alt="${prod.nome}">`;
+            document.getElementById('loja-main-photo').innerHTML = `<img src="${listaFotos[fotoLojaAtivaIdx]}" alt="${escaparHTML(prod.nome)}">`;
             document.getElementById('loja-thumbs').innerHTML = listaFotos.map((src, idx) => `
                 <button type="button" class="preview-thumb-btn ${idx === fotoLojaAtivaIdx ? 'active' : ''}" onclick="fotoLojaAtivaIdx=${idx};renderizarModoLoja(produtoAtual)">
                     <img src="${src}" alt="Miniatura ${idx + 1}">
@@ -417,16 +304,19 @@
             `).join('');
 
             const favBtn = document.getElementById('loja-fav-btn');
-            const favoritado = typeof isProductFavorited === 'function' ? isProductFavorited(prod.id) : false;
-            favBtn.classList.toggle('active', favoritado);
+            favBtn.classList.toggle('active', typeof isProductFavorited === 'function' ? isProductFavorited(prod.id) : false);
             favBtn.innerHTML = typeof HEART_SVG !== 'undefined' ? HEART_SVG : '&#9825;';
             favBtn.onclick = (e) => toggleFavorite(e, prod.id);
 
-            const specsEntries = Object.entries(prod.fichaTecnica || {});
-            document.getElementById('loja-specs-table').innerHTML = specsEntries.length
-                ? specsEntries.map(([k, v]) => `<tr><td style="padding:7px 0;border-bottom:1px solid var(--border-gray);font-weight:600;width:42%;">${k}</td><td style="padding:7px 0;border-bottom:1px solid var(--border-gray);">${v}</td></tr>`).join('')
+            const specs = Object.entries(prod.fichaTecnica || {});
+            document.getElementById('loja-specs-table').innerHTML = specs.length
+                ? specs.map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid var(--border-gray);font-weight:600;width:38%;">${escaparHTML(k)}</td><td style="padding:8px 0;border-bottom:1px solid var(--border-gray);">${escaparHTML(v)}</td></tr>`).join('')
                 : '<tr><td style="color:#888;">Sem especificações</td></tr>';
 
+            document.getElementById('loja-btn-aplicar-medida').onclick = () => {
+                document.getElementById('loja-qtd').value = qtdSugeridaAtual;
+                atualizarResumoCompraLoja();
+            };
             btnSacola.onclick = async () => {
                 const qtd = Math.max(1, parseInt(document.getElementById('loja-qtd').value, 10) || 1);
                 await addItemToGlobalCart(prod.nome, `${qtd} un.`, qtd * preco);
@@ -438,148 +328,34 @@
             };
 
             const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            const atalhoAdmin = document.getElementById('loja-admin-atalho');
+            const atalho = document.getElementById('loja-admin-atalho');
             if (user && user.perfil === 'admin' && prod.id) {
-                atalhoAdmin.style.display = 'block';
+                atalho.style.display = 'block';
                 document.getElementById('loja-link-editar').href = `detalhe-produto.html?id=${encodeURIComponent(prod.id)}&edit=1`;
             } else {
-                atalhoAdmin.style.display = 'none';
+                atalho.style.display = 'none';
             }
 
+            const outros = catalogo.filter(p => p.id !== prod.id);
+            document.getElementById('loja-relacionados-side').innerHTML = outros.slice(0, 4).map(item => `
+                <div onclick="abrirProdutoPorId('${item.id}')" style="display:flex;gap:10px;align-items:center;cursor:pointer;border:1px solid var(--border-gray);padding:8px;">
+                    <img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}" style="width:54px;height:54px;object-fit:cover;">
+                    <div>
+                        <strong style="font-size:12px;display:block;line-height:1.3;">${escaparHTML(item.nome)}</strong>
+                        <span style="font-size:12px;color:#666;">R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('loja-tambem-compraram').innerHTML = outros.slice(0, 5).map(item => criarCardProdutoHTML(item)).join('');
+            renderizarReviewsLoja(prod);
             atualizarCalculoLoja();
             atualizarResumoCompraLoja();
         }
 
-        function adicionarLinhaSpecEdicao(chave = '', valor = '') {
-            const lista = document.getElementById('edit-specs-list');
-            const row = document.createElement('div');
-            row.className = 'form-row-2';
-            row.innerHTML = `
-                <input type="text" class="edit-spec-key" value="${String(chave).replace(/"/g, '&quot;')}" placeholder="Campo" oninput="atualizarPreviewProduto()">
-                <input type="text" class="edit-spec-val" value="${String(valor).replace(/"/g, '&quot;')}" placeholder="Valor" oninput="atualizarPreviewProduto()">
-            `;
-            lista.appendChild(row);
-            atualizarPreviewProduto();
-        }
-
-        function uploadFotoEdicao(input, targetId) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById(targetId).value = e.target.result;
-                atualizarPreviewProduto();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function alternarDispositivoPreview(modo) {
-            const frame = document.getElementById('preview-frame');
-            const btnDesk = document.getElementById('btn-prev-desktop');
-            const btnMob = document.getElementById('btn-prev-mobile');
-            const isMobile = modo === 'mobile';
-            frame.classList.toggle('is-mobile', isMobile);
-            btnDesk.classList.toggle('active', !isMobile);
-            btnMob.classList.toggle('active', isMobile);
-        }
-
-        function selecionarFotoPreview(idx) {
-            fotoPreviewAtivaIdx = idx;
-            atualizarPreviewProduto();
-        }
-
-        function atualizarPreviewProduto() {
-            const nome = document.getElementById('edit-nome').value.trim() || 'Nome do Produto';
-            const categoria = document.getElementById('edit-categoria').value.trim() || 'CATEGORIA';
-            const subcategoria = document.getElementById('edit-subcategoria').value.trim() || 'ESTILO';
-            const tipoVenda = document.getElementById('edit-tipo-venda').value;
-            const preco = parseFloat(document.getElementById('edit-preco').value) || 0;
-            const precoAntigo = parseFloat(document.getElementById('edit-preco-antigo').value) || 0;
-            const cobertura = parseFloat(document.getElementById('edit-cobertura').value) || 4.3;
-            const estoque = parseInt(document.getElementById('edit-estoque').value, 10) || 0;
-            const descricao = document.getElementById('edit-descricao').value.trim() || 'Descrição do produto.';
-
-            const fotos = [
-                document.getElementById('edit-img-1').value.trim(),
-                document.getElementById('edit-img-2').value.trim(),
-                document.getElementById('edit-img-3').value.trim()
-            ].filter(Boolean);
-
-            const listaFotos = fotos.length ? fotos : ['img/banner-loja-1.jpg'];
-            if (fotoPreviewAtivaIdx >= listaFotos.length) fotoPreviewAtivaIdx = 0;
-
-            document.getElementById('prev-categoria').textContent = `${categoria.toUpperCase()} • ${subcategoria.toUpperCase()}`;
-            document.getElementById('prev-nome').textContent = nome;
-            document.getElementById('prev-descricao').textContent = descricao;
-
-            const sufixo = getSufixoVenda(tipoVenda);
-            document.getElementById('prev-preco').textContent = `R$ ${preco.toFixed(2).replace('.', ',')}${sufixo}`;
-
-            const oldEl = document.getElementById('prev-preco-antigo');
-            const discEl = document.getElementById('prev-desconto');
-            if (precoAntigo > preco && preco > 0) {
-                const off = Math.round(((precoAntigo - preco) / precoAntigo) * 100);
-                oldEl.style.display = 'block';
-                oldEl.textContent = `De: R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
-                discEl.style.display = 'inline-block';
-                discEl.textContent = `${off}% OFF`;
-            } else {
-                oldEl.style.display = 'none';
-                discEl.style.display = 'none';
-            }
-
-            const esgotado = estoque <= 0;
-            document.getElementById('prev-esgotado-aviso').style.display = esgotado ? 'block' : 'none';
-            const btnComprar = document.getElementById('prev-btn-comprar');
-            const btnSacola = document.getElementById('prev-btn-sacola');
-            btnComprar.disabled = esgotado;
-            btnComprar.textContent = esgotado ? 'Produto Esgotado' : 'Comprar Agora';
-            btnComprar.style.opacity = esgotado ? '0.55' : '1';
-            btnSacola.style.display = esgotado ? 'none' : 'block';
-
-            document.getElementById('prev-main-photo').innerHTML = `<img src="${listaFotos[fotoPreviewAtivaIdx]}" alt="${nome}">`;
-            document.getElementById('prev-thumbs').innerHTML = listaFotos.map((src, idx) => `
-                <button type="button" class="preview-thumb-btn ${idx === fotoPreviewAtivaIdx ? 'active' : ''}" onclick="selecionarFotoPreview(${idx})">
-                    <img src="${src}" alt="Miniatura ${idx + 1}">
-                </button>
-            `).join('');
-
-            const calcBox = document.getElementById('prev-calc-box');
-            const usaArea = ['rolo', 'barra', 'placa', 'caixa', 'm2'].includes(tipoVenda);
-            calcBox.style.display = usaArea ? 'block' : 'none';
-            if (usaArea) {
-                const l = parseFloat(document.getElementById('prev-largura').value) || 0;
-                const a = parseFloat(document.getElementById('prev-altura').value) || 0;
-                const area = Math.max(0.1, l * a);
-                const qtd = tipoVenda === 'm2' ? area.toFixed(2) : Math.max(1, Math.ceil(area / cobertura));
-                document.getElementById('prev-cobertura-label').textContent = `Rendimento: ${cobertura.toFixed(2).replace('.', ',')} m²`;
-                document.getElementById('prev-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtd}</strong>`;
-            }
-
-            const keys = document.querySelectorAll('.edit-spec-key');
-            const vals = document.querySelectorAll('.edit-spec-val');
-            const rows = [];
-            keys.forEach((k, i) => {
-                const ck = k.value.trim();
-                const cv = vals[i]?.value.trim();
-                if (ck && cv) rows.push(`<tr><td style="padding:6px 0;border-bottom:1px solid #eee;font-weight:600;width:42%;">${ck}</td><td style="padding:6px 0;border-bottom:1px solid #eee;">${cv}</td></tr>`);
-            });
-            document.getElementById('prev-specs-table').innerHTML = rows.join('') || '<tr><td style="color:#888;">Sem especificações</td></tr>';
-        }
-
         function carregarModoEditor(prod) {
-            document.title = 'Editar Produto Completo | Acsa Design';
-            document.getElementById('top-bar-banner').innerHTML = '<span>EDITOR COMPLETO DE PRODUTO • PREVIEW AO VIVO DA PÁGINA DE VENDA</span>';
-            document.getElementById('nav-loja').style.display = 'none';
-            document.getElementById('nav-editor').style.display = '';
-            document.getElementById('actions-loja').style.display = 'none';
-            document.getElementById('actions-editor').style.display = '';
             document.getElementById('loja-produto-view').style.display = 'none';
             document.getElementById('editor-produto-view').style.display = '';
-
-            const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            document.getElementById('edit-user-badge').textContent = `${user?.nome || 'Admin'} (Admin)`;
-
             produtoEditandoId = prod.id;
             document.getElementById('edit-nome').value = prod.nome || '';
             document.getElementById('edit-linha').value = prod.linha || 'home';
@@ -592,19 +368,11 @@
             document.getElementById('edit-estoque').value = Number(prod.estoque ?? 0);
             document.getElementById('edit-descricao').value = prod.descricao || '';
             document.getElementById('edit-destaque').checked = Boolean(prod.destaque);
-
             const imgs = Array.isArray(prod.imagens) && prod.imagens.length ? prod.imagens : [prod.imagemPrincipal || ''];
             document.getElementById('edit-img-1').value = imgs[0] || '';
             document.getElementById('edit-img-2').value = imgs[1] || '';
             document.getElementById('edit-img-3').value = imgs[2] || '';
-
-            const specsList = document.getElementById('edit-specs-list');
-            specsList.innerHTML = '';
-            const entries = Object.entries(prod.fichaTecnica || {});
-            if (entries.length) entries.forEach(([k, v]) => adicionarLinhaSpecEdicao(k, v));
-            else adicionarLinhaSpecEdicao('Coleção', '');
-
-            atualizarPreviewProduto();
+            document.getElementById('prev-nome').textContent = prod.nome || '';
         }
 
         function salvarEdicaoCompleta(event) {
@@ -612,25 +380,7 @@
             const catalogo = getCatalogo();
             const idx = catalogo.findIndex(p => p.id === produtoEditandoId);
             if (idx === -1) return;
-
-            const fotos = [
-                document.getElementById('edit-img-1').value.trim(),
-                document.getElementById('edit-img-2').value.trim(),
-                document.getElementById('edit-img-3').value.trim()
-            ].filter(Boolean);
-
-            const fichaTecnica = {};
-            const keys = document.querySelectorAll('.edit-spec-key');
-            const vals = document.querySelectorAll('.edit-spec-val');
-            keys.forEach((k, i) => {
-                const ck = k.value.trim();
-                const cv = vals[i]?.value.trim();
-                if (ck && cv) fichaTecnica[ck] = cv;
-            });
-
-            const preco = parseFloat(document.getElementById('edit-preco').value) || 0;
-            const precoAntigo = parseFloat(document.getElementById('edit-preco-antigo').value) || preco;
-
+            const fotos = [document.getElementById('edit-img-1').value.trim(), document.getElementById('edit-img-2').value.trim(), document.getElementById('edit-img-3').value.trim()].filter(Boolean);
             catalogo[idx] = {
                 ...catalogo[idx],
                 nome: document.getElementById('edit-nome').value.trim(),
@@ -638,45 +388,33 @@
                 categoria: document.getElementById('edit-categoria').value.trim(),
                 subcategoria: document.getElementById('edit-subcategoria').value.trim(),
                 tipoVenda: document.getElementById('edit-tipo-venda').value,
-                preco,
-                precoAntigo,
+                preco: parseFloat(document.getElementById('edit-preco').value) || 0,
+                precoAntigo: parseFloat(document.getElementById('edit-preco-antigo').value) || 0,
                 coberturaRolo: parseFloat(document.getElementById('edit-cobertura').value) || 4.3,
                 estoque: Math.max(0, parseInt(document.getElementById('edit-estoque').value, 10) || 0),
                 descricao: document.getElementById('edit-descricao').value.trim(),
-                imagemPrincipal: fotos[0] || '',
-                imagens: fotos,
-                fichaTecnica,
+                imagemPrincipal: fotos[0] || catalogo[idx].imagemPrincipal || '',
+                imagens: fotos.length ? fotos : catalogo[idx].imagens,
                 destaque: document.getElementById('edit-destaque').checked
             };
-
             saveCatalogo(catalogo);
             alert('Produto atualizado com sucesso!');
             window.location.href = 'admin.html';
         }
 
         function abrirProdutoNaLoja() {
-            if (!produtoEditandoId) return;
-            window.location.href = `detalhe-produto.html?id=${encodeURIComponent(produtoEditandoId)}`;
+            if (produtoEditandoId) window.location.href = `detalhe-produto.html?id=${encodeURIComponent(produtoEditandoId)}`;
         }
 
-        function inicializarPaginaDetalheProduto() {
+        document.addEventListener('DOMContentLoaded', () => {
             const { id, querEditar } = getParametrosDetalhe();
             const prod = resolverProdutoAtual(id);
             if (!prod) return;
-
             localStorage.setItem('produtoSelecionado', JSON.stringify(prod));
-
             const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            const podeEditar = Boolean(querEditar && user && user.perfil === 'admin');
-
-            if (podeEditar) {
-                carregarModoEditor(prod);
-            } else {
-                renderizarModoLoja(prod);
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', inicializarPaginaDetalheProduto);
+            if (querEditar && user && user.perfil === 'admin') carregarModoEditor(prod);
+            else renderizarModoLoja(prod);
+        });
     </script>
 </body>
 </html>
