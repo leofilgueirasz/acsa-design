@@ -1222,7 +1222,7 @@ body.dark-mode .decl-icon-list {
     position: relative;
     background:
         linear-gradient(rgba(18, 18, 18, 0.62), rgba(18, 18, 18, 0.62)),
-        url("img/banner-trabalhe-conosco.jpg") center / cover no-repeat;
+        url("img/banner-trabalhe-conosco.webp") center / cover no-repeat;
     color: #ffffff;
 }
 
