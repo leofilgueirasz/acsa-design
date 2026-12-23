@@ -108,49 +108,43 @@
     <main class="legal-page-main">
         <div class="legal-card">
             <h2>Candidatura para Entrevista</h2>
-            <form id="form-trabalhe-conosco" class="auth-form" action="https://formsubmit.co/b107130c186edfcee30e6713280da773" method="POST" enctype="multipart/form-data">
-                <input type="hidden" name="_subject" value="Acsa Design | Nova candidatura — Trabalhe Conosco">
-                <input type="hidden" name="_template" value="box">
-                <input type="hidden" name="_captcha" value="false">
-
+            <form id="form-trabalhe-conosco" class="auth-form" method="POST" enctype="multipart/form-data">
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-nome">Nome completo *</label>
-                        <input id="cand-nome" name="Candidato" type="text" required>
+                        <input id="cand-nome" name="nome" type="text" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-email">E-mail *</label>
-                        <input id="cand-email" name="E-mail" type="email" required>
+                        <input id="cand-email" name="email" type="email" required>
                     </div>
                 </div>
                 <div class="form-row-2">
                     <div class="form-group">
                         <label for="cand-telefone">WhatsApp / Telefone *</label>
-                        <input id="cand-telefone" name="WhatsApp / Telefone" type="tel" required>
+                        <input id="cand-telefone" name="telefone" type="tel" required>
                     </div>
                     <div class="form-group">
                         <label for="cand-area">Área de interesse *</label>
-                        <input id="cand-area" name="Área de interesse" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
+                        <input id="cand-area" name="area" type="text" placeholder="Ex.: Consultor de Vendas, Arquiteto Parceiro, Instalador" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="cand-portfolio">LinkedIn, Portfólio ou Drive do Currículo</label>
-                    <input id="cand-portfolio" name="Portfólio / Drive" type="url" placeholder="https://...">
+                    <input id="cand-portfolio" name="portfolio" type="url" placeholder="https://...">
                 </div>
                 <div class="form-group">
                     <label for="cand-curriculo">Anexar currículo (PDF, DOC ou DOCX)</label>
-                    <input id="cand-curriculo" name="attachment" type="file" accept=".pdf,.doc,.docx">
+                    <input id="cand-curriculo" name="curriculo" type="file" accept=".pdf,.doc,.docx">
                 </div>
                 <div class="form-group">
                     <label for="cand-resumo">Resumo profissional e disponibilidade *</label>
-                    <textarea id="cand-resumo" name="Resumo e disponibilidade" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
+                    <textarea id="cand-resumo" name="resumo" rows="5" style="padding:12px 14px;border:1px solid var(--border-gray);font-family:inherit;" required></textarea>
                 </div>
                 <button type="submit" id="btn-enviar-cand" class="btn-primary" style="border:none;cursor:pointer;">Enviar Candidatura</button>
             </form>
         </div>
     </main>
-
-    <iframe name="formsubmit_hidden_iframe" id="formsubmit_hidden_iframe" style="display:none;" title="Envio de candidatura"></iframe>
 
     <div id="modal-cand-sucesso" class="cand-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-cand-titulo" aria-hidden="true">
         <div class="cand-modal-card">
@@ -190,7 +184,7 @@
             const botao = document.getElementById('btn-enviar-cand');
             const modal = document.getElementById('modal-cand-sucesso');
             const btnFechar = document.getElementById('btn-fechar-modal-cand');
-            const formSubmitKey = 'b107130c186edfcee30e6713280da773';
+            const endpointApi = '/api/candidatura';
             const maxBytes = 5 * 1024 * 1024;
             let envioEmAndamento = false;
 
@@ -213,41 +207,15 @@
                 if (e.key === 'Escape' && modal.classList.contains('is-open')) fecharModal();
             });
 
-            function enviarViaIframe(registro) {
-                const iframe = document.getElementById('formsubmit_hidden_iframe');
-                const tempForm = document.createElement('form');
-                tempForm.method = 'POST';
-                tempForm.action = 'https://formsubmit.co/' + formSubmitKey;
-                tempForm.target = 'formsubmit_hidden_iframe';
-                tempForm.style.display = 'none';
-
-                const campos = {
-                    _subject: 'Acsa Design | Nova candidatura — Trabalhe Conosco',
-                    _template: 'box',
-                    _captcha: 'false',
-                    _replyto: registro.email,
-                    Candidato: registro.nome,
-                    'E-mail': registro.email,
-                    'WhatsApp / Telefone': registro.telefone,
-                    'Área de interesse': registro.area,
-                    'Portfólio / Drive': registro.portfolio || 'Não informado',
-                    'Currículo anexado': registro.arquivoNome || 'Não anexado',
-                    'Resumo e disponibilidade': registro.resumo
-                };
-
-                Object.entries(campos).forEach(([chave, valor]) => {
-                    const input = document.createElement('input');
-                    input.type = 'hidden';
-                    input.name = chave;
-                    input.value = valor;
-                    tempForm.appendChild(input);
-                });
-
-                document.body.appendChild(tempForm);
-                tempForm.submit();
-                setTimeout(() => {
-                    if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
-                }, 4000);
+            async function lerArquivoBase64(arquivo) {
+                const buffer = await arquivo.arrayBuffer();
+                const bytes = new Uint8Array(buffer);
+                const chunkSize = 0x8000;
+                let binario = '';
+                for (let i = 0; i < bytes.length; i += chunkSize) {
+                    binario += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+                }
+                return btoa(binario);
             }
 
             form.addEventListener('submit', async (e) => {
@@ -278,58 +246,49 @@
                 const textoOriginal = botao.innerText;
                 botao.innerText = 'ENVIANDO...';
 
-                const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
-                lista.unshift(registro);
-                localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
-
-                const formData = new FormData();
-                formData.append('_subject', 'Acsa Design | Nova candidatura — Trabalhe Conosco');
-                formData.append('_template', 'box');
-                formData.append('_captcha', 'false');
-                formData.append('_replyto', registro.email);
-                formData.append('Candidato', registro.nome);
-                formData.append('E-mail', registro.email);
-                formData.append('WhatsApp / Telefone', registro.telefone);
-                formData.append('Área de interesse', registro.area);
-                formData.append('Portfólio / Drive', registro.portfolio || 'Não informado');
-                formData.append('Currículo anexado', registro.arquivoNome || 'Não anexado');
-                formData.append('Resumo e disponibilidade', registro.resumo);
-                if (arquivo) {
-                    formData.append('attachment', arquivo, arquivo.name);
-                }
-
                 const controller = new AbortController();
-                const limiteModal = setTimeout(() => {
-                    if (!arquivo) enviarViaIframe(registro);
-                    envioEmAndamento = false;
-                    botao.disabled = false;
-                    botao.innerText = textoOriginal;
-                    form.reset();
-                    abrirModal();
-                }, 2500);
+                const timeoutId = setTimeout(() => controller.abort(), 12000);
 
                 try {
-                    const resposta = await fetch('https://formsubmit.co/ajax/' + formSubmitKey, {
+                    const arquivoBase64 = arquivo ? await lerArquivoBase64(arquivo) : null;
+
+                    const resposta = await fetch(endpointApi, {
                         method: 'POST',
-                        body: formData,
-                        headers: { 'Accept': 'application/json' },
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            nome: registro.nome,
+                            email: registro.email,
+                            telefone: registro.telefone,
+                            area: registro.area,
+                            portfolio: registro.portfolio,
+                            resumo: registro.resumo,
+                            arquivoNome: registro.arquivoNome,
+                            arquivoBase64
+                        }),
                         signal: controller.signal
                     });
-                    clearTimeout(limiteModal);
+
                     const dados = await resposta.json().catch(() => ({}));
-                    if (!resposta.ok || dados.success === false) {
-                        if (!arquivo) enviarViaIframe(registro);
+                    if (!resposta.ok || dados.ok === false) {
+                        throw new Error(dados.error || 'Falha ao enviar candidatura');
                     }
+
+                    const lista = JSON.parse(localStorage.getItem('acsaCandidaturas') || '[]');
+                    lista.unshift(registro);
+                    localStorage.setItem('acsaCandidaturas', JSON.stringify(lista));
+
+                    form.reset();
+                    abrirModal();
                 } catch (err) {
-                    clearTimeout(limiteModal);
-                    if (!arquivo) enviarViaIframe(registro);
+                    const msg = err && err.name === 'AbortError'
+                        ? 'O envio demorou mais que o esperado. Tente novamente em instantes.'
+                        : (err && err.message) || 'Não foi possível enviar sua candidatura agora. Tente novamente.';
+                    alert(msg);
                 } finally {
-                    controller.abort();
+                    clearTimeout(timeoutId);
                     envioEmAndamento = false;
                     botao.disabled = false;
                     botao.innerText = textoOriginal;
-                    form.reset();
-                    abrirModal();
                 }
             });
         })();
