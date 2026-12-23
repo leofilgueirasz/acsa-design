@@ -81,6 +81,7 @@
                 <a href="home.html">Acsa Home</a>
                 <a href="baby.html">Acsa Baby</a>
                 <a href="marca.html">A Marca</a>
+                <a href="favoritos.html">Minhas Listas</a>
             </nav>
 
             <a href="index.html" class="brand-logo">
@@ -103,8 +104,8 @@
                 <h1 id="conta-nome-usuario" style="font-size: 28px; margin-bottom: 4px;">Carregando...</h1>
                 <p id="conta-email-usuario" style="font-size: 13px; color: #777;"></p>
             </div>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                <a href="home.html" class="btn-outline">Explorar Catálogo</a>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <a href="editar-perfil.html" class="btn-outline" style="margin-top: 0;">Editar Informações</a>
                 <a href="checkout.html" class="btn-primary">Ir para Sacola</a>
             </div>
         </div>
@@ -170,19 +171,34 @@
         </div>
     </div>
 
+    <!-- Rodapé Padronizado -->
     <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <div class="logo">ACSA <span>DESIGN</span></div>
-                <p>Home • Baby</p>
-            </div>
-            <div class="footer-links">
-                <a href="home.html">Acsa Home</a>
-                <a href="baby.html">Acsa Baby</a>
-                <a href="marca.html">A Marca</a>
-            </div>
-            <div class="footer-copy">
-                <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img">
+                        <img src="logo-acsa.png" alt="Acsa Design">
+                    </a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+
+                <div class="footer-social-center">
+                    <span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                    <div class="footer-legal-links">
+                        <a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
+                        <a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
+                    </div>
+                </div>
             </div>
         </div>
     </footer>
@@ -377,7 +393,6 @@
         }
 
         async function inicializarConta() {
-            // 1. Tenta buscar sessão ativa do Supabase (Google, Facebook ou e-mail)
             const client = window.supabaseClient || window._supabase || window.sb;
             if (client && client.auth) {
                 try {
@@ -390,7 +405,6 @@
                             supaUser.user_metadata?.name ||
                             (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente');
 
-                        // Busca o perfil salvo na tabela perfis (se já existir)
                         const { data: perfilRow } = await client
                             .from('perfis')
                             .select('nome, perfil')
@@ -414,12 +428,10 @@
                 }
             }
 
-            // 2. Fallback para o sistema antigo (localStorage) enquanto migramos
             if (!userConta && typeof getUsuarioLogado === 'function') {
                 userConta = getUsuarioLogado();
             }
 
-            // 3. Redirecionamento por perfil ou para login
             if (!userConta) {
                 window.location.href = 'login.html';
                 return;
