@@ -102,3 +102,48 @@ async function atualizarHeaderUsuario() {
 }
 
 document.addEventListener('DOMContentLoaded', atualizarHeaderUsuario);
+
+/* ========================================================== */
+/* ALTERNADOR DE MODO ESCURO (DARK MODE)                      */
+/* ========================================================== */
+function aplicarTemaAcsa(tema) {
+    const isDark = tema === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
+
+    const btn = document.getElementById('acsa-theme-toggle');
+    if (btn) {
+        btn.title = isDark ? 'Ativar modo claro' : 'Ativar modo escuro';
+        btn.setAttribute('aria-label', btn.title);
+        btn.innerHTML = isDark
+            ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+            : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    }
+}
+
+function alternarTemaAcsa() {
+    const novoTema = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    localStorage.setItem('acsaTheme', novoTema);
+    aplicarTemaAcsa(novoTema);
+}
+
+function inicializarBotaoTema() {
+    const temaSalvo = localStorage.getItem('acsaTheme') || 'light';
+    aplicarTemaAcsa(temaSalvo);
+
+    const headerActions = document.querySelector('.header-actions');
+    if (headerActions && !document.getElementById('acsa-theme-toggle')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'acsa-theme-toggle';
+        btn.className = 'theme-toggle-btn';
+        btn.onclick = alternarTemaAcsa;
+        headerActions.insertBefore(btn, headerActions.firstChild);
+        aplicarTemaAcsa(temaSalvo);
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
+} else {
+    inicializarBotaoTema();
+}
