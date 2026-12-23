@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacidade e Termos de Serviços | ACSA DESIGN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">PARCEIROS CADASTRADOS TÊM CONDIÇÕES EXCLUSIVAS EM PROJETOS | ENVIAMOS PARA TODO O BRASIL</div>
 
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav-links" id="main-nav">
+                <a href="index.html">Início</a>
+                <a href="home.html">Acsa Home</a>
+                <a href="baby.html">Acsa Baby</a>
+                <a href="marca.html">A Marca</a>
+                <a href="favoritos.html">Minhas Listas</a>
+            </nav>
+            <a href="index.html" class="brand-logo"><img src="logo-acsa.png" alt="ACSA DESIGN"></a>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
+                <a href="login.html" class="icon-btn" id="header-auth-link">Entrar</a>
+                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <span class="subtitle">TRANSPARÊNCIA & LGPD</span>
+        <h1>Privacidade e Termos de Serviços</h1>
+        <p>Central de preferências de privacidade, proteção de dados e condições gerais de uso da Acsa Design.</p>
+    </section>
+
+    <main class="legal-page-main">
+        <section id="set-your-preferences" class="legal-card">
+            <span class="subtitle">COMO CUIDAMOS DA SUA PRIVACIDADE</span>
+            <h2>Preferências de Privacidade</h2>
+            <p style="margin-bottom:16px;">Gerencie como utilizamos cookies e dados de navegação neste dispositivo.</p>
+
+            <div class="legal-pref-row">
+                <div>
+                    <strong>Cookies essenciais</strong>
+                    <p style="font-size:13px;color:#666;">Necessários para login, sessão, sacola e listas de favoritos.</p>
+                </div>
+                <label class="legal-switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="legal-slider"></span>
+                </label>
+            </div>
+
+            <div class="legal-pref-row">
+                <div>
+                    <strong>Experiência e personalização</strong>
+                    <p style="font-size:13px;color:#666;">Lembra tema (claro/escuro), cálculos de metragem e preferências de navegação.</p>
+                </div>
+                <label class="legal-switch">
+                    <input type="checkbox" id="pref-funcional">
+                    <span class="legal-slider"></span>
+                </label>
+            </div>
+
+            <div class="legal-pref-row">
+                <div>
+                    <strong>Métricas e recomendações</strong>
+                    <p style="font-size:13px;color:#666;">Ajuda a melhorar coleções, estoque e ofertas exibidas.</p>
+                </div>
+                <label class="legal-switch">
+                    <input type="checkbox" id="pref-analytics">
+                    <span class="legal-slider"></span>
+                </label>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+                <button type="button" class="btn-primary" style="border:none;cursor:pointer;" onclick="salvarPrefsPrivacidade()">Salvar Preferências</button>
+                <button type="button" class="btn-outline" onclick="aceitarTodasPrefs()">Aceitar Todas</button>
+            </div>
+            <p id="pref-status" style="font-size:13px;margin-top:12px;"></p>
+        </section>
+
+        <section id="termos-e-servicos" class="legal-card">
+            <span class="subtitle">CONDIÇÕES GERAIS</span>
+            <h2>Termos de Serviços e Política de Privacidade</h2>
+            <p style="margin-bottom:12px;">Ao utilizar o site da Acsa Design, você concorda com as condições de compra, cotação de frete, prazos de entrega e cálculo de cobertura por rolo, caixa, barra ou placa.</p>
+            <p style="margin-bottom:12px;">Os dados enviados em cadastros, pedidos ou candidaturas (Trabalhe Conosco) são tratados conforme a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018), exclusivamente para atendimento, faturamento, logística e recrutamento.</p>
+            <p>Para solicitar exclusão, correção ou portabilidade de dados, fale com nosso atendimento pelo WhatsApp oficial.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-img"><img src="logo-acsa.png" alt="Acsa Design"></a>
+                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
+                </div>
+                <div class="footer-social-center">
+                    <span class="subtitle">INSPIRAÇÕES & PROJETOS REAIS</span>
+                    <h3>Acompanhe @acsa.design</h3>
+                    <div class="footer-social-actions">
+                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        const KEY_PREFS = 'acsaPrivacyPrefs';
+        function carregarPrefs() {
+            const p = JSON.parse(localStorage.getItem(KEY_PREFS) || '{"funcional":true,"analytics":true}');
+            document.getElementById('pref-funcional').checked = Boolean(p.funcional);
+            document.getElementById('pref-analytics').checked = Boolean(p.analytics);
+        }
+        function salvarPrefsPrivacidade() {
+            const p = {
+                essenciais: true,
+                funcional: document.getElementById('pref-funcional').checked,
+                analytics: document.getElementById('pref-analytics').checked,
+                atualizadoEm: new Date().toISOString()
+            };
+            localStorage.setItem(KEY_PREFS, JSON.stringify(p));
+            document.getElementById('pref-status').innerText = 'Preferências de privacidade salvas neste navegador.';
+        }
+        function aceitarTodasPrefs() {
+            document.getElementById('pref-funcional').checked = true;
+            document.getElementById('pref-analytics').checked = true;
+            salvarPrefsPrivacidade();
+        }
+        document.addEventListener('DOMContentLoaded', carregarPrefs);
+    </script>
+</body>
+</html>
