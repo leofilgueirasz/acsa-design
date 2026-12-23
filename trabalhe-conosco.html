@@ -184,7 +184,7 @@
             const botao = document.getElementById('btn-enviar-cand');
             const modal = document.getElementById('modal-cand-sucesso');
             const btnFechar = document.getElementById('btn-fechar-modal-cand');
-            const endpointApi = '/api/candidatura';
+            const endpointApi = 'https://acsa-design.vercel.app/api/candidatura';
             const maxBytes = 5 * 1024 * 1024;
             let envioEmAndamento = false;
 
@@ -210,10 +210,9 @@
             async function lerArquivoBase64(arquivo) {
                 const buffer = await arquivo.arrayBuffer();
                 const bytes = new Uint8Array(buffer);
-                const chunkSize = 0x8000;
                 let binario = '';
-                for (let i = 0; i < bytes.length; i += chunkSize) {
-                    binario += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+                for (let i = 0; i < bytes.length; i++) {
+                    binario += String.fromCharCode(bytes[i]);
                 }
                 return btoa(binario);
             }
