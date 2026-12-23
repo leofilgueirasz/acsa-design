@@ -6,12 +6,12 @@
     <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Produto | Acsa Design</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3.5">
 </head>
 <body>
 
     <div class="top-bar">
-        <span>PAINEL ADMINISTRATIVO ACSA DESIGN &bull; EDIÇÃO COMPLETA DE PRODUTO</span>
+        <span>PAINEL ADMINISTRATIVO ACSA DESIGN &bull; EDIÇÃO COMPLETA + PREVIEW AO VIVO</span>
     </div>
 
     <header class="header">
@@ -23,130 +23,214 @@
             <a href="index.html" class="brand-logo">
                 <img src="logo-acsa.png" alt="Acsa Design">
             </a>
-            <div class="header-actions">
+            <div class="header-actions" style="position: relative;">
+                <a href="login.html" id="header-auth-link" class="icon-btn">Entrar</a>
                 <a href="admin.html" class="icon-btn">Gestão do Site</a>
             </div>
         </div>
     </header>
 
-    <main class="container" style="padding: 40px 24px 80px 24px;">
-        <form id="form-editar-produto" class="checkout-step-box" onsubmit="salvarEdicaoCompleta(event)">
-            <span class="subtitle">EDIÇÃO COMPLETA</span>
-            <h1 id="edit-titulo-pagina" style="font-size: 28px; margin-bottom: 20px;">Editar Produto</h1>
+    <main class="container" style="max-width: 1440px; padding: 32px 24px 80px 24px;">
+        <div class="editor-split-layout">
 
-            <div class="form-group" style="margin-bottom: 14px;">
-                <label>Nome / Título do Produto *</label>
-                <input type="text" id="edit-nome" required>
-            </div>
+            <!-- COLUNA ESQUERDA: Formulário de Edição -->
+            <form id="form-editar-produto" class="checkout-step-box" onsubmit="salvarEdicaoCompleta(event)">
+                <span class="subtitle">EDIÇÃO COMPLETA</span>
+                <h1 id="edit-titulo-pagina" style="font-size: 26px; margin-bottom: 18px;">Editar Produto</h1>
 
-            <div class="form-row-2" style="margin-bottom: 14px;">
-                <div class="form-group">
-                    <label>Universo (Linha) *</label>
-                    <select id="edit-linha" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
-                        <option value="home">Acsa Home</option>
-                        <option value="baby">Acsa Baby</option>
-                    </select>
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Nome / Título do Produto *</label>
+                    <input type="text" id="edit-nome" required oninput="atualizarPreviewProduto()">
                 </div>
-                <div class="form-group">
-                    <label>Categoria Principal *</label>
-                    <input type="text" id="edit-categoria" required>
-                </div>
-            </div>
 
-            <div class="form-row-2" style="margin-bottom: 14px;">
-                <div class="form-group">
-                    <label>Subcategoria / Estilo *</label>
-                    <input type="text" id="edit-subcategoria" required>
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Universo (Linha) *</label>
+                        <select id="edit-linha" onchange="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
+                            <option value="home">Acsa Home</option>
+                            <option value="baby">Acsa Baby</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria Principal *</label>
+                        <input type="text" id="edit-categoria" required oninput="atualizarPreviewProduto()">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Tipo de Venda / Cálculo *</label>
-                    <select id="edit-tipo-venda" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
-                        <option value="rolo">Por Rolo</option>
-                        <option value="barra">Por Barra</option>
-                        <option value="placa">Por Placa</option>
-                        <option value="caixa">Por Caixa</option>
-                        <option value="m2">Por Metro Quadrado (m²)</option>
-                        <option value="unidade">Por Unidade</option>
-                    </select>
-                </div>
-            </div>
 
-            <div class="form-row-2" style="margin-bottom: 14px;">
-                <div class="form-group">
-                    <label>Preço Atual (R$) *</label>
-                    <input type="number" id="edit-preco" step="0.01" required>
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Subcategoria / Estilo *</label>
+                        <input type="text" id="edit-subcategoria" required oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Venda / Cálculo *</label>
+                        <select id="edit-tipo-venda" onchange="atualizarPreviewProduto()" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit;">
+                            <option value="rolo">Por Rolo</option>
+                            <option value="barra">Por Barra</option>
+                            <option value="placa">Por Placa</option>
+                            <option value="caixa">Por Caixa</option>
+                            <option value="m2">Por Metro Quadrado (m²)</option>
+                            <option value="unidade">Por Unidade</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Preço Antigo Riscado (R$)</label>
-                    <input type="number" id="edit-preco-antigo" step="0.01">
-                </div>
-            </div>
 
-            <div class="form-row-2" style="margin-bottom: 14px;">
-                <div class="form-group">
-                    <label>Cobertura / Metragem (m²)</label>
-                    <input type="number" id="edit-cobertura" step="0.001">
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Preço Atual (R$) *</label>
+                        <input type="number" id="edit-preco" step="0.01" required oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group">
+                        <label>Preço Antigo Riscado (R$)</label>
+                        <input type="number" id="edit-preco-antigo" step="0.01" oninput="atualizarPreviewProduto()">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Estoque Interno (controle ADM)</label>
-                    <input type="number" id="edit-estoque" min="0">
-                </div>
-            </div>
 
-            <div class="form-group" style="margin-bottom: 18px;">
-                <label>Descrição Comercial *</label>
-                <textarea id="edit-descricao" rows="4" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit; font-size: 14px;" required></textarea>
-            </div>
-
-            <div style="background: var(--bg-soft); padding: 16px; border: 1px solid var(--border-gray); margin-bottom: 18px;">
-                <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 10px;">Fotos do Produto (Upload ou caminho)</label>
-                <div class="form-group" style="margin-bottom: 10px;">
-                    <span style="font-size: 11px;">Foto 1 (Principal):</span>
-                    <input type="file" accept="image/*" onchange="lerArquivoEdit(this, 'edit-img-1')" style="font-size: 12px; padding: 6px;">
-                    <input type="text" id="edit-img-1" style="margin-top: 4px;">
+                <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                        <label>Cobertura / Metragem (m²)</label>
+                        <input type="number" id="edit-cobertura" step="0.001" oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque Interno (controle ADM)</label>
+                        <input type="number" id="edit-estoque" min="0" oninput="atualizarPreviewProduto()">
+                    </div>
                 </div>
-                <div class="form-group" style="margin-bottom: 10px;">
-                    <span style="font-size: 11px;">Foto 2:</span>
-                    <input type="file" accept="image/*" onchange="lerArquivoEdit(this, 'edit-img-2')" style="font-size: 12px; padding: 6px;">
-                    <input type="text" id="edit-img-2" style="margin-top: 4px;">
-                </div>
-                <div class="form-group">
-                    <span style="font-size: 11px;">Foto 3:</span>
-                    <input type="file" accept="image/*" onchange="lerArquivoEdit(this, 'edit-img-3')" style="font-size: 12px; padding: 6px;">
-                    <input type="text" id="edit-img-3" style="margin-top: 4px;">
-                </div>
-            </div>
 
-            <div style="background: var(--bg-soft); padding: 16px; border: 1px solid var(--border-gray); margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <label style="font-size: 12px; font-weight: 600;">Coleção &amp; Ficha Técnica</label>
-                    <button type="button" class="btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="addSpecRowEdit('', '')">+ Adicionar Campo</button>
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label>Descrição Comercial *</label>
+                    <textarea id="edit-descricao" rows="4" style="padding: 12px; border: 1px solid var(--border-gray); font-family: inherit; font-size: 14px;" required oninput="atualizarPreviewProduto()"></textarea>
                 </div>
-                <div id="edit-specs-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
-            </div>
 
-            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 20px; cursor: pointer;">
-                <input type="checkbox" id="edit-destaque"> Exibir na vitrine de destaques da Página Inicial
-            </label>
+                <div style="background: var(--bg-soft); padding: 16px; border: 1px solid var(--border-gray); margin-bottom: 18px;">
+                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 10px;">Fotos do Produto (Upload ou caminho)</label>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <span style="font-size: 11px;">Foto 1 (Principal):</span>
+                        <input type="file" accept="image/*" onchange="lerArquivoEdit(this, 'edit-img-1')" style="font-size: 12px; padding: 6px;">
+                        <input type="text" id="edit-img-1" style="margin-top: 4px;" oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <span style="font-size: 11px;">Foto 2:</span>
+                        <input type="file" accept="image/*" onchange="lerArquivoEdit(this, 'edit-img-2')" style="font-size: 12px; padding: 6px;">
+                        <input type="text" id="edit-img-2" style="margin-top: 4px;" oninput="atualizarPreviewProduto()">
+                    </div>
+                    <div class="form-group">
+                        <span style="font-size: 11px;">Foto 3:</span>
+                        <input type="file" accept="image/*" onchange="lerArquivoEdit(this, 'edit-img-3')" style="font-size: 12px; padding: 6px;">
+                        <input type="text" id="edit-img-3" style="margin-top: 4px;" oninput="atualizarPreviewProduto()">
+                    </div>
+                </div>
 
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                <button type="submit" class="btn-primary" style="border: none; cursor: pointer; padding: 16px 28px;">Salvar Alterações Completas</button>
-                <a href="admin.html" class="btn-outline" style="padding: 15px 24px;">Cancelar e Voltar</a>
-            </div>
-        </form>
+                <div style="background: var(--bg-soft); padding: 16px; border: 1px solid var(--border-gray); margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <label style="font-size: 12px; font-weight: 600;">Coleção &amp; Ficha Técnica</label>
+                        <button type="button" class="btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="addSpecRowEdit('', '')">+ Adicionar Campo</button>
+                    </div>
+                    <div id="edit-specs-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 20px; cursor: pointer;">
+                    <input type="checkbox" id="edit-destaque"> Exibir na vitrine de destaques da Página Inicial
+                </label>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button type="submit" class="btn-primary" style="border: none; cursor: pointer; padding: 16px 28px;">Salvar Alterações Completas</button>
+                    <a href="admin.html" class="btn-outline" style="padding: 15px 24px;">Cancelar e Voltar</a>
+                </div>
+            </form>
+
+            <!-- COLUNA DIREITA: Preview Ao Vivo -->
+            <aside class="editor-preview-sticky">
+                <div class="editor-preview-toolbar">
+                    <div>
+                        <span class="subtitle" style="margin-bottom: 2px;">PREVIEW EM TEMPO REAL</span>
+                        <strong style="font-size: 14px;">Como o cliente verá na página do produto</strong>
+                    </div>
+                    <div class="editor-preview-device-btns">
+                        <button type="button" id="btn-prev-desktop" class="editor-device-btn active" onclick="alternarDispositivoPreview('desktop')">Desktop</button>
+                        <button type="button" id="btn-prev-mobile" class="editor-device-btn" onclick="alternarDispositivoPreview('mobile')">Mobile</button>
+                    </div>
+                </div>
+
+                <div id="preview-frame" class="editor-preview-frame">
+                    <div class="preview-product-grid">
+                        <div>
+                            <div id="prev-main-photo" class="preview-main-photo"></div>
+                            <div id="prev-thumbs" class="preview-thumbs-row"></div>
+
+                            <div class="product-description-card" style="margin-top: 14px; padding: 14px;">
+                                <h3 style="font-size: 14px;">Sobre o Produto</h3>
+                                <p id="prev-descricao" style="font-size: 12px;"></p>
+                            </div>
+
+                            <div id="prev-calc-box" class="measurement-box" style="margin-top: 12px; padding: 12px;">
+                                <div class="measurement-header">
+                                    <label style="font-size: 12px;">Simulador de Parede</label>
+                                    <span id="prev-cobertura-label" class="measure-hint" style="font-size: 11px;"></span>
+                                </div>
+                                <div class="measurement-inputs" style="gap: 6px;">
+                                    <input type="number" id="prev-largura" value="2.00" step="0.1" min="0.5" oninput="atualizarPreviewProduto()" style="padding: 8px; font-size: 12px;">
+                                    <span class="measure-x">x</span>
+                                    <input type="number" id="prev-altura" value="2.10" step="0.1" min="0.5" oninput="atualizarPreviewProduto()" style="padding: 8px; font-size: 12px;">
+                                </div>
+                                <div id="prev-calc-resumo" class="measurement-summary" style="font-size: 12px; margin-top: 8px;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span id="prev-categoria" class="subtitle" style="font-size: 11px;"></span>
+                            <h2 id="prev-nome" style="font-size: 22px; line-height: 1.25; margin: 4px 0 8px 0;"></h2>
+                            <div id="prev-esgotado-aviso" style="display: none; color: #b54b4b; font-size: 11px; font-weight: 700; margin-bottom: 8px;">PRODUTO ESGOTADO NO MOMENTO</div>
+
+                            <div class="price-display-box" style="padding: 12px; margin-bottom: 12px;">
+                                <div class="price-main-row">
+                                    <span id="prev-preco" class="big-price" style="font-size: 22px;">R$ 0,00</span>
+                                    <span id="prev-desconto" class="discount-tag"></span>
+                                </div>
+                                <span id="prev-preco-antigo" class="old-price" style="font-size: 12px;"></span>
+                            </div>
+
+                            <button type="button" id="prev-btn-comprar" class="btn-primary" style="width: 100%; border: none; padding: 12px; margin-bottom: 8px;">Comprar Agora</button>
+                            <button type="button" id="prev-btn-sacola" class="btn-outline" style="width: 100%; padding: 10px; margin-bottom: 14px;">Adicionar ao Carrinho</button>
+
+                            <div class="specs-table-box" style="padding: 12px;">
+                                <h3 style="font-size: 13px; margin-bottom: 8px;">Especificações Técnicas</h3>
+                                <table id="prev-specs-table" class="specs-table" style="font-size: 12px;"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
     </main>
 
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=3.5"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-config.js"></script>
     <script>
         let produtoEditId = null;
+        let fotoPreviewAtivaIdx = 0;
+
+        const sufixoVendaSeguro = (tipo) => {
+            if (typeof getSufixoVenda === 'function') return getSufixoVenda(tipo);
+            const mapa = { rolo: ' / rolo', barra: ' / barra', placa: ' / placa', caixa: ' / caixa', m2: ' / m²' };
+            return mapa[tipo] || '';
+        };
+
+        const catalogoSeguro = () => {
+            if (typeof getCatalogo === 'function') return getCatalogo();
+            try { return JSON.parse(localStorage.getItem('acsaCatalogo') || '[]'); } catch (_) { return []; }
+        };
 
         function lerArquivoEdit(input, targetId) {
             const file = input.files && input.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (e) => { document.getElementById(targetId).value = e.target.result; };
+            reader.onload = (e) => {
+                document.getElementById(targetId).value = e.target.result;
+                atualizarPreviewProduto();
+            };
             reader.readAsDataURL(file);
         }
 
@@ -154,14 +238,109 @@
             const list = document.getElementById('edit-specs-list');
             const row = document.createElement('div');
             row.className = 'form-row-2';
-            row.innerHTML = `<input type="text" class="edit-spec-key" value="${chave.replace(/"/g, '&quot;')}" placeholder="Campo (ex: Coleção)"><input type="text" class="edit-spec-val" value="${valor.replace(/"/g, '&quot;')}" placeholder="Valor">`;
+            row.innerHTML = `<input type="text" class="edit-spec-key" value="${chave.replace(/"/g, '&quot;')}" placeholder="Campo (ex: Coleção)" oninput="atualizarPreviewProduto()"><input type="text" class="edit-spec-val" value="${valor.replace(/"/g, '&quot;')}" placeholder="Valor" oninput="atualizarPreviewProduto()">`;
             list.appendChild(row);
+            atualizarPreviewProduto();
+        }
+
+        function alternarDispositivoPreview(modo) {
+            const frame = document.getElementById('preview-frame');
+            const isMobile = modo === 'mobile';
+            frame.classList.toggle('is-mobile', isMobile);
+            document.getElementById('btn-prev-desktop').classList.toggle('active', !isMobile);
+            document.getElementById('btn-prev-mobile').classList.toggle('active', isMobile);
+        }
+
+        function selecionarFotoPreview(idx) {
+            fotoPreviewAtivaIdx = idx;
+            atualizarPreviewProduto();
+        }
+
+        function atualizarPreviewProduto() {
+            try {
+                const nome = document.getElementById('edit-nome').value.trim() || 'Nome do Produto';
+                const categoria = document.getElementById('edit-categoria').value.trim() || 'CATEGORIA';
+                const subcategoria = document.getElementById('edit-subcategoria').value.trim() || 'ESTILO';
+                const tipoVenda = document.getElementById('edit-tipo-venda').value;
+                const preco = parseFloat(document.getElementById('edit-preco').value) || 0;
+                const precoAntigo = parseFloat(document.getElementById('edit-preco-antigo').value) || 0;
+                const cobertura = parseFloat(document.getElementById('edit-cobertura').value) || 4.3;
+                const estoque = parseInt(document.getElementById('edit-estoque').value, 10) || 0;
+                const descricao = document.getElementById('edit-descricao').value.trim() || 'Descrição do produto.';
+
+                const fotos = [
+                    document.getElementById('edit-img-1').value.trim(),
+                    document.getElementById('edit-img-2').value.trim(),
+                    document.getElementById('edit-img-3').value.trim()
+                ].filter(Boolean);
+                const listaFotos = fotos.length ? fotos : ['img/banner-loja-1.jpg'];
+                if (fotoPreviewAtivaIdx >= listaFotos.length) fotoPreviewAtivaIdx = 0;
+
+                document.getElementById('prev-categoria').textContent = `${categoria.toUpperCase()} • ${subcategoria.toUpperCase()}`;
+                document.getElementById('prev-nome').textContent = nome;
+                document.getElementById('prev-descricao').textContent = descricao;
+
+                const sufixo = sufixoVendaSeguro(tipoVenda);
+                document.getElementById('prev-preco').textContent = `R$ ${preco.toFixed(2).replace('.', ',')}${sufixo}`;
+
+                const oldEl = document.getElementById('prev-preco-antigo');
+                const discEl = document.getElementById('prev-desconto');
+                if (precoAntigo > preco && preco > 0) {
+                    const off = Math.round(((precoAntigo - preco) / precoAntigo) * 100);
+                    oldEl.style.display = 'block';
+                    oldEl.textContent = `De: R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
+                    discEl.style.display = 'inline-block';
+                    discEl.textContent = `${off}% OFF`;
+                } else {
+                    oldEl.style.display = 'none';
+                    discEl.style.display = 'none';
+                }
+
+                const esgotado = estoque <= 0;
+                document.getElementById('prev-esgotado-aviso').style.display = esgotado ? 'block' : 'none';
+                const btnComprar = document.getElementById('prev-btn-comprar');
+                const btnSacola = document.getElementById('prev-btn-sacola');
+                btnComprar.disabled = esgotado;
+                btnComprar.textContent = esgotado ? 'Produto Esgotado' : 'Comprar Agora';
+                btnComprar.style.opacity = esgotado ? '0.55' : '1';
+                btnSacola.style.display = esgotado ? 'none' : 'block';
+
+                document.getElementById('prev-main-photo').innerHTML = `<img src="${listaFotos[fotoPreviewAtivaIdx]}" alt="${nome}">`;
+                document.getElementById('prev-thumbs').innerHTML = listaFotos.map((src, idx) => `
+                    <button type="button" class="preview-thumb-btn ${idx === fotoPreviewAtivaIdx ? 'active' : ''}" onclick="selecionarFotoPreview(${idx})">
+                        <img src="${src}" alt="Miniatura ${idx + 1}">
+                    </button>
+                `).join('');
+
+                const calcBox = document.getElementById('prev-calc-box');
+                const usaArea = ['rolo', 'barra', 'placa', 'caixa', 'm2'].includes(tipoVenda);
+                calcBox.style.display = usaArea ? 'block' : 'none';
+                if (usaArea) {
+                    const l = parseFloat(document.getElementById('prev-largura').value) || 0;
+                    const a = parseFloat(document.getElementById('prev-altura').value) || 0;
+                    const area = Math.max(0.1, l * a);
+                    const qtd = tipoVenda === 'm2' ? area.toFixed(2) : Math.max(1, Math.ceil(area / cobertura));
+                    document.getElementById('prev-cobertura-label').textContent = `Rendimento: ${cobertura.toFixed(2).replace('.', ',')} m²`;
+                    document.getElementById('prev-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtd}</strong>`;
+                }
+
+                const keys = document.querySelectorAll('.edit-spec-key');
+                const vals = document.querySelectorAll('.edit-spec-val');
+                const rows = [];
+                keys.forEach((k, i) => {
+                    const ck = k.value.trim();
+                    const cv = vals[i]?.value.trim();
+                    if (ck && cv) rows.push(`<tr><td style="padding:6px 0;border-bottom:1px solid #eee;font-weight:600;width:42%;">${ck}</td><td style="padding:6px 0;border-bottom:1px solid #eee;">${cv}</td></tr>`);
+                });
+                document.getElementById('prev-specs-table').innerHTML = rows.join('') || '<tr><td style="color:#888;">Sem especificações</td></tr>';
+            } catch (e) {
+                console.error('Erro no preview:', e);
+            }
         }
 
         async function carregarProdutoParaEdicao() {
-            const user = await obterUsuarioAtualSeguro();
-            const localUser = user || getUsuarioLogado();
-            if (!localUser || localUser.perfil !== 'admin') {
+            const user = (typeof obterUsuarioAtualSeguro === 'function' ? await obterUsuarioAtualSeguro() : null) || (typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null);
+            if (!user || user.perfil !== 'admin') {
                 window.location.href = 'login.html';
                 return;
             }
@@ -169,14 +348,14 @@
             const params = new URLSearchParams(window.location.search);
             produtoEditId = params.get('id') || localStorage.getItem('acsaEditProdutoId');
 
-            const catalogo = getCatalogo();
-            const prod = catalogo.find(p => p.id === produtoEditId);
+            const catalogo = catalogoSeguro();
+            const prod = catalogo.find(p => p.id === produtoEditId) || catalogo[0];
             if (!prod) {
-                alert('Produto não encontrado no catálogo.');
-                window.location.href = 'admin.html';
+                atualizarPreviewProduto();
                 return;
             }
 
+            produtoEditId = prod.id;
             document.getElementById('edit-titulo-pagina').textContent = `Editar: ${prod.nome}`;
             document.getElementById('edit-nome').value = prod.nome || '';
             document.getElementById('edit-linha').value = prod.linha || 'home';
@@ -185,7 +364,7 @@
             document.getElementById('edit-tipo-venda').value = prod.tipoVenda || 'unidade';
             document.getElementById('edit-preco').value = Number(prod.preco || 0);
             document.getElementById('edit-preco-antigo').value = Number(prod.precoAntigo || prod.preco || 0);
-            document.getElementById('edit-cobertura').value = Number(prod.coberturaRolo || 0);
+            document.getElementById('edit-cobertura').value = Number(prod.coberturaRolo || 4.3);
             document.getElementById('edit-estoque').value = Number(prod.estoque ?? 0);
             document.getElementById('edit-descricao').value = prod.descricao || '';
             document.getElementById('edit-destaque').checked = Boolean(prod.destaque);
@@ -195,19 +374,22 @@
             document.getElementById('edit-img-2').value = imgs[1] || '';
             document.getElementById('edit-img-3').value = imgs[2] || '';
 
-            const specs = prod.fichaTecnica || {};
-            const entries = Object.entries(specs);
+            const list = document.getElementById('edit-specs-list');
+            list.innerHTML = '';
+            const entries = Object.entries(prod.fichaTecnica || {});
             if (entries.length === 0) {
                 addSpecRowEdit('Coleção', '');
                 addSpecRowEdit('Garantia', '2 anos contra defeitos de fabricação');
             } else {
                 entries.forEach(([k, v]) => addSpecRowEdit(k, v));
             }
+
+            atualizarPreviewProduto();
         }
 
         function salvarEdicaoCompleta(event) {
             event.preventDefault();
-            const catalogo = getCatalogo();
+            const catalogo = catalogoSeguro();
             const idx = catalogo.findIndex(p => p.id === produtoEditId);
             if (idx === -1) return;
 
@@ -221,7 +403,7 @@
             const vals = document.querySelectorAll('.edit-spec-val');
             keys.forEach((k, i) => {
                 const ck = k.value.trim();
-                const cv = vals[i].value.trim();
+                const cv = vals[i]?.value.trim();
                 if (ck && cv) fichaTecnica[ck] = cv;
             });
 
