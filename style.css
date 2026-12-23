@@ -2715,3 +2715,44 @@ body.dark-mode .social-btn {
     border-color: var(--accent-gold, #D4AF37);
     transform: scale(1.06);
 }
+
+/* ========================================================== */
+/* AUMENTAR E CENTRALIZAR O LOGO NO CABEÇALHO                 */
+/* ========================================================== */
+.header-content {
+    position: relative;
+    min-height: 92px; /* Dá respiro vertical para o logo maior */
+}
+
+.brand-logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.brand-logo img {
+    height: 62px;       /* Aumenta o tamanho do logo (ajuste entre 54px e 72px se quiser) */
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+/* Ajuste para celular/tablet (evita sobrepor os links em telas menores) */
+@media (max-width: 900px) {
+    .header-content {
+        min-height: 76px;
+    }
+    .brand-logo {
+        position: static;
+        transform: none;
+    }
+    .brand-logo img {
+        height: 46px;
+    }
+}
