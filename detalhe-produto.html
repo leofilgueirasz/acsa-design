@@ -8,61 +8,686 @@
     <title>Produto | Acsa Design</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Layout fiel ao preview, isolado no detalhe do produto sem alterar o header */
-        #loja-produto-view.pdp-shell { max-width: 1280px; margin: 0 auto; padding: 20px 24px 84px; }
-        .pdp-breadcrumb { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #666; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-        .pdp-breadcrumb a { color: #545454; text-decoration: none; }
-        .pdp-main-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
-        .pdp-hero-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 20px; display: grid; grid-template-columns: 64px minmax(260px, 1.05fr) minmax(240px, 0.9fr); gap: 20px; align-items: start; }
-        .pdp-thumbs { display: flex; flex-direction: column; gap: 8px; }
-        .pdp-thumb { width: 58px; height: 58px; border: 1px solid #dcdcdc; border-radius: 4px; overflow: hidden; background: #f8f8f8; cursor: pointer; padding: 0; }
-        .pdp-thumb.active { border: 2px solid #E6C068; }
-        .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pdp-stage { background: #f7f7f7; border: 1px solid #ececec; border-radius: 4px; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .pdp-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pdp-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #777; margin-bottom: 6px; }
-        .pdp-title { font-size: 24px; line-height: 1.22; margin-bottom: 10px; color: #222; }
-        .pdp-price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-        .pdp-price { font-size: 32px; font-weight: 500; color: #222; line-height: 1.1; }
-        .pdp-old-price { font-size: 13px; color: #888; text-decoration: line-through; }
-        .pdp-pix-note { font-size: 12px; color: #1f7a4c; font-weight: 600; margin: 6px 0 14px; }
-        .pdp-qty-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; }
-        .pdp-qty-row input { width: 76px; padding: 8px; border: 1px solid #cfcfcf; border-radius: 4px; }
-        .pdp-btn-buy { width: 100%; padding: 13px 16px; border: none; border-radius: 6px; background: #E6C068; color: #1a1816; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
-        .pdp-btn-buy:hover { background: #d6ae52; }
-        .pdp-btn-cart { width: 100%; padding: 11px 16px; border-radius: 6px; border: 1px solid #545454; background: #fff; color: #222; font-weight: 600; font-size: 13px; cursor: pointer; }
-        .pdp-btn-cart:hover { background: #f5f5f5; }
-        .pdp-measure-box { margin-top: 14px; padding: 14px; border: 1px solid #e2dccb; background: #fbf9f3; border-radius: 6px; }
-        .pdp-measure-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; margin-top: 8px; }
-        .pdp-measure-grid input { width: 100%; padding: 8px; border: 1px solid #cfcfcf; border-radius: 4px; background: #fff; }
-        .pdp-section-card { margin-top: 20px; background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 24px; }
-        .pdp-section-card h2 { font-size: 22px; margin-bottom: 14px; color: #222; }
-        .pdp-specs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .pdp-specs-table td { padding: 10px 12px; border-bottom: 1px solid #efefef; }
-        .pdp-specs-table tr:nth-child(odd) td:first-child { background: #fafafa; }
-        .pdp-side-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 18px; position: sticky; top: 112px; }
-        .pdp-side-card h2 { font-size: 17px; margin-bottom: 12px; }
-        .pdp-side-item { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid #eee; border-radius: 4px; cursor: pointer; margin-bottom: 10px; }
-        .pdp-side-item img { width: 54px; height: 54px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
-        .pdp-related-strip { margin-top: 24px; background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 22px; }
-        .pdp-related-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-        .pdp-rel-card { border: 1px solid #e8e8e8; border-radius: 6px; padding: 12px; cursor: pointer; background: #fff; }
-        .pdp-rel-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 8px; }
-        body.dark-mode .pdp-hero-card, body.dark-mode .pdp-section-card, body.dark-mode .pdp-side-card, body.dark-mode .pdp-related-strip, body.dark-mode .pdp-rel-card { background: #181818; border-color: #2e2e2e; }
-        body.dark-mode .pdp-title, body.dark-mode .pdp-price, body.dark-mode .pdp-section-card h2, body.dark-mode .pdp-side-card h2 { color: #f2f2f2; }
-        body.dark-mode .pdp-measure-box { background: #221f17; border-color: #4d4227; }
-        @media (max-width: 980px) {
-            .pdp-main-layout { grid-template-columns: 1fr; }
-            .pdp-hero-card { grid-template-columns: 1fr; }
-            .pdp-thumbs { flex-direction: row; }
-            .pdp-side-card { position: static; }
-            .pdp-related-grid { grid-template-columns: repeat(2, 1fr); }
+        :root {
+            --pdp-gold: #E6C068;
+            --pdp-gold-hover: #d6ae52;
+            --pdp-charcoal: #1a1816;
+            --pdp-border: #e5e5e5;
+            --pdp-soft: #f7f7f7;
+        }
+
+        #pdp-page-root {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 20px 24px 88px;
+            font-size: 14px;
+            color: #333333;
+        }
+
+        #pdp-page-root .pdp-breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+        }
+
+        #pdp-page-root .pdp-breadcrumb-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #pdp-page-root .pdp-breadcrumb button,
+        #pdp-page-root .pdp-breadcrumb a {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #545454;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #pdp-page-root .pdp-breadcrumb button:hover,
+        #pdp-page-root .pdp-breadcrumb a:hover {
+            color: var(--pdp-charcoal);
+            text-decoration: underline;
+        }
+
+        #pdp-page-root .pdp-hero-card {
+            background: #ffffff;
+            border: 1px solid var(--pdp-border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(270px, 3fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        #pdp-page-root .pdp-gallery {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        #pdp-page-root .pdp-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 60px;
+            flex-shrink: 0;
+        }
+
+        #pdp-page-root .pdp-thumb {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+            background: var(--pdp-soft);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        #pdp-page-root .pdp-thumb.active {
+            border-color: var(--pdp-gold);
+            box-shadow: 0 0 0 2px rgba(230, 192, 104, 0.35);
+        }
+
+        #pdp-page-root .pdp-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #pdp-page-root .pdp-main-stage {
+            position: relative;
+            flex: 1;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            border: 1px solid #ececec;
+            background: var(--pdp-soft);
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        #pdp-page-root .pdp-main-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.28s ease;
+        }
+
+        #pdp-page-root .pdp-main-stage:hover img {
+            transform: scale(1.04);
+        }
+
+        #pdp-page-root .pdp-zoom-tag {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--pdp-charcoal);
+            border: 1px solid var(--pdp-border);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        #pdp-page-root .pdp-info-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            color: #666666;
+            margin-bottom: 8px;
+        }
+
+        #pdp-page-root .pdp-title {
+            font-size: 24px;
+            line-height: 1.25;
+            color: var(--pdp-charcoal);
+            margin: 0 0 8px;
+        }
+
+        #pdp-page-root .pdp-rating-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        #pdp-page-root .pdp-stars {
+            color: var(--pdp-gold);
+            letter-spacing: 1px;
+        }
+
+        #pdp-page-root .pdp-old-price {
+            display: block;
+            font-size: 12px;
+            color: #888888;
+            text-decoration: line-through;
+        }
+
+        #pdp-page-root .pdp-price-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #pdp-page-root .pdp-price {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--pdp-charcoal);
+            line-height: 1.1;
+        }
+
+        #pdp-page-root .pdp-discount-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: #15803d;
+            background: #dcfce7;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        #pdp-page-root .pdp-option-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #efefef;
+            font-size: 12px;
+        }
+
+        #pdp-page-root .pdp-included-chip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #faf9f5;
+            border: 1px solid rgba(230, 192, 104, 0.55);
+            border-radius: 8px;
+            padding: 9px 12px;
+            margin: 8px 0;
+        }
+
+        #pdp-page-root .pdp-buy-card {
+            border: 1px solid var(--pdp-border);
+            border-radius: 12px;
+            padding: 16px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        #pdp-page-root .pdp-pix-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        #pdp-page-root .pdp-pix-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 999px;
+            border: 4px solid var(--pdp-gold);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        #pdp-page-root .pdp-qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        #pdp-page-root .pdp-qty-row select {
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 6px 10px;
+            background: #ffffff;
+            color: var(--pdp-charcoal);
+            font-weight: 600;
+        }
+
+        #pdp-page-root .pdp-btn-buy {
+            width: 100%;
+            padding: 12px 14px;
+            border: none;
+            border-radius: 8px;
+            background: var(--pdp-gold);
+            color: var(--pdp-charcoal);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        #pdp-page-root .pdp-btn-buy:hover {
+            background: var(--pdp-gold-hover);
+        }
+
+        #pdp-page-root .pdp-btn-cart {
+            width: 100%;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 8px;
+            background: var(--pdp-charcoal);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        #pdp-page-root .pdp-calc-box {
+            background: #faf9f5;
+            border: 1px solid #e6dcc2;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        #pdp-page-root .pdp-calc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #pdp-page-root .pdp-calc-badge {
+            background: var(--pdp-charcoal);
+            color: var(--pdp-gold);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        #pdp-page-root .pdp-calc-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        #pdp-page-root .pdp-calc-inputs label {
+            display: block;
+            font-size: 10px;
+            color: #666666;
+            margin-bottom: 3px;
+        }
+
+        #pdp-page-root .pdp-calc-inputs input {
+            width: 100%;
+            border: 1px solid #d6d6d6;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 12px;
+            background: #ffffff;
+            color: var(--pdp-charcoal);
+        }
+
+        #pdp-page-root .pdp-calc-waste {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #545454;
+            cursor: pointer;
+        }
+
+        #pdp-page-root .pdp-calc-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #e8e2d2;
+            font-size: 11px;
+        }
+
+        #pdp-page-root .pdp-btn-apply {
+            background: var(--pdp-charcoal);
+            color: var(--pdp-gold);
+            border: none;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #pdp-page-root .pdp-guarantee-card {
+            margin-top: 12px;
+            border: 1px solid var(--pdp-border);
+            border-radius: 12px;
+            padding: 14px;
+            background: #ffffff;
+            font-size: 12px;
+            color: #545454;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        #pdp-page-root .pdp-section {
+            background: #ffffff;
+            border: 1px solid var(--pdp-border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        #pdp-page-root .pdp-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        #pdp-page-root .pdp-section h2 {
+            font-size: 20px;
+            color: var(--pdp-charcoal);
+            margin: 0 0 14px;
+        }
+
+        #pdp-page-root .pdp-section-head h2 {
+            margin: 0;
+        }
+
+        #pdp-page-root .pdp-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        #pdp-page-root .pdp-rel-card {
+            border: 1px solid var(--pdp-border);
+            border-radius: 10px;
+            padding: 12px;
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #pdp-page-root .pdp-rel-card:hover {
+            border-color: var(--pdp-gold);
+        }
+
+        #pdp-page-root .pdp-rel-img {
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--pdp-soft);
+            margin-bottom: 10px;
+        }
+
+        #pdp-page-root .pdp-rel-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #pdp-page-root .pdp-specs-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+            gap: 22px;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        #pdp-page-root .pdp-highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        #pdp-page-root .pdp-highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #faf9f5;
+            border: 1px solid #ece6d8;
+        }
+
+        #pdp-page-root .pdp-tables-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        #pdp-page-root .pdp-spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ececec;
+            font-size: 12px;
+        }
+
+        #pdp-page-root .pdp-spec-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        #pdp-page-root .pdp-spec-table tr:nth-child(odd) {
+            background: #f9f9f9;
+        }
+
+        #pdp-page-root .pdp-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: sticky;
+            top: 96px;
+        }
+
+        #pdp-page-root .pdp-side-item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        #pdp-page-root .pdp-side-item:hover {
+            background: var(--pdp-soft);
+        }
+
+        #pdp-page-root .pdp-side-item img {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #ececec;
+            flex-shrink: 0;
+        }
+
+        #pdp-page-root .pdp-reviews-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        #pdp-page-root .pdp-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        #pdp-page-root .pdp-bar-track {
+            flex: 1;
+            height: 8px;
+            background: #ececec;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        #pdp-page-root .pdp-bar-fill {
+            height: 100%;
+            background: var(--pdp-gold);
+        }
+
+        #pdp-page-root .pdp-filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        #pdp-page-root .pdp-pill {
+            border: none;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            background: #f3f3f3;
+            color: #333333;
+            cursor: pointer;
+        }
+
+        #pdp-page-root .pdp-pill.active {
+            background: var(--pdp-charcoal);
+            color: #ffffff;
+        }
+
+        #pdp-page-root .pdp-q-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        #pdp-page-root .pdp-q-form input {
+            flex: 1;
+            border: 1px solid #d4d4d4;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+
+        #pdp-editor-drawer {
+            display: none;
+            background: #1a1816;
+            color: #ffffff;
+            border-bottom: 4px solid #E6C068;
+            padding: 24px;
+        }
+
+        #pdp-editor-drawer.open {
+            display: block;
+        }
+
+        #pdp-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.82);
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        #pdp-lightbox.open {
+            display: flex;
+        }
+
+        #pdp-toast {
+            display: none;
+            position: fixed;
+            right: 22px;
+            bottom: 84px;
+            z-index: 2100;
+            background: #1a1816;
+            color: #ffffff;
+            border: 1px solid #E6C068;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        body.dark-mode #pdp-page-root .pdp-hero-card,
+        body.dark-mode #pdp-page-root .pdp-buy-card,
+        body.dark-mode #pdp-page-root .pdp-guarantee-card,
+        body.dark-mode #pdp-page-root .pdp-section,
+        body.dark-mode #pdp-page-root .pdp-rel-card {
+            background: #181818;
+            border-color: #2e2e2e;
+            color: #f2f2f2;
+        }
+
+        body.dark-mode #pdp-page-root .pdp-title,
+        body.dark-mode #pdp-page-root .pdp-price,
+        body.dark-mode #pdp-page-root .pdp-section h2 {
+            color: #ffffff;
+        }
+
+        body.dark-mode #pdp-page-root .pdp-calc-box,
+        body.dark-mode #pdp-page-root .pdp-included-chip,
+        body.dark-mode #pdp-page-root .pdp-highlight-item {
+            background: #232018;
+            border-color: #4f4428;
+        }
+
+        @media (max-width: 1024px) {
+            #pdp-page-root .pdp-hero-card,
+            #pdp-page-root .pdp-specs-layout,
+            #pdp-page-root .pdp-reviews-layout {
+                grid-template-columns: 1fr;
+            }
+            #pdp-page-root .pdp-grid-5 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            #pdp-page-root .pdp-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #pdp-page-root .pdp-gallery {
+                flex-direction: column-reverse;
+            }
+            #pdp-page-root .pdp-thumbs {
+                flex-direction: row;
+                width: auto;
+            }
+            #pdp-page-root .pdp-tables-grid,
+            #pdp-page-root .pdp-highlights-grid,
+            #pdp-page-root .pdp-q-form {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- CABEÇALHO ORIGINAL DO SITE (INTOCAD0) -->
+    <!-- CABEÇALHO ORIGINAL DO SITE (NÃO ALTERADO) -->
     <div class="top-bar">
         <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 &middot; 5% OFF NO PIX</span>
     </div>
@@ -115,376 +740,572 @@
         </div>
     </aside>
 
-    <!-- MODO LOJA -->
-    <main id="loja-produto-view" class="pdp-shell">
-        <div class="pdp-breadcrumb">
-            <div>
-                <a href="index.html">Início</a> &gt;
-                <a id="pdp-linha-link" href="home.html">Acsa Home</a> &gt;
-                <span id="pdp-crumb-cat">Revestimentos</span>
+    <!-- EDITOR ADMIN (SOMENTE QUANDO ?edit=1 E PERFIL ADMIN) -->
+    <section id="pdp-editor-drawer">
+        <div style="max-width:1260px;margin:0 auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+                <div>
+                    <span style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#E6C068;font-weight:700;">Gestão do Site • Editor Admin</span>
+                    <h2 style="font-size:20px;color:#fff;margin:2px 0 0;">Editar Produto</h2>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" onclick="salvarEdicaoAdmin()" class="pdp-btn-buy" style="width:auto;padding:9px 16px;">Salvar Alterações</button>
+                    <button type="button" onclick="sairModoEditor()" class="btn-outline" style="color:#fff;border-color:#555;">Ver Loja</button>
+                </div>
             </div>
-            <div id="loja-admin-atalho" style="display:none;">
-                <a id="loja-link-editar" href="#" class="btn-outline" style="padding:5px 12px;font-size:11px;margin:0;">Editar produto (Admin)</a>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                <div class="form-group">
+                    <label style="color:#ddd;">Nome</label>
+                    <input type="text" id="admin-edit-nome" oninput="previewEdicaoAdmin()">
+                </div>
+                <div class="form-group">
+                    <label style="color:#ddd;">Preço (R$)</label>
+                    <input type="number" step="0.01" id="admin-edit-preco" oninput="previewEdicaoAdmin()">
+                </div>
+                <div class="form-group">
+                    <label style="color:#ddd;">Cobertura (m²)</label>
+                    <input type="number" step="0.01" id="admin-edit-cobertura" oninput="previewEdicaoAdmin()">
+                </div>
+                <div class="form-group">
+                    <label style="color:#ddd;">Estoque</label>
+                    <input type="number" min="0" id="admin-edit-estoque" oninput="previewEdicaoAdmin()">
+                </div>
+            </div>
+            <div class="form-group" style="margin-top:12px;">
+                <label style="color:#ddd;">Descrição</label>
+                <textarea id="admin-edit-desc" rows="2" oninput="previewEdicaoAdmin()" style="width:100%;padding:10px;border:1px solid #444;background:#262320;color:#fff;"></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL DA PÁGINA DO PRODUTO -->
+    <main id="pdp-page-root">
+        <div class="pdp-breadcrumb">
+            <div class="pdp-breadcrumb-left">
+                <button type="button" onclick="window.history.length > 1 ? window.history.back() : (window.location.href='catalogo.html')">Voltar</button>
+                <span>|</span>
+                <a id="pdp-crumb-linha" href="home.html">Acsa Home</a>
+                <span>&gt;</span>
+                <span id="pdp-crumb-cat">Papel de Parede</span>
+                <span>&gt;</span>
+                <span id="pdp-crumb-sub" style="color:#333;font-weight:600;">Xadrez</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+                <a id="pdp-admin-edit-link" href="#" style="display:none;font-size:12px;font-weight:600;color:#1a1816;">Editar (Admin)</a>
+                <button type="button" onclick="compartilharProduto()" style="background:none;border:none;color:#545454;font-size:12px;cursor:pointer;">Compartilhar</button>
             </div>
         </div>
 
-        <div class="pdp-main-layout">
+        <!-- 1. HERO 3 COLUNAS -->
+        <section class="pdp-hero-card">
+            <div class="pdp-gallery">
+                <div id="pdp-thumbs" class="pdp-thumbs"></div>
+                <div class="pdp-main-stage" onclick="abrirLightbox()">
+                    <img id="pdp-main-img" src="" alt="">
+                    <span class="pdp-zoom-tag">Clique para ampliar</span>
+                </div>
+            </div>
+
             <div>
-                <div class="pdp-hero-card">
-                    <div id="loja-thumbs" class="pdp-thumbs"></div>
-                    <div id="loja-main-photo" class="pdp-stage"></div>
+                <div class="pdp-info-top">
+                    <span id="pdp-badge">Novo &nbsp;|&nbsp; +1000 vendidos</span>
+                    <button type="button" id="pdp-fav-btn" class="fav-card-btn" style="position:static;" title="Salvar nos Favoritos"></button>
+                </div>
 
-                    <div>
-                        <div class="pdp-meta-top">
-                            <span id="loja-categoria"></span>
-                            <button type="button" id="loja-fav-btn" class="fav-card-btn" style="position:static;" title="Salvar nos Favoritos"></button>
+                <h1 id="pdp-title" class="pdp-title"></h1>
+
+                <div class="pdp-rating-row">
+                    <strong>4.9</strong>
+                    <span class="pdp-stars">★★★★★</span>
+                    <a href="#opinioes" style="color:#666;text-decoration:none;">(142)</a>
+                </div>
+
+                <span id="pdp-old-price" class="pdp-old-price"></span>
+                <div class="pdp-price-line">
+                    <span id="pdp-price" class="pdp-price"></span>
+                    <span id="pdp-unit-label" style="font-size:12px;color:#545454;font-weight:500;"></span>
+                    <span id="pdp-discount-pill" class="pdp-discount-pill" style="display:none;"></span>
+                </div>
+
+                <div class="pdp-option-box">
+                    <strong style="color:#1a1816;">Opções de compra:</strong>
+                    <div class="pdp-included-chip">
+                        <span>Cola para aplicação inclusa no rolo</span>
+                        <strong>Incluso</strong>
+                    </div>
+                    <p id="pdp-coverage-note" style="color:#666;font-size:11px;margin:0;"></p>
+                    <p id="pdp-stock-note" style="color:#b54b4b;font-size:12px;font-weight:700;margin-top:6px;display:none;">PRODUTO ESGOTADO NO MOMENTO</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="pdp-buy-card">
+                    <div class="pdp-pix-box">
+                        <div>
+                            <span style="display:block;font-size:11px;font-weight:600;color:#15803d;">5% OFF no Pix à vista</span>
+                            <strong id="pdp-pix-price" style="font-size:16px;color:#1a1816;"></strong>
                         </div>
-                        <h1 id="loja-nome" class="pdp-title"></h1>
-                        <div id="loja-esgotado-aviso" style="display:none;color:#b54b4b;font-size:12px;font-weight:700;margin-bottom:8px;">PRODUTO ESGOTADO NO MOMENTO</div>
+                        <span class="pdp-pix-dot"></span>
+                    </div>
 
-                        <div class="pdp-price-row">
-                            <span id="loja-preco" class="pdp-price">R$ 0,00</span>
-                            <span id="loja-preco-antigo" class="pdp-old-price" style="display:none;"></span>
+                    <div style="font-size:12px;line-height:1.5;">
+                        <p style="color:#15803d;font-weight:600;margin:0 0 4px;">Envio nacional <span style="color:#666;font-weight:400;">• Frete grátis acima de R$ 299</span></p>
+                        <p style="color:#545454;margin:0;"><strong style="color:#1a1816;">Retirada grátis</strong> no Showroom Niterói — RJ</p>
+                    </div>
+
+                    <div class="pdp-qty-row">
+                        <label for="pdp-qty-select">Quantidade:</label>
+                        <select id="pdp-qty-select" onchange="atualizarResumoCompra()"></select>
+                    </div>
+
+                    <button type="button" id="pdp-btn-comprar" class="pdp-btn-buy" onclick="comprarAgora()">Comprar agora</button>
+
+                    <!-- Metragem logo abaixo de Comprar agora -->
+                    <div class="pdp-calc-box">
+                        <div class="pdp-calc-top">
+                            <strong style="color:#1a1816;">Calcular metragem da parede</strong>
+                            <span id="pdp-calc-unit" class="pdp-calc-badge">rolos</span>
                         </div>
-                        <div id="loja-pix-preco" class="pdp-pix-note"></div>
-
-                        <div class="pdp-qty-row">
-                            <label for="loja-qtd"><strong>Quantidade:</strong></label>
-                            <input type="number" id="loja-qtd" value="1" min="1" onchange="atualizarResumoCompraLoja()">
-                            <span id="loja-total-estimado" style="color:#666;"></span>
-                        </div>
-
-                        <button type="button" id="loja-btn-comprar" class="pdp-btn-buy">Comprar agora</button>
-                        <button type="button" id="loja-btn-sacola" class="pdp-btn-cart">Adicionar ao carrinho</button>
-
-                        <div id="loja-calc-box" class="pdp-measure-box">
-                            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;">
-                                <strong>Metragem do ambiente</strong>
-                                <span id="loja-cobertura-label" style="color:#777;"></span>
+                        <div class="pdp-calc-inputs">
+                            <div>
+                                <label for="pdp-wall-w">Largura (m)</label>
+                                <input type="number" id="pdp-wall-w" step="0.1" min="0.5" value="3.2" oninput="calcularMetragem()">
                             </div>
-                            <div class="pdp-measure-grid">
-                                <input type="number" id="loja-largura" value="3.00" step="0.1" min="0.5" placeholder="Largura (m)" oninput="atualizarCalculoLoja()">
-                                <span>&times;</span>
-                                <input type="number" id="loja-altura" value="2.70" step="0.1" min="0.5" placeholder="Altura (m)" oninput="atualizarCalculoLoja()">
+                            <div>
+                                <label for="pdp-wall-h">Altura (m)</label>
+                                <input type="number" id="pdp-wall-h" step="0.1" min="0.5" value="2.8" oninput="calcularMetragem()">
                             </div>
-                            <div id="loja-calc-resumo" style="font-size:12px;margin-top:8px;"></div>
-                            <button type="button" id="loja-btn-aplicar-medida" class="btn-outline" style="width:100%;margin-top:8px;padding:7px;font-size:11px;">Aplicar metragem sugerida</button>
                         </div>
+                        <label class="pdp-calc-waste">
+                            <span style="display:flex;align-items:center;gap:6px;">
+                                <input type="checkbox" id="pdp-waste" checked onchange="calcularMetragem()">
+                                Margem de perda (+10%)
+                            </span>
+                            <strong id="pdp-calc-area" style="color:#1a1816;">9,86 m²</strong>
+                        </label>
+                        <div class="pdp-calc-foot">
+                            <span>Sugestão: <strong id="pdp-calc-sug" style="color:#1a1816;">3 rolos</strong></span>
+                            <button type="button" class="pdp-btn-apply" onclick="aplicarMetragem()">Aplicar metragem na compra</button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="pdp-btn-sacola" class="pdp-btn-cart" onclick="adicionarSacola()">Adicionar ao carrinho</button>
+
+                    <div style="padding-top:8px;border-top:1px solid #efefef;font-size:11px;color:#666;">
+                        <p style="margin:0;">Vendido por <strong style="color:#1a1816;">Acsa Design Showroom Niterói</strong></p>
                     </div>
                 </div>
 
-                <!-- Características separadas -->
-                <section class="pdp-section-card">
-                    <h2>Características do produto</h2>
-                    <table id="loja-specs-table" class="pdp-specs-table"></table>
-                </section>
-
-                <!-- Descrição separada -->
-                <section class="pdp-section-card">
-                    <h2>Descrição</h2>
-                    <p id="loja-descricao" style="font-size:14px;line-height:1.75;white-space:pre-line;"></p>
-                </section>
-
-                <!-- Opiniões e Perguntas -->
-                <section class="pdp-section-card">
-                    <h2>Opiniões e perguntas</h2>
-                    <div id="loja-reviews-list" style="display:grid;gap:10px;margin-bottom:16px;"></div>
-                    <form onsubmit="enviarPerguntaProduto(event)" style="display:flex;gap:10px;flex-wrap:wrap;">
-                        <input type="text" id="loja-pergunta-input" placeholder="Digite sua dúvida ou avaliação..." required style="flex:1;min-width:220px;padding:11px 14px;border:1px solid #cfcfcf;border-radius:4px;">
-                        <button type="submit" class="pdp-btn-buy" style="width:auto;margin:0;padding:11px 22px;">Perguntar</button>
-                    </form>
-                </section>
+                <div class="pdp-guarantee-card">
+                    <p style="margin:0;"><strong style="color:#1a1816;">Devolução grátis.</strong> Até 7 dias após o recebimento.</p>
+                    <p style="margin:0;"><strong style="color:#1a1816;">Compra Garantida.</strong> Receba o produto ou devolvemos seu valor.</p>
+                </div>
             </div>
+        </section>
 
-            <aside class="pdp-side-card">
+        <!-- 2. PRODUTOS RELACIONADOS -->
+        <section class="pdp-section">
+            <div class="pdp-section-head">
                 <h2>Produtos relacionados</h2>
-                <div id="loja-relacionados-side"></div>
+                <span style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:1px;">Curadoria Acsa</span>
+            </div>
+            <div id="pdp-related-grid" class="pdp-grid-5"></div>
+        </section>
+
+        <!-- 3. CARACTERÍSTICAS SEPARADAS + SIDEBAR -->
+        <div class="pdp-specs-layout">
+            <section class="pdp-section" style="margin-bottom:0;">
+                <h2>Características do produto</h2>
+                <div id="pdp-highlights" class="pdp-highlights-grid"></div>
+                <div class="pdp-tables-grid">
+                    <div>
+                        <h3 style="font-size:13px;margin:0 0 8px;">Características principais</h3>
+                        <table id="pdp-specs-main" class="pdp-spec-table"></table>
+                    </div>
+                    <div>
+                        <h3 style="font-size:13px;margin:0 0 8px;">Ficha técnica e aplicação</h3>
+                        <table id="pdp-specs-tech" class="pdp-spec-table"></table>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="pdp-sidebar">
+                <div class="pdp-section" style="margin-bottom:0;padding:18px;">
+                    <h3 style="font-size:15px;margin:0 0 10px;">Meios de pagamento</h3>
+                    <p style="font-size:12px;color:#15803d;font-weight:600;margin:0 0 8px;">Pix à vista (5% OFF) • Cartões até 6x sem juros</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:600;">
+                        <span style="padding:4px 8px;border:1px solid #e5e5e5;border-radius:4px;">PIX</span>
+                        <span style="padding:4px 8px;border:1px solid #e5e5e5;border-radius:4px;">VISA</span>
+                        <span style="padding:4px 8px;border:1px solid #e5e5e5;border-radius:4px;">MASTERCARD</span>
+                        <span style="padding:4px 8px;border:1px solid #e5e5e5;border-radius:4px;">ELO</span>
+                    </div>
+                </div>
+
+                <div class="pdp-section" style="margin-bottom:0;padding:18px;">
+                    <h3 style="font-size:15px;margin:0 0 10px;">Produtos relacionados</h3>
+                    <div id="pdp-related-side" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
             </aside>
         </div>
 
-        <!-- Quem viu este produto também comprou -->
-        <section class="pdp-related-strip">
-            <h2 style="font-size:22px;margin:0;">Quem viu este produto também comprou</h2>
-            <div id="loja-tambem-compraram" class="pdp-related-grid"></div>
+        <!-- 4. DESCRIÇÃO SEPARADA -->
+        <section class="pdp-section">
+            <h2>Descrição</h2>
+            <p id="pdp-description" style="font-size:14px;line-height:1.75;color:#444;margin:0;"></p>
+        </section>
+
+        <!-- 5. PERGUNTAS -->
+        <section class="pdp-section">
+            <h2>Perguntas</h2>
+            <form class="pdp-q-form" onsubmit="enviarPergunta(event)">
+                <input type="text" id="pdp-q-input" required placeholder="Digite sua dúvida sobre metragem, cola, lavabilidade ou prazo...">
+                <button type="submit" class="pdp-btn-buy" style="width:auto;padding:10px 22px;">Perguntar</button>
+            </form>
+            <div id="pdp-questions-list" style="display:flex;flex-direction:column;gap:12px;font-size:13px;"></div>
+        </section>
+
+        <!-- 6. OPINIÕES DO PRODUTO -->
+        <section id="opinioes" class="pdp-section">
+            <h2>Opiniões do produto</h2>
+            <div class="pdp-reviews-layout">
+                <div>
+                    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px;">
+                        <strong style="font-size:44px;line-height:1;color:#1a1816;">4.9</strong>
+                        <div>
+                            <div class="pdp-stars">★★★★★</div>
+                            <span style="font-size:12px;color:#666;">142 avaliações verificadas</span>
+                        </div>
+                    </div>
+                    <div class="pdp-bar-row"><span>5 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:88%;"></div></div><span>88%</span></div>
+                    <div class="pdp-bar-row"><span>4 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:9%;"></div></div><span>9%</span></div>
+                    <div class="pdp-bar-row"><span>3 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:2%;"></div></div><span>2%</span></div>
+                    <div class="pdp-bar-row"><span>2 ★</span><div class="pdp-bar-track"><div class="pdp-bar-fill" style="width:1%;"></div></div><span>1%</span></div>
+                </div>
+                <div>
+                    <div class="pdp-filter-pills">
+                        <button type="button" class="pdp-pill active" onclick="filtrarAvaliacoes('all', this)">Todas</button>
+                        <button type="button" class="pdp-pill" onclick="filtrarAvaliacoes(5, this)">5 estrelas</button>
+                        <button type="button" class="pdp-pill" onclick="filtrarAvaliacoes(4, this)">4 estrelas</button>
+                    </div>
+                    <div id="pdp-reviews-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. QUEM VIU ESTE PRODUTO TAMBÉM COMPROU -->
+        <section class="pdp-section" style="margin-bottom:0;">
+            <h2>Quem viu este produto também comprou</h2>
+            <div id="pdp-also-bought" class="pdp-grid-5"></div>
         </section>
     </main>
 
-    <!-- MODO EDITOR (APENAS ADMIN COM ?edit=1) -->
-    <main id="editor-produto-view" class="container" style="display:none;max-width:1440px;padding:32px 24px 80px;">
-        <div class="editor-split-layout">
-            <form id="form-editar-produto-completo" class="checkout-step-box" onsubmit="salvarEdicaoCompleta(event)">
-                <span class="subtitle">EDIÇÃO COMPLETA</span>
-                <h1 style="font-size:26px;margin-bottom:18px;">Editar Produto</h1>
-                <div class="form-group" style="margin-bottom:14px;"><label>Nome do Produto *</label><input type="text" id="edit-nome" required oninput="atualizarPreviewProduto()"></div>
-                <div class="form-row-2" style="margin-bottom:14px;">
-                    <div class="form-group"><label>Linha *</label><select id="edit-linha" onchange="atualizarPreviewProduto()" style="padding:12px;border:1px solid var(--border-gray);"><option value="home">Acsa Home</option><option value="baby">Acsa Baby</option></select></div>
-                    <div class="form-group"><label>Categoria *</label><input type="text" id="edit-categoria" required oninput="atualizarPreviewProduto()"></div>
-                </div>
-                <div class="form-row-2" style="margin-bottom:14px;">
-                    <div class="form-group"><label>Subcategoria *</label><input type="text" id="edit-subcategoria" required oninput="atualizarPreviewProduto()"></div>
-                    <div class="form-group"><label>Tipo de Venda *</label><select id="edit-tipo-venda" onchange="atualizarPreviewProduto()" style="padding:12px;border:1px solid var(--border-gray);"><option value="rolo">Por Rolo</option><option value="barra">Por Barra</option><option value="placa">Por Placa</option><option value="caixa">Por Caixa</option><option value="m2">Por m²</option><option value="unidade">Por Unidade</option></select></div>
-                </div>
-                <div class="form-row-2" style="margin-bottom:14px;">
-                    <div class="form-group"><label>Preço Atual (R$) *</label><input type="number" id="edit-preco" step="0.01" required oninput="atualizarPreviewProduto()"></div>
-                    <div class="form-group"><label>Preço Antigo (R$)</label><input type="number" id="edit-preco-antigo" step="0.01" oninput="atualizarPreviewProduto()"></div>
-                </div>
-                <div class="form-row-2" style="margin-bottom:14px;">
-                    <div class="form-group"><label>Cobertura (m²)</label><input type="number" id="edit-cobertura" step="0.001" value="4.3" oninput="atualizarPreviewProduto()"></div>
-                    <div class="form-group"><label>Estoque *</label><input type="number" id="edit-estoque" min="0" required oninput="atualizarPreviewProduto()"></div>
-                </div>
-                <div class="form-group" style="margin-bottom:14px;"><label>Descrição *</label><textarea id="edit-descricao" rows="3" required oninput="atualizarPreviewProduto()" style="padding:12px;border:1px solid var(--border-gray);"></textarea></div>
-                <div style="background:var(--bg-soft);padding:14px;border:1px solid var(--border-gray);margin-bottom:14px;">
-                    <input type="text" id="edit-img-1" placeholder="Foto 1" oninput="atualizarPreviewProduto()" style="width:100%;margin-bottom:8px;padding:8px;">
-                    <input type="text" id="edit-img-2" placeholder="Foto 2" oninput="atualizarPreviewProduto()" style="width:100%;margin-bottom:8px;padding:8px;">
-                    <input type="text" id="edit-img-3" placeholder="Foto 3" oninput="atualizarPreviewProduto()" style="width:100%;padding:8px;">
-                </div>
-                <label style="display:flex;gap:8px;font-size:13px;margin-bottom:16px;"><input type="checkbox" id="edit-destaque"> Exibir nos destaques</label>
-                <div style="display:flex;gap:10px;">
-                    <button type="submit" class="btn-primary" style="flex:1;border:none;cursor:pointer;">Salvar Alterações</button>
-                    <button type="button" class="btn-outline" onclick="abrirProdutoNaLoja()">Ver Página Real</button>
-                </div>
-            </form>
-            <aside class="editor-preview-sticky">
-                <div class="editor-preview-frame"><div id="prev-nome"></div></div>
-            </aside>
+    <!-- Lightbox -->
+    <div id="pdp-lightbox" onclick="fecharLightbox()">
+        <div onclick="event.stopPropagation()" style="position:relative;max-width:780px;width:100%;background:#fff;border-radius:12px;padding:14px;">
+            <button type="button" onclick="fecharLightbox()" style="position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:999px;border:none;background:#1a1816;color:#fff;font-size:20px;cursor:pointer;">&times;</button>
+            <img id="pdp-lightbox-img" src="" alt="" style="width:100%;max-height:75vh;object-fit:contain;border-radius:8px;background:#f7f7f7;">
         </div>
-    </main>
+    </div>
+
+    <div id="pdp-toast"></div>
 
     <script src="js/app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-config.js"></script>
     <script>
-        let produtoAtual = null, produtoEditandoId = null, fotoLojaAtivaIdx = 0, qtdSugeridaAtual = 1;
+        const AVALIACOES_PADRAO = [
+            { author: "Camila R.", rating: 5, date: "há 12 dias", title: "Acabamento impecável e cola inclusa", text: "Aplicamos na sala e o relevo valorizou muito a iluminação." },
+            { author: "Rafael M.", rating: 5, date: "há 1 mês", title: "Chegou rápido em Niterói", text: "A calculadora de metragem acertou certinho a quantidade." },
+            { author: "Fernanda S.", rating: 4, date: "há 2 meses", title: "Muito bonito e fácil de limpar", text: "Recomendo usar a margem de 10% para alinhar as emendas." }
+        ];
 
-        function getParametrosDetalhe() {
-            const params = new URLSearchParams(window.location.search);
-            return { id: params.get('id') || localStorage.getItem('acsaEditProdutoId'), querEditar: params.get('edit') === '1' };
+        let produtoAtual = null;
+        let fotoAtivaIdx = 0;
+        let perguntasProduto = [
+            { q: "Preciso comprar cola separada para este rolo?", a: "Não, a cola para aplicação já está inclusa no valor do rolo." },
+            { q: "Posso retirar pessoalmente em Niterói?", a: "Sim! Retirada gratuita no Showroom Acsa Design em Niterói — RJ." }
+        ];
+
+        function formatBRL(v) {
+            return "R$ " + Number(v || 0).toFixed(2).replace(".", ",");
         }
 
-        function resolverProdutoAtual(id) {
-            const catalogo = typeof getCatalogo === 'function' ? getCatalogo() : [];
+        function mostrarToast(msg) {
+            const el = document.getElementById("pdp-toast");
+            el.textContent = msg;
+            el.style.display = "block";
+            clearTimeout(window._pdpToastTimer);
+            window._pdpToastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+        }
+
+        function resolverProduto() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id") || localStorage.getItem("acsaEditProdutoId");
+            const catalogo = typeof getCatalogo === "function" ? getCatalogo() : [];
             if (id) {
-                const encontrado = catalogo.find(p => String(p.id) === String(id));
-                if (encontrado) return encontrado;
+                const porId = catalogo.find(p => String(p.id) === String(id));
+                if (porId) return porId;
             }
             try {
-                const salvo = JSON.parse(localStorage.getItem('produtoSelecionado') || 'null');
+                const salvo = JSON.parse(localStorage.getItem("produtoSelecionado") || "null");
                 if (salvo && salvo.nome) return salvo;
             } catch (_) {}
             return catalogo[0] || null;
         }
 
-        function atualizarResumoCompraLoja() {
-            if (!produtoAtual) return;
-            const qtd = Math.max(1, parseInt(document.getElementById('loja-qtd').value, 10) || 1);
-            const total = qtd * (Number(produtoAtual.preco) || 0);
-            document.getElementById('loja-total-estimado').textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+        function getFotosProduto(prod) {
+            const imgs = (Array.isArray(prod.imagens) && prod.imagens.length ? prod.imagens : [prod.imagemPrincipal]).filter(Boolean);
+            return imgs.length ? imgs : ["img/banner-loja-1.jpg"];
         }
 
-        function atualizarCalculoLoja() {
-            if (!produtoAtual) return;
-            const tipoVenda = produtoAtual.tipoVenda || 'rolo';
-            const cobertura = Number(produtoAtual.coberturaRolo) || 4.3;
-            const box = document.getElementById('loja-calc-box');
-            const usaArea = ['rolo', 'barra', 'placa', 'caixa', 'm2'].includes(tipoVenda);
-            box.style.display = usaArea ? 'block' : 'none';
-            if (!usaArea) return;
-            const l = parseFloat(document.getElementById('loja-largura').value) || 0;
-            const a = parseFloat(document.getElementById('loja-altura').value) || 0;
-            const area = Math.max(0.1, l * a);
-            qtdSugeridaAtual = tipoVenda === 'm2' ? Math.max(1, Math.ceil(area)) : Math.max(1, Math.ceil(area / cobertura));
-            document.getElementById('loja-cobertura-label').textContent = `Rende ${cobertura.toFixed(2).replace('.', ',')} m²`;
-            document.getElementById('loja-calc-resumo').innerHTML = `Área: <strong>${area.toFixed(2).replace('.', ',')} m²</strong> &bull; Sugestão: <strong>${qtdSugeridaAtual}</strong>`;
-        }
-
-        function renderizarReviewsLoja(prod) {
-            const key = `acsaReviews_${prod.id || 'item'}`;
-            const salvos = JSON.parse(localStorage.getItem(key) || '[]');
-            const base = [
-                { texto: 'Acabamento impecável e cola inclusa facilitou muito na aplicação.', data: 'Compra verificada' },
-                { texto: 'Tom fiel ao catálogo e entrega bem protegida.', data: 'Compra verificada' }
-            ];
-            document.getElementById('loja-reviews-list').innerHTML = [...salvos, ...base]
-                .map(r => `<div style="padding:12px;border:1px solid #ececec;border-radius:4px;font-size:13px;"><p>${escaparHTML(r.texto)}</p><span style="font-size:11px;color:#888;">${escaparHTML(r.data)}</span></div>`)
-                .join('');
-        }
-
-        function enviarPerguntaProduto(e) {
-            e.preventDefault();
-            const input = document.getElementById('loja-pergunta-input');
-            const texto = (input.value || '').trim();
-            if (!texto || !produtoAtual) return;
-            const key = `acsaReviews_${produtoAtual.id || 'item'}`;
-            const lista = JSON.parse(localStorage.getItem(key) || '[]');
-            lista.unshift({ texto, data: new Date().toLocaleDateString('pt-BR') });
-            localStorage.setItem(key, JSON.stringify(lista));
-            input.value = '';
-            renderizarReviewsLoja(produtoAtual);
-        }
-
-        function renderizarModoLoja(prod) {
+        function renderizarProduto(prod) {
             produtoAtual = prod;
+            localStorage.setItem("produtoSelecionado", JSON.stringify(prod));
             document.title = `${prod.nome} | Acsa Design`;
-            const catalogo = typeof getCatalogo === 'function' ? getCatalogo() : [];
-            const fotos = (Array.isArray(prod.imagens) && prod.imagens.length ? prod.imagens : [prod.imagemPrincipal]).filter(Boolean);
-            const listaFotos = fotos.length ? fotos : ['img/banner-loja-1.jpg'];
-            if (fotoLojaAtivaIdx >= listaFotos.length) fotoLojaAtivaIdx = 0;
 
-            const isBaby = prod.linha === 'baby';
-            document.getElementById('pdp-linha-link').href = isBaby ? 'baby.html' : 'home.html';
-            document.getElementById('pdp-linha-link').textContent = isBaby ? 'Acsa Baby' : 'Acsa Home';
-            document.getElementById('pdp-crumb-cat').textContent = prod.categoria || 'Revestimentos';
-            document.getElementById('loja-categoria').textContent = `${(prod.categoria || '').toUpperCase()} • ${(prod.subcategoria || '').toUpperCase()}`;
-            document.getElementById('loja-nome').textContent = prod.nome || 'Produto';
-            document.getElementById('loja-descricao').textContent = prod.descricao || '';
+            const fotos = getFotosProduto(prod);
+            if (fotoAtivaIdx >= fotos.length) fotoAtivaIdx = 0;
+
+            const isBaby = prod.linha === "baby";
+            const crumbLinha = document.getElementById("pdp-crumb-linha");
+            crumbLinha.href = isBaby ? "baby.html" : "home.html";
+            crumbLinha.textContent = isBaby ? "Acsa Baby" : "Acsa Home";
+            document.getElementById("pdp-crumb-cat").textContent = prod.categoria || "Revestimentos";
+            document.getElementById("pdp-crumb-sub").textContent = prod.subcategoria || "";
+
+            document.getElementById("pdp-badge").textContent = `Curadoria Oficial  |  ${prod.linha === "baby" ? "Linha Baby" : "Linha Home"}`;
+            document.getElementById("pdp-title").textContent = prod.nome || "Produto";
+            document.getElementById("pdp-description").textContent = prod.descricao || "";
 
             const preco = Number(prod.preco || 0);
             const precoAntigo = Number(prod.precoAntigo || 0);
-            const sufixo = typeof getSufixoVenda === 'function' ? getSufixoVenda(prod.tipoVenda) : '';
-            document.getElementById('loja-preco').textContent = `R$ ${preco.toFixed(2).replace('.', ',')}${sufixo}`;
-            document.getElementById('loja-pix-preco').textContent = `R$ ${(preco * 0.95).toFixed(2).replace('.', ',')} no Pix (5% OFF)`;
+            const unidade = prod.tipoVenda || "rolo";
+            const sufixo = typeof getSufixoVenda === "function" ? getSufixoVenda(unidade) : "";
 
-            const oldEl = document.getElementById('loja-preco-antigo');
+            document.getElementById("pdp-old-price").textContent = precoAntigo > preco ? `De ${formatBRL(precoAntigo)}` : "";
+            document.getElementById("pdp-price").textContent = formatBRL(preco);
+            document.getElementById("pdp-unit-label").textContent = sufixo;
+
+            const pill = document.getElementById("pdp-discount-pill");
             if (precoAntigo > preco && preco > 0) {
-                oldEl.style.display = 'inline';
-                oldEl.textContent = `De R$ ${precoAntigo.toFixed(2).replace('.', ',')}`;
+                pill.style.display = "inline-block";
+                pill.textContent = `${Math.round(((precoAntigo - preco) / precoAntigo) * 100)}% OFF`;
             } else {
-                oldEl.style.display = 'none';
+                pill.style.display = "none";
             }
 
+            const cobertura = Number(prod.coberturaRolo) || 4.3;
+            document.getElementById("pdp-coverage-note").textContent = `Rendimento estimado: ${String(cobertura).replace(".", ",")} m² por ${unidade}.`;
+            document.getElementById("pdp-calc-unit").textContent = `${unidade}s`;
+
             const esgotado = Number(prod.estoque ?? 25) <= 0;
-            document.getElementById('loja-esgotado-aviso').style.display = esgotado ? 'block' : 'none';
-            const btnComprar = document.getElementById('loja-btn-comprar');
-            const btnSacola = document.getElementById('loja-btn-sacola');
-            btnComprar.disabled = esgotado;
-            btnComprar.textContent = esgotado ? 'Produto esgotado' : 'Comprar agora';
-            btnSacola.style.display = esgotado ? 'none' : '';
+            document.getElementById("pdp-stock-note").style.display = esgotado ? "block" : "none";
+            document.getElementById("pdp-btn-comprar").disabled = esgotado;
+            document.getElementById("pdp-btn-comprar").textContent = esgotado ? "Produto esgotado" : "Comprar agora";
+            document.getElementById("pdp-btn-sacola").style.display = esgotado ? "none" : "";
 
-            document.getElementById('loja-main-photo').innerHTML = `<img src="${listaFotos[fotoLojaAtivaIdx]}" alt="${escaparHTML(prod.nome)}">`;
-            document.getElementById('loja-thumbs').innerHTML = listaFotos.map((src, idx) => `
-                <button type="button" class="pdp-thumb ${idx === fotoLojaAtivaIdx ? 'active' : ''}" onclick="fotoLojaAtivaIdx=${idx};renderizarModoLoja(produtoAtual)">
-                    <img src="${src}" alt="Miniatura ${idx + 1}">
+            const qtySel = document.getElementById("pdp-qty-select");
+            qtySel.innerHTML = Array.from({ length: 20 }, (_, i) => i + 1)
+                .map(n => `<option value="${n}">${n} ${n === 1 ? unidade : unidade + "s"}</option>`).join("");
+
+            document.getElementById("pdp-thumbs").innerHTML = fotos.map((src, i) => `
+                <button type="button" class="pdp-thumb ${i === fotoAtivaIdx ? "active" : ""}" onclick="fotoAtivaIdx=${i};renderizarProduto(produtoAtual)">
+                    <img src="${src}" alt="Miniatura ${i + 1}">
                 </button>
-            `).join('');
+            `).join("");
+            document.getElementById("pdp-main-img").src = fotos[fotoAtivaIdx];
+            document.getElementById("pdp-main-img").alt = prod.nome || "";
 
-            const favBtn = document.getElementById('loja-fav-btn');
-            favBtn.classList.toggle('active', typeof isProductFavorited === 'function' ? isProductFavorited(prod.id) : false);
-            favBtn.innerHTML = typeof HEART_SVG !== 'undefined' ? HEART_SVG : '&#9825;';
+            const favBtn = document.getElementById("pdp-fav-btn");
+            favBtn.classList.toggle("active", typeof isProductFavorited === "function" ? isProductFavorited(prod.id) : false);
+            favBtn.innerHTML = typeof HEART_SVG !== "undefined" ? HEART_SVG : "&#9825;";
             favBtn.onclick = (e) => toggleFavorite(e, prod.id);
 
             const specs = Object.entries(prod.fichaTecnica || {});
-            document.getElementById('loja-specs-table').innerHTML = specs.length
-                ? specs.map(([k, v]) => `<tr><td style="width:36%;font-weight:600;">${escaparHTML(k)}</td><td>${escaparHTML(v)}</td></tr>`).join('')
-                : '<tr><td style="color:#888;">Sem características cadastradas.</td></tr>';
+            document.getElementById("pdp-highlights").innerHTML = specs.slice(0, 4).map(([k, v]) => `
+                <div class="pdp-highlight-item"><strong>${escaparHTML(k)}:</strong> <span>${escaparHTML(v)}</span></div>
+            `).join("");
 
-            document.getElementById('loja-btn-aplicar-medida').onclick = () => {
-                document.getElementById('loja-qtd').value = qtdSugeridaAtual;
-                atualizarResumoCompraLoja();
-            };
-            btnSacola.onclick = async () => {
-                const qtd = Math.max(1, parseInt(document.getElementById('loja-qtd').value, 10) || 1);
-                await addItemToGlobalCart(prod.nome, `${qtd} un.`, qtd * preco);
-            };
-            btnComprar.onclick = async () => {
-                const qtd = Math.max(1, parseInt(document.getElementById('loja-qtd').value, 10) || 1);
-                await addItemToGlobalCart(prod.nome, `${qtd} un.`, qtd * preco);
-                window.location.href = 'checkout.html';
-            };
+            const metade = Math.ceil(specs.length / 2);
+            const mainRows = specs.slice(0, metade);
+            const techRows = specs.slice(metade);
+            document.getElementById("pdp-specs-main").innerHTML = mainRows.map(([k, v]) => `<tr><td style="width:42%;font-weight:600;">${escaparHTML(k)}</td><td>${escaparHTML(v)}</td></tr>`).join("") || "<tr><td>Sem dados</td></tr>";
+            document.getElementById("pdp-specs-tech").innerHTML = techRows.map(([k, v]) => `<tr><td style="width:42%;font-weight:600;">${escaparHTML(k)}</td><td>${escaparHTML(v)}</td></tr>`).join("") || "<tr><td>Sem dados</td></tr>";
 
-            const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            const atalho = document.getElementById('loja-admin-atalho');
-            if (user && user.perfil === 'admin' && prod.id) {
-                atalho.style.display = 'block';
-                document.getElementById('loja-link-editar').href = `detalhe-produto.html?id=${encodeURIComponent(prod.id)}&edit=1`;
+            const user = typeof getUsuarioLogado === "function" ? getUsuarioLogado() : null;
+            const editLink = document.getElementById("pdp-admin-edit-link");
+            if (user && user.perfil === "admin" && prod.id) {
+                editLink.style.display = "inline-block";
+                editLink.href = `detalhe-produto.html?id=${encodeURIComponent(prod.id)}&edit=1`;
             } else {
-                atalho.style.display = 'none';
+                editLink.style.display = "none";
             }
 
+            const catalogo = typeof getCatalogo === "function" ? getCatalogo() : [];
             const outros = catalogo.filter(p => p.id !== prod.id);
-            document.getElementById('loja-relacionados-side').innerHTML = outros.slice(0, 4).map(item => `
+            const cards5 = [...outros, ...catalogo].filter((p, i, arr) => p.id !== prod.id && arr.findIndex(x => x.id === p.id) === i).slice(0, 5);
+
+            const cardHtml = (item) => `
+                <article class="pdp-rel-card" onclick="abrirProdutoPorId('${item.id}')">
+                    <div class="pdp-rel-img"><img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}"></div>
+                    <strong style="font-size:12px;line-height:1.35;margin-bottom:6px;flex:1;">${escaparHTML(item.nome)}</strong>
+                    <span style="font-size:14px;font-weight:700;color:#1a1816;">${formatBRL(item.preco)}</span>
+                    <span style="font-size:11px;color:#15803d;margin-top:2px;">5% OFF no Pix</span>
+                </article>
+            `;
+
+            document.getElementById("pdp-related-grid").innerHTML = cards5.map(cardHtml).join("");
+            document.getElementById("pdp-also-bought").innerHTML = cards5.map(cardHtml).join("");
+            document.getElementById("pdp-related-side").innerHTML = cards5.slice(0, 3).map(item => `
                 <div class="pdp-side-item" onclick="abrirProdutoPorId('${item.id}')">
                     <img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}">
                     <div>
                         <div style="font-size:12px;font-weight:600;line-height:1.3;">${escaparHTML(item.nome)}</div>
-                        <div style="font-size:12px;color:#666;margin-top:3px;">R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</div>
+                        <div style="font-size:12px;color:#1a1816;font-weight:700;margin-top:2px;">${formatBRL(item.preco)}</div>
                     </div>
                 </div>
-            `).join('');
+            `).join("");
 
-            document.getElementById('loja-tambem-compraram').innerHTML = outros.slice(0, 4).map(item => `
-                <div class="pdp-rel-card" onclick="abrirProdutoPorId('${item.id}')">
-                    <img src="${item.imagemPrincipal || 'img/banner-loja-1.jpg'}" alt="${escaparHTML(item.nome)}">
-                    <div style="font-size:13px;font-weight:600;line-height:1.3;margin-bottom:6px;">${escaparHTML(item.nome)}</div>
-                    <div style="font-size:14px;font-weight:700;">R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</div>
+            atualizarResumoCompra();
+            calcularMetragem();
+            renderizarPerguntas();
+            filtrarAvaliacoes("all");
+        }
+
+        function atualizarResumoCompra() {
+            if (!produtoAtual) return;
+            const qtd = Math.max(1, parseInt(document.getElementById("pdp-qty-select").value, 10) || 1);
+            document.getElementById("pdp-pix-price").textContent = formatBRL(Number(produtoAtual.preco || 0) * qtd * 0.95) + " no Pix";
+        }
+
+        function calcularMetragem() {
+            if (!produtoAtual) return 1;
+            const w = Math.max(0.1, parseFloat(document.getElementById("pdp-wall-w").value) || 0);
+            const h = Math.max(0.1, parseFloat(document.getElementById("pdp-wall-h").value) || 0);
+            const waste = document.getElementById("pdp-waste").checked ? 1.1 : 1.0;
+            const area = w * h * waste;
+            const cov = Math.max(0.1, Number(produtoAtual.coberturaRolo) || 4.3);
+            const unit = produtoAtual.tipoVenda || "rolo";
+            const qtd = unit === "m2" ? Math.max(1, Math.ceil(area)) : Math.max(1, Math.ceil(area / cov));
+            document.getElementById("pdp-calc-area").textContent = `${area.toFixed(2).replace(".", ",")} m²`;
+            document.getElementById("pdp-calc-sug").textContent = `${qtd} ${qtd === 1 ? unit : unit + "s"}`;
+            return qtd;
+        }
+
+        function aplicarMetragem() {
+            const qtd = Math.min(20, calcularMetragem());
+            document.getElementById("pdp-qty-select").value = String(qtd);
+            atualizarResumoCompra();
+            mostrarToast(`Quantidade atualizada para ${qtd}.`);
+        }
+
+        async function adicionarSacola() {
+            if (!produtoAtual) return;
+            const qtd = Math.max(1, parseInt(document.getElementById("pdp-qty-select").value, 10) || 1);
+            await addItemToGlobalCart(produtoAtual.nome, `${qtd} ${produtoAtual.tipoVenda || "un."}`, qtd * Number(produtoAtual.preco || 0));
+        }
+
+        async function comprarAgora() {
+            await adicionarSacola();
+            window.location.href = "checkout.html";
+        }
+
+        function compartilharProduto() {
+            if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+            mostrarToast("Link do produto copiado.");
+        }
+
+        function abrirLightbox() {
+            const fotos = getFotosProduto(produtoAtual);
+            document.getElementById("pdp-lightbox-img").src = fotos[fotoAtivaIdx] || fotos[0];
+            document.getElementById("pdp-lightbox").classList.add("open");
+        }
+
+        function fecharLightbox() {
+            document.getElementById("pdp-lightbox").classList.remove("open");
+        }
+
+        function renderizarPerguntas() {
+            document.getElementById("pdp-questions-list").innerHTML = perguntasProduto.map(item => `
+                <div style="padding-bottom:10px;border-bottom:1px solid #efefef;">
+                    <strong style="display:block;color:#1a1816;">${escaparHTML(item.q)}</strong>
+                    <span style="display:block;color:#666;margin-top:4px;padding-left:10px;border-left:2px solid #E6C068;">${escaparHTML(item.a)}</span>
                 </div>
-            `).join('');
-
-            renderizarReviewsLoja(prod);
-            atualizarCalculoLoja();
-            atualizarResumoCompraLoja();
+            `).join("");
         }
 
-        function carregarModoEditor(prod) {
-            document.getElementById('loja-produto-view').style.display = 'none';
-            document.getElementById('editor-produto-view').style.display = '';
-            produtoEditandoId = prod.id;
-            document.getElementById('edit-nome').value = prod.nome || '';
-            document.getElementById('edit-linha').value = prod.linha || 'home';
-            document.getElementById('edit-categoria').value = prod.categoria || '';
-            document.getElementById('edit-subcategoria').value = prod.subcategoria || '';
-            document.getElementById('edit-tipo-venda').value = prod.tipoVenda || 'rolo';
-            document.getElementById('edit-preco').value = Number(prod.preco || 0).toFixed(2);
-            document.getElementById('edit-preco-antigo').value = prod.precoAntigo ? Number(prod.precoAntigo).toFixed(2) : '';
-            document.getElementById('edit-cobertura').value = prod.coberturaRolo || 4.3;
-            document.getElementById('edit-estoque').value = Number(prod.estoque ?? 0);
-            document.getElementById('edit-descricao').value = prod.descricao || '';
-            document.getElementById('edit-destaque').checked = Boolean(prod.destaque);
-            const imgs = Array.isArray(prod.imagens) && prod.imagens.length ? prod.imagens : [prod.imagemPrincipal || ''];
-            document.getElementById('edit-img-1').value = imgs[0] || '';
-            document.getElementById('edit-img-2').value = imgs[1] || '';
-            document.getElementById('edit-img-3').value = imgs[2] || '';
-            document.getElementById('prev-nome').textContent = prod.nome || '';
+        function enviarPergunta(e) {
+            e.preventDefault();
+            const input = document.getElementById("pdp-q-input");
+            const val = (input.value || "").trim();
+            if (!val) return;
+            perguntasProduto.unshift({ q: val, a: "Nossa equipe em Niterói responde em instantes." });
+            input.value = "";
+            renderizarPerguntas();
+            mostrarToast("Pergunta registrada.");
         }
 
-        function salvarEdicaoCompleta(event) {
-            event.preventDefault();
+        function filtrarAvaliacoes(stars, btn) {
+            if (btn) {
+                document.querySelectorAll(".pdp-pill").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+            }
+            const lista = stars === "all" ? AVALIACOES_PADRAO : AVALIACOES_PADRAO.filter(r => r.rating === stars);
+            document.getElementById("pdp-reviews-list").innerHTML = lista.map(r => `
+                <article style="border:1px solid #efefef;border-radius:8px;padding:12px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                        <span class="pdp-stars">${"★".repeat(r.rating)}</span>
+                        <span style="color:#888;">${r.author} • ${r.date}</span>
+                    </div>
+                    <strong style="display:block;font-size:13px;color:#1a1816;">${r.title}</strong>
+                    <p style="font-size:12px;color:#545454;margin:4px 0 0;">${r.text}</p>
+                </article>
+            `).join("");
+        }
+
+        function ativarEditorAdminSePermitido(prod) {
+            const params = new URLSearchParams(window.location.search);
+            const user = typeof getUsuarioLogado === "function" ? getUsuarioLogado() : null;
+            if (params.get("edit") !== "1" || !user || user.perfil !== "admin") return;
+
+            document.getElementById("pdp-editor-drawer").classList.add("open");
+            document.getElementById("admin-edit-nome").value = prod.nome || "";
+            document.getElementById("admin-edit-preco").value = Number(prod.preco || 0).toFixed(2);
+            document.getElementById("admin-edit-cobertura").value = Number(prod.coberturaRolo || 4.3);
+            document.getElementById("admin-edit-estoque").value = Number(prod.estoque ?? 25);
+            document.getElementById("admin-edit-desc").value = prod.descricao || "";
+        }
+
+        function previewEdicaoAdmin() {
+            if (!produtoAtual) return;
+            produtoAtual.nome = document.getElementById("admin-edit-nome").value.trim() || produtoAtual.nome;
+            produtoAtual.preco = Math.max(0, parseFloat(document.getElementById("admin-edit-preco").value) || 0);
+            produtoAtual.coberturaRolo = Math.max(0.1, parseFloat(document.getElementById("admin-edit-cobertura").value) || 4.3);
+            produtoAtual.estoque = Math.max(0, parseInt(document.getElementById("admin-edit-estoque").value, 10) || 0);
+            produtoAtual.descricao = document.getElementById("admin-edit-desc").value.trim();
+            renderizarProduto(produtoAtual);
+        }
+
+        function salvarEdicaoAdmin() {
+            if (!produtoAtual) return;
             const catalogo = getCatalogo();
-            const idx = catalogo.findIndex(p => p.id === produtoEditandoId);
-            if (idx === -1) return;
-            const fotos = [document.getElementById('edit-img-1').value.trim(), document.getElementById('edit-img-2').value.trim(), document.getElementById('edit-img-3').value.trim()].filter(Boolean);
-            catalogo[idx] = {
-                ...catalogo[idx],
-                nome: document.getElementById('edit-nome').value.trim(),
-                linha: document.getElementById('edit-linha').value,
-                categoria: document.getElementById('edit-categoria').value.trim(),
-                subcategoria: document.getElementById('edit-subcategoria').value.trim(),
-                tipoVenda: document.getElementById('edit-tipo-venda').value,
-                preco: parseFloat(document.getElementById('edit-preco').value) || 0,
-                precoAntigo: parseFloat(document.getElementById('edit-preco-antigo').value) || 0,
-                coberturaRolo: parseFloat(document.getElementById('edit-cobertura').value) || 4.3,
-                estoque: Math.max(0, parseInt(document.getElementById('edit-estoque').value, 10) || 0),
-                descricao: document.getElementById('edit-descricao').value.trim(),
-                imagemPrincipal: fotos[0] || catalogo[idx].imagemPrincipal || '',
-                imagens: fotos.length ? fotos : catalogo[idx].imagens,
-                destaque: document.getElementById('edit-destaque').checked
-            };
-            saveCatalogo(catalogo);
-            alert('Produto atualizado com sucesso!');
-            window.location.href = 'admin.html';
+            const idx = catalogo.findIndex(p => p.id === produtoAtual.id);
+            if (idx !== -1) {
+                catalogo[idx] = { ...catalogo[idx], ...produtoAtual };
+                saveCatalogo(catalogo);
+            }
+            mostrarToast("Produto salvo no catálogo.");
         }
 
-        function abrirProdutoNaLoja() {
-            if (produtoEditandoId) window.location.href = `detalhe-produto.html?id=${encodeURIComponent(produtoEditandoId)}`;
+        function sairModoEditor() {
+            document.getElementById("pdp-editor-drawer").classList.remove("open");
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const { id, querEditar } = getParametrosDetalhe();
-            const prod = resolverProdutoAtual(id);
+        document.addEventListener("DOMContentLoaded", () => {
+            const prod = resolverProduto();
             if (!prod) return;
-            localStorage.setItem('produtoSelecionado', JSON.stringify(prod));
-            const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            if (querEditar && user && user.perfil === 'admin') carregarModoEditor(prod);
-            else renderizarModoLoja(prod);
+            renderizarProduto(prod);
+            ativarEditorAdminSePermitido(prod);
         });
     </script>
 </body>
