@@ -28,9 +28,9 @@
             </a>
 
             <div class="header-actions">
-                <button class="icon-btn" id="search-btn">Buscar</button>
+                <button class="icon-btn" id="search-btn" onclick="toggleSearch()">Buscar</button>
                 <a href="login.html" class="icon-btn" id="header-account-link" style="text-decoration: none;">Entrar</a>
-                <button class="icon-btn" id="cart-btn">Sacola (<span id="cart-count">0</span>)</button>
+                <button class="icon-btn" id="cart-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
             </div>
         </div>
     </header>
@@ -43,13 +43,13 @@
 
     <main class="container favorites-page favoritos-main" id="favorites-page-root"></main>
 
-    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
     <aside class="cart-drawer" id="cart-drawer">
         <div class="cart-header">
             <h3>Sua Sacola</h3>
-            <button class="close-cart" id="close-cart">&times;</button>
+            <button class="close-cart" id="close-cart" onclick="toggleCart()">&times;</button>
         </div>
-        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-items" id="cart-items"></div>
         <div class="cart-footer">
             <div class="cart-total">
                 <span>Subtotal</span>
