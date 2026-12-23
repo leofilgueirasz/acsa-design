@@ -2717,40 +2717,55 @@ body.dark-mode .social-btn {
 }
 
 /* ========================================================== */
-/* AUMENTAR E CENTRALIZAR O LOGO NO CABEÇALHO                 */
+/* CABEÇALHO EM 3 COLUNAS - LOGO GRANDE E CENTRALIZADO        */
 /* ========================================================== */
 .header-content {
-    position: relative;
-    min-height: 92px; /* Dá respiro vertical para o logo maior */
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    min-height: 92px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    flex-wrap: nowrap;
 }
 
 .brand-logo {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    position: static !important;
+    transform: none !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 2;
+    padding: 0 12px;
 }
 
 .brand-logo img {
-    height: 62px;       /* Aumenta o tamanho do logo (ajuste entre 54px e 72px se quiser) */
+    height: 62px;       /* Tamanho do logo (ajuste entre 54px e 72px se preferir) */
     width: auto;
     max-width: none;
     object-fit: contain;
-    transition: transform 0.2s ease;
 }
 
-/* Ajuste para celular/tablet (evita sobrepor os links em telas menores) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+/* Ajuste para celular/tablet */
 @media (max-width: 900px) {
     .header-content {
+        display: flex !important;
+        justify-content: space-between;
         min-height: 76px;
-    }
-    .brand-logo {
-        position: static;
-        transform: none;
+        gap: 10px;
     }
     .brand-logo img {
         height: 46px;
