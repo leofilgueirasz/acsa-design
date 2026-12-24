@@ -11,14 +11,17 @@ export default async function handler(req, res) {
       base64,
       sincronizarGitHub = false,
       payloadProduto = null,
-      acao = 'salvar_produto' // 'upload_foto' | 'salvar_produto' | 'excluir_produto'
+      acao = 'salvar_produto'
     } = req.body || {};
 
     const supabaseUrl = process.env.SUPABASE_URL;
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !serviceRoleKey) {
-      return res.status(500).json({ ok: false, error: 'Variáveis SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY ausentes na Vercel.' });
+      return res.status(500).json({
+        ok: false,
+        error: 'Variáveis SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY ausentes na Vercel.'
+      });
     }
 
     const headersDb = {
