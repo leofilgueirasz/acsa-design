@@ -322,6 +322,30 @@
 
     <script src="js/app.js"></script>
     <script>
+    (function () {
+        const slides = document.querySelectorAll('.baby-slide');
+        const dots = document.querySelectorAll('.baby-dot');
+        if (!slides.length) return;
+        let atual = 0;
+
+        function mostrarSlide(indice) {
+            slides.forEach((s, i) => s.classList.toggle('is-active', i === indice));
+            dots.forEach((d, i) => d.classList.toggle('is-active', i === indice));
+            atual = indice;
+        }
+
+        let timer = setInterval(() => mostrarSlide((atual + 1) % slides.length), 4000);
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                clearInterval(timer);
+                mostrarSlide(i);
+                timer = setInterval(() => mostrarSlide((atual + 1) % slides.length), 4000);
+            });
+        });
+    })();
+</script>
+    <script>
         let filtroBabyAtual = 'todos';
 
         function getProdutosLinhaBaby() {
