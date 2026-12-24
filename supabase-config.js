@@ -1,8 +1,9 @@
 // =========================================================
 // CONEXÃO SEGURA COM O SUPABASE (ACSA DESIGN)
 // =========================================================
-const SUPABASE_URL = 'colesuachaveaqui';
-const SUPABASE_ANON_KEY = 'colesuachaveaqui';
+const SUPABASE_URL = 'https://mgrdlpvlrahbhceuewyd.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_fkYaV2p9A1cJQS21uWsUYg_QEwwEm7P';
+
 
 window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const supabaseClient = window.supabaseClient;
