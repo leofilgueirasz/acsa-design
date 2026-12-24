@@ -5,45 +5,18 @@
     <link rel="icon" type="image/png" href="img/favicon_acsa.png">
     <link rel="apple-touch-icon" href="img/favicon_acsa.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acsa Baby | Papéis de Parede e Decoração Infantil</title>
+    <title>Acsa Baby | Decoração Infantil & Design</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        .baby-hero-carousel {
-            position: relative; width: 100%; height: 462px; overflow: hidden;
-            background: #141414; border-bottom: 3px solid #d4af37;
-        }
-        .baby-slide {
-            position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease-in-out;
-            background-size: cover; background-position: center; display: flex; align-items: center; pointer-events: none;
-        }
-        .baby-slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
-        .baby-slide::before {
-            content: ""; position: absolute; inset: 0;
-            background: linear-gradient(90deg, rgba(18,18,18,0.72) 0%, rgba(18,18,18,0.25) 55%, rgba(18,18,18,0.05) 100%);
-            z-index: 1;
-        }
-        .baby-slide-content { position: relative; z-index: 2; max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 24px; color: #fff; }
-        .baby-slide-kicker { display: inline-block; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: #f3e2a6; font-weight: 700; margin-bottom: 10px; }
-        .baby-slide-content h1, .baby-slide-content h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 0 0 12px; max-width: 560px; color: #fff; }
-        .baby-slide-content p { font-size: 16px; line-height: 1.55; max-width: 500px; margin: 0 0 22px; color: #f1eee7; }
-        .baby-slide-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-        .baby-btn-gold { display: inline-block; background: #d4af37; color: #141414; padding: 12px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 700; text-decoration: none; }
-        .baby-btn-outline { display: inline-block; background: rgba(20,20,20,0.35); color: #fff; padding: 11px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,0.75); }
-        .baby-carousel-dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
-        .baby-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; background: transparent; cursor: pointer; padding: 0; }
-        .baby-dot.is-active { background: #d4af37; border-color: #d4af37; width: 24px; border-radius: 999px; }
-        @media (max-width: 768px) { .baby-hero-carousel { height: 380px; } .baby-slide::before { background: rgba(18,18,18,0.58); } }
-    </style>
 </head>
 <body>
 
     <div class="top-bar">
-        <span>LINHA ACSA BABY • ACABAMENTO ATÓXICO E LAVÁVEL • 5% OFF NO PIX</span>
+        <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 • 5% OFF NO PIX</span>
     </div>
 
     <div id="search-overlay" class="search-overlay">
         <form class="search-container" onsubmit="executeSearch(event)">
-            <input type="text" id="global-search-input" placeholder="Buscar na Acsa Baby: Nuvens, Safári, Poá..." required>
+            <input type="text" id="global-search-input" placeholder="Buscar na linha Acsa Baby..." required>
             <button type="submit" class="btn-primary" style="border:none; cursor:pointer; padding: 10px 24px;">Buscar</button>
             <button type="button" class="close-search" onclick="toggleSearch()">&times;</button>
         </form>
@@ -71,89 +44,50 @@
         </div>
     </header>
 
-    <section class="baby-hero-carousel" aria-label="Destaques Acsa Baby">
-        <div class="baby-slide is-active" style="background-image: url('img/baby-banner-maritima.webp');">
-            <div class="baby-slide-content">
-                <span class="baby-slide-kicker">ACSA BABY • COLEÇÃO MARÍTIMA</span>
-                <h1>Mundos lúdicos para os primeiros sonhos</h1>
-                <p>Papéis de parede e painéis aquarelados com curadoria premium e materiais atóxicos.</p>
-                <div class="baby-slide-actions">
-                    <a href="#produtos" class="baby-btn-gold">Conhecer Coleção →</a>
-                    <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="baby-btn-outline">Falar com Consultor</a>
-                </div>
-            </div>
-        </div>
-        <div class="baby-slide" style="background-image: url('img/baby-banner-arco-iris.webp');">
-            <div class="baby-slide-content">
-                <span class="baby-slide-kicker">ACSA BABY • COLEÇÃO ARCO-ÍRIS</span>
-                <h2>Cores suaves para o quarto dos sonhos</h2>
-                <p>Design escandinavo em tons pastéis que acalmam e inspiram.</p>
-                <div class="baby-slide-actions">
-                    <a href="#produtos" class="baby-btn-gold">Ver Modelos →</a>
-                    <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="baby-btn-outline">Falar com Consultor</a>
-                </div>
-            </div>
-        </div>
-        <div class="baby-slide" style="background-image: url('img/baby-banner-ceu-espaco.webp');">
-            <div class="baby-slide-content">
-                <span class="baby-slide-kicker">ACSA BABY • COLEÇÃO CÉU &amp; ESPAÇO</span>
-                <h2>A imaginação não tem limites</h2>
-                <p>Aquarelas celestes e lúdicas criadas com carinho para o quarto do bebê.</p>
-                <div class="baby-slide-actions">
-                    <a href="#produtos" class="baby-btn-gold">Explorar Coleção →</a>
-                    <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="baby-btn-outline">Falar com Consultor</a>
-                </div>
-            </div>
-        </div>
-        <div class="baby-slide" style="background-image: url('img/baby-banner-safari.webp');">
-            <div class="baby-slide-content">
-                <span class="baby-slide-kicker">ACSA BABY • COLEÇÃO SAFARI &amp; NATUREZA</span>
-                <h2>A beleza da natureza no quarto do bebê</h2>
-                <p>Papéis de parede aquarelados com ilustrações exclusivas e afeto em cada detalhe.</p>
-                <div class="baby-slide-actions">
-                    <a href="#produtos" class="baby-btn-gold">Ver Coleção →</a>
-                    <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="baby-btn-outline">Falar com Consultor</a>
-                </div>
-            </div>
-        </div>
-        <div class="baby-carousel-dots" aria-label="Selecionar banner">
-            <button type="button" class="baby-dot is-active" aria-label="Banner 1"></button>
-            <button type="button" class="baby-dot" aria-label="Banner 2"></button>
-            <button type="button" class="baby-dot" aria-label="Banner 3"></button>
-            <button type="button" class="baby-dot" aria-label="Banner 4"></button>
-        </div>
+    <section class="page-banner">
+        <span class="subtitle">UNIVERSO INFANTIL</span>
+        <h1>Acsa Baby</h1>
+        <p>Papéis de parede atóxicos, laváveis e composições delicadas para quartos de bebês e crianças.</p>
     </section>
 
-    <main id="produtos" class="container" style="padding: 40px 24px 80px 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--border-gray); padding-bottom: 16px;">
-            <div id="baby-filtros-bar" style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="cat-btn active" onclick="filtrarProdutosBaby('todos', this)">Todos os Itens</button>
+    <main class="container home-page-main">
+        <div class="category-filter-wrapper">
+            <div class="category-bar">
+                <button type="button" class="cat-btn active" data-cat="Todas" onclick="filtrarProdutosPagina('baby', 'Todas', null)">Todos os Produtos</button>
+                <button type="button" class="cat-btn" data-cat="Papel de Parede" onclick="filtrarProdutosPagina('baby', 'Papel de Parede', null)">Papel de Parede</button>
+                <button type="button" class="cat-btn" data-cat="Molduras & Boiserie" onclick="filtrarProdutosPagina('baby', 'Molduras & Boiserie', null)">Molduras & Boiserie</button>
             </div>
-            <span id="baby-contador-itens" style="font-size: 13px; color: #777;">0 produtos</span>
+            <div id="subcategory-bar" class="subcategory-bar" style="display: none;"></div>
         </div>
-        <div id="baby-products-grid" class="product-grid"></div>
+
+        <div id="dynamic-product-grid" class="product-grid"></div>
     </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <a href="index.html" class="footer-logo-img"><img src="logo-acsa.png" alt="Acsa Design"></a>
+                    <a href="index.html" class="footer-logo-img">
+                        <img src="logo-acsa.png" alt="Acsa Design">
+                    </a>
                     <p class="footer-tagline">BABY • DESIGN • HOME</p>
                 </div>
+
                 <div class="footer-social-center">
                     <span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
                     <h3>Acompanhe @acsa.design</h3>
+                    <p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
                     <div class="footer-social-actions">
                         <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
                         <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
                     </div>
                 </div>
+
                 <div class="footer-copy">
                     <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
                     <div class="footer-legal-links">
-                        <a href="termos-e-servicos.html#privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
-                        <a href="termos-e-servicos.html" class="footer-legal-btn-sm">Termos de Serviço</a>
+                        <a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
+                        <a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
                     </div>
                 </div>
             </div>
@@ -161,10 +95,18 @@
     </footer>
 
     <div id="cart-drawer" class="cart-drawer">
-        <div class="cart-header"><h3>Sua Sacola</h3><button class="close-cart" onclick="toggleCart()">&times;</button></div>
-        <div id="cart-items" class="cart-items"><p class="empty-cart-msg">Sua sacola está vazia.</p></div>
+        <div class="cart-header">
+            <h3>Sua Sacola</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-cart-msg">Sua sacola está vazia.</p>
+        </div>
         <div class="cart-footer">
-            <div class="cart-total"><span>Subtotal:</span><span id="cart-subtotal">R$ 0,00</span></div>
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">R$ 0,00</span>
+            </div>
             <a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; display: block;">Finalizar Compra</a>
         </div>
     </div>
@@ -174,56 +116,11 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/supabase-config.js"></script>
     <script>
-        let filtroBabyAtual = 'todos';
-        function getProdutosLinhaBaby() { return getCatalogo().filter(p => (p.linha || '').toLowerCase() === 'baby'); }
-        function montarBotoesFiltroBaby() {
-            const produtosBaby = getProdutosLinhaBaby();
-            const bar = document.getElementById('baby-filtros-bar');
-            const subcategorias = [...new Set(produtosBaby.map(p => p.subcategoria).filter(Boolean))];
-            bar.innerHTML = `<button type="button" class="cat-btn active" onclick="filtrarProdutosBaby('todos', this)">Todos os Itens</button>` +
-                subcategorias.map(sub => `<button type="button" class="cat-btn" onclick="filtrarProdutosBaby('${sub}', this)">${sub}</button>`).join('');
-        }
-        function filtrarProdutosBaby(subcategoria, btnEl) {
-            filtroBabyAtual = subcategoria;
-            if (btnEl) {
-                document.querySelectorAll('#baby-filtros-bar .cat-btn').forEach(b => b.classList.remove('active'));
-                btnEl.classList.add('active');
-            }
-            renderVitrineBaby();
-        }
-        function renderVitrineBaby() {
-            const grid = document.getElementById('baby-products-grid');
-            const contador = document.getElementById('baby-contador-itens');
-            let lista = getProdutosLinhaBaby();
-            if (filtroBabyAtual !== 'todos') lista = lista.filter(p => p.subcategoria === filtroBabyAtual);
-            contador.innerText = `${lista.length} ${lista.length === 1 ? 'produto' : 'produtos'}`;
-            grid.innerHTML = lista.length
-                ? lista.map(p => criarCardProdutoHTML(p)).join('')
-                : `<p style="grid-column: 1 / -1; text-align: center; color: #888; padding: 48px 0;">Nenhum item encontrado nesta categoria da linha Acsa Baby.</p>`;
-        }
-        (function () {
-            const slides = document.querySelectorAll('.baby-slide');
-            const dots = document.querySelectorAll('.baby-dot');
-            if (!slides.length) return;
-            let atual = 0;
-            function mostrarSlide(indice) {
-                slides.forEach((s, i) => s.classList.toggle('is-active', i === indice));
-                dots.forEach((d, i) => d.classList.toggle('is-active', i === indice));
-                atual = indice;
-            }
-            let timer = setInterval(() => mostrarSlide((atual + 1) % slides.length), 4000);
-            dots.forEach((dot, i) => dot.addEventListener('click', () => {
-                clearInterval(timer); mostrarSlide(i);
-                timer = setInterval(() => mostrarSlide((atual + 1) % slides.length), 4000);
-            }));
-        })();
         document.addEventListener('DOMContentLoaded', async () => {
-            montarBotoesFiltroBaby();
-            renderVitrineBaby();
+            filtrarProdutosPagina('baby', 'Todas', null);
             if (typeof sincronizarCatalogoGlobal === 'function') {
                 await sincronizarCatalogoGlobal();
-                montarBotoesFiltroBaby();
-                renderVitrineBaby();
+                filtrarProdutosPagina('baby', categoriaAtiva, subcategoriaAtiva);
             }
         });
     </script>
