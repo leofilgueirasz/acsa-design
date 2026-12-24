@@ -1,3 +1,4 @@
+// api/produtos-upload.js
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Método não permitido' });
@@ -37,10 +38,7 @@ export default async function handler(req, res) {
         method: 'DELETE',
         headers: headersDb
       });
-      if (!delRes.ok) {
-        const errText = await delRes.text();
-        throw new Error(`Supabase DELETE falhou: ${errText}`);
-      }
+      if (!delRes.ok) throw new Error(`Supabase DELETE falhou: ${await delRes.text()}`);
       return res.status(200).json({ ok: true, excluido: produtoId });
     }
 
@@ -49,44 +47,31 @@ export default async function handler(req, res) {
     let githubCommit = null;
 
     if (nomeArquivo && base64) {
-      const cleanName = `${Date.now()}-${String(nomeArquivo).toLowerCase().replace(/[^a-z0-9._-]/g, '-').replace(/-+/g, '-')}`;
-      caminhoRepo = `img/produtos/${cleanName}`;
+      const cleanName = nomeArquivo.toLowerCase().replace(/[^a-z0-9._-]/g, '-').replace(/-+/g, '-');
+      caminhoRepo = `img/${cleanName}`;
       const buffer = Buffer.from(base64, 'base64');
 
-      const storageRes = await fetch(
-        `${supabaseUrl}/storage/v1/object/produtos/${cleanName}`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${serviceRoleKey}`,
-            'Content-Type': mimeType || 'application/octet-stream',
-            'x-upsert': 'true'
-          },
-          body: buffer
-        }
-      );
-
-      if (!storageRes.ok) {
-        const errText = await storageRes.text();
-        throw new Error(`Supabase Storage falhou: ${errText}`);
-      }
-
+      const storageRes = await fetch(`${supabaseUrl}/storage/v1/object/produtos/${cleanName}`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${serviceRoleKey}`,
+          'Content-Type': mimeType || 'application/octet-stream',
+          'x-upsert': 'true'
+        },
+        body: buffer
+      });
+      if (!storageRes.ok) throw new Error(`Supabase Storage falhou: ${await storageRes.text()}`);
       publicUrl = `${supabaseUrl}/storage/v1/object/public/produtos/${cleanName}`;
 
       if (sincronizarGitHub && process.env.GITHUB_TOKEN && process.env.GITHUB_REPO) {
         const [owner, repo] = process.env.GITHUB_REPO.split('/');
         const branch = process.env.GITHUB_BRANCH || 'main';
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${caminhoRepo}`;
-
         let sha;
         const getRes = await fetch(`${apiUrl}?ref=${branch}`, {
           headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
         });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
-        }
-
+        if (getRes.ok) sha = (await getRes.json()).sha;
         const ghRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: {
@@ -94,31 +79,24 @@ export default async function handler(req, res) {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            message: `chore(img): sincroniza ${caminhoRepo} via gestão ACSA`,
+            message: `chore(img): atualiza ${caminhoRepo} via gestão ACSA`,
             content: base64,
             branch,
             ...(sha ? { sha } : {})
           })
         });
-
-        if (ghRes.ok) {
-          const ghJson = await ghRes.json();
-          githubCommit = ghJson?.commit?.sha || null;
-        }
+        if (ghRes.ok) githubCommit = (await ghRes.json())?.commit?.sha || null;
       }
     }
 
     let produtoSalvo = null;
-    if (payloadProduto && payloadProduto.id) {
-      const imagensFinal = Array.isArray(payloadProduto.imagens)
-        ? payloadProduto.imagens.filter(Boolean)
-        : [];
-      if (publicUrl && !imagensFinal.includes(publicUrl)) {
-        imagensFinal.unshift(publicUrl);
-      }
+    const idAlvo = produtoId || payloadProduto?.id;
+    if (idAlvo && payloadProduto) {
+      const imagensFinal = Array.isArray(payloadProduto.imagens) ? payloadProduto.imagens.filter(Boolean) : [];
+      if (publicUrl && !imagensFinal.includes(publicUrl)) imagensFinal.unshift(publicUrl);
 
       const registroDb = {
-        id: String(payloadProduto.id),
+        id: String(idAlvo),
         nome: String(payloadProduto.nome || ''),
         linha: String(payloadProduto.linha || 'home'),
         categoria: String(payloadProduto.categoria || ''),
@@ -138,18 +116,10 @@ export default async function handler(req, res) {
 
       const dbRes = await fetch(`${supabaseUrl}/rest/v1/produtos?on_conflict=id`, {
         method: 'POST',
-        headers: {
-          ...headersDb,
-          Prefer: 'resolution=merge-duplicates,return=representation'
-        },
+        headers: { ...headersDb, Prefer: 'resolution=merge-duplicates,return=representation' },
         body: JSON.stringify(registroDb)
       });
-
-      if (!dbRes.ok) {
-        const errText = await dbRes.text();
-        throw new Error(`Supabase DB falhou: ${errText}`);
-      }
-
+      if (!dbRes.ok) throw new Error(`Supabase DB falhou: ${await dbRes.text()}`);
       const rows = await dbRes.json();
       produtoSalvo = Array.isArray(rows) ? rows[0] : registroDb;
     }
