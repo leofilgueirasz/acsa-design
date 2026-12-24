@@ -1,128 +1,257 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="img/favicon_acsa.png">
-    <link rel="apple-touch-icon" href="img/favicon_acsa.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acsa Baby | Decoração Infantil & Design</title>
-    <link rel="stylesheet" href="style.css">
+
+<meta charset="UTF-8">
+
+<link rel="icon" type="image/png" href="img/favicon_acsa.png">
+
+<link rel="apple-touch-icon" href="img/favicon_acsa.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Acsa Home | Decoração & Design</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-    <div class="top-bar">
-        <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 • 5% OFF NO PIX</span>
-    </div>
 
-    <div id="search-overlay" class="search-overlay">
-        <form class="search-container" onsubmit="executeSearch(event)">
-            <input type="text" id="global-search-input" placeholder="Buscar na linha Acsa Baby..." required>
-            <button type="submit" class="btn-primary" style="border:none; cursor:pointer; padding: 10px 24px;">Buscar</button>
-            <button type="button" class="close-search" onclick="toggleSearch()">&times;</button>
-        </form>
-    </div>
 
-    <header class="header">
-        <div class="container header-content">
-            <nav class="nav-links">
-                <a href="index.html">Início</a>
-                <a href="home.html">Acsa Home</a>
-                <a href="baby.html" class="active">Acsa Baby</a>
-                <a href="marca.html">A Marca</a>
-                <a href="favoritos.html">Minhas Listas</a>
-            </nav>
+<div class="top-bar">
 
-            <a href="index.html" class="brand-logo">
-                <img src="logo-acsa.png" alt="Acsa Design">
-            </a>
+<span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 299 • 5% OFF NO PIX</span>
 
-            <div class="header-actions">
-                <button class="icon-btn" onclick="toggleSearch()">Buscar</button>
-                <a href="login.html" class="icon-btn" style="text-decoration: none;">Entrar</a>
-                <button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
-            </div>
-        </div>
-    </header>
+</div>
 
-    <section class="page-banner">
-        <span class="subtitle">UNIVERSO INFANTIL</span>
-        <h1>Acsa Baby</h1>
-        <p>Papéis de parede atóxicos, laváveis e composições delicadas para quartos de bebês e crianças.</p>
-    </section>
 
-    <main class="container home-page-main">
-        <div class="category-filter-wrapper">
-            <div class="category-bar">
-                <button type="button" class="cat-btn active" data-cat="Todas" onclick="filtrarProdutosPagina('baby', 'Todas', null)">Todos os Produtos</button>
-                <button type="button" class="cat-btn" data-cat="Papel de Parede" onclick="filtrarProdutosPagina('baby', 'Papel de Parede', null)">Papel de Parede</button>
-                <button type="button" class="cat-btn" data-cat="Molduras & Boiserie" onclick="filtrarProdutosPagina('baby', 'Molduras & Boiserie', null)">Molduras & Boiserie</button>
-            </div>
-            <div id="subcategory-bar" class="subcategory-bar" style="display: none;"></div>
-        </div>
 
-        <div id="dynamic-product-grid" class="product-grid"></div>
-    </main>
+<div id="search-overlay" class="search-overlay">
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="index.html" class="footer-logo-img">
-                        <img src="logo-acsa.png" alt="Acsa Design">
-                    </a>
-                    <p class="footer-tagline">BABY • DESIGN • HOME</p>
-                </div>
+<form class="search-container" onsubmit="executeSearch(event)">
 
-                <div class="footer-social-center">
-                    <span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
-                    <h3>Acompanhe @acsa.design</h3>
-                    <p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
-                    <div class="footer-social-actions">
-                        <a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
-                        <a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
-                    </div>
-                </div>
+<input type="text" id="global-search-input" placeholder="Buscar na linha Acsa Home..." required>
 
-                <div class="footer-copy">
-                    <p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
-                    <div class="footer-legal-links">
-                        <a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
-                        <a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
+<button type="submit" class="btn-primary" style="border:none; cursor:pointer; padding: 10px 24px;">Buscar</button>
 
-    <div id="cart-drawer" class="cart-drawer">
-        <div class="cart-header">
-            <h3>Sua Sacola</h3>
-            <button class="close-cart" onclick="toggleCart()">&times;</button>
-        </div>
-        <div id="cart-items" class="cart-items">
-            <p class="empty-cart-msg">Sua sacola está vazia.</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Subtotal:</span>
-                <span id="cart-subtotal">R$ 0,00</span>
-            </div>
-            <a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; display: block;">Finalizar Compra</a>
-        </div>
-    </div>
-    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+<button type="button" class="close-search" onclick="toggleSearch()">&times;</button>
 
-    <script src="js/app.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/supabase-config.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', async () => {
-            filtrarProdutosPagina('baby', 'Todas', null);
-            if (typeof sincronizarCatalogoGlobal === 'function') {
-                await sincronizarCatalogoGlobal();
-                filtrarProdutosPagina('baby', categoriaAtiva, subcategoriaAtiva);
-            }
-        });
-    </script>
+</form>
+
+</div>
+
+
+
+<header class="header">
+
+<div class="container header-content">
+
+<nav class="nav-links">
+
+<a href="index.html">Início</a>
+
+<a href="home.html" class="active">Acsa Home</a>
+
+<a href="baby.html">Acsa Baby</a>
+
+<a href="marca.html">A Marca</a>
+
+<a href="favoritos.html">Minhas Listas</a>
+
+</nav>
+
+
+
+<a href="index.html" class="brand-logo">
+
+<img src="logo-acsa.png" alt="Acsa Design">
+
+</a>
+
+
+
+<div class="header-actions">
+
+<button class="icon-btn" onclick="toggleSearch()">Buscar</button>
+
+<a href="login.html" class="icon-btn" style="text-decoration: none;">Entrar</a>
+
+<button class="icon-btn" onclick="toggleCart()">Sacola (<span id="cart-count">0</span>)</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<section class="page-banner">
+
+<span class="subtitle">UNIVERSO CASA</span>
+
+<h1>Acsa Home</h1>
+
+<p>Objetos esculturais, revestimentos, cortinas sob medida e texturas naturais para transformar cada ambiente.</p>
+
+</section>
+
+
+
+<main class="container home-page-main">
+
+<!-- Barra de Categorias Principais -->
+
+<div class="category-filter-wrapper">
+
+<div class="category-bar">
+
+<button type="button" class="cat-btn active" data-cat="Todas" onclick="filtrarProdutosPagina('home', 'Todas', null)">Todos os Produtos</button>
+
+<button type="button" class="cat-btn" data-cat="Papel de Parede" onclick="filtrarProdutosPagina('home', 'Papel de Parede', null)">Papel de Parede</button>
+
+<button type="button" class="cat-btn" data-cat="Painel Ripado" onclick="filtrarProdutosPagina('home', 'Painel Ripado', null)">Painel Ripado</button>
+
+<button type="button" class="cat-btn" data-cat="Jardim Artificial" onclick="filtrarProdutosPagina('home', 'Jardim Artificial', null)">Jardim Artificial</button>
+
+</div>
+
+
+
+<!-- Barra de Subcategorias (Aparece automaticamente ao escolher uma categoria) -->
+
+<div id="subcategory-bar" class="subcategory-bar" style="display: none;"></div>
+
+</div>
+
+
+
+<!-- Grade Dinâmica de Produtos -->
+
+<div id="dynamic-product-grid" class="product-grid"></div>
+
+</main>
+
+
+
+<!-- Rodapé Padronizado -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-content">
+
+<div class="footer-brand">
+
+<a href="index.html" class="footer-logo-img">
+
+<img src="logo-acsa.png" alt="Acsa Design">
+
+</a>
+
+<p class="footer-tagline">BABY • DESIGN • HOME</p>
+
+</div>
+
+
+
+<div class="footer-social-center">
+
+<span class="subtitle" style="margin-bottom: 4px;">INSPIRAÇÕES & PROJETOS REAIS</span>
+
+<h3>Acompanhe @acsa.design</h3>
+
+<p>Veja ambientes instalados com nossos papéis de parede vinílicos, painéis ripados em WPC e novidades das coleções Acsa Home e Acsa Baby.</p>
+
+<div class="footer-social-actions">
+
+<a href="https://instagram.com/acsa.design" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir no Instagram</a>
+
+<a href="https://wa.me/5521976846510" target="_blank" rel="noopener noreferrer" class="btn-outline">Falar com Consultor</a>
+
+</div>
+
+</div>
+
+
+
+<div class="footer-copy">
+
+<p>&copy; 2026 Acsa Design. Todos os direitos reservados.</p>
+
+<div class="footer-legal-links">
+
+<a href="/privacidade" class="footer-legal-btn-sm">Política de Privacidade</a>
+
+<a href="/termos" class="footer-legal-btn-sm">Termos de Serviço</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+
+
+<!-- Gaveta da Sacola -->
+
+<div id="cart-drawer" class="cart-drawer">
+
+<div class="cart-header">
+
+<h3>Sua Sacola</h3>
+
+<button class="close-cart" onclick="toggleCart()">&times;</button>
+
+</div>
+
+<div id="cart-items" class="cart-items">
+
+<p class="empty-cart-msg">Sua sacola está vazia.</p>
+
+</div>
+
+<div class="cart-footer">
+
+<div class="cart-total">
+
+<span>Subtotal:</span>
+
+<span id="cart-subtotal">R$ 0,00</span>
+
+</div>
+
+<a href="checkout.html" class="btn-primary" style="width: 100%; text-align: center; display: block;">Finalizar Compra</a>
+
+</div>
+
+</div>
+
+<div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+
+
+<script src="js/app.js"></script>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => filtrarProdutosPagina('home', 'Todas', null));
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="/supabase-config.js"></script>
+
 </body>
+
 </html>
