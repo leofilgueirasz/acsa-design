@@ -25,19 +25,37 @@
         }
         .preview-shell.is-mobile { max-width: 400px; margin: 0 auto; }
         .preview-top {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            margin-bottom: 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #666;
         }
         .preview-vp-btns { display: inline-flex; gap: 6px; }
         .preview-vp-btns button {
-            border: 1px solid #dcdcdc; background: #fff; color: #333;
-            border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer;
+            border: 1px solid #dcdcdc;
+            background: #fff;
+            color: #333;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            cursor: pointer;
         }
         .preview-vp-btns button.active {
-            background: #1a1816; color: #E6C068; border-color: #1a1816; font-weight: 600;
+            background: #1a1816;
+            color: #E6C068;
+            border-color: #1a1816;
+            font-weight: 600;
         }
         .preview-hero {
-            display: grid; grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start;
+            display: grid;
+            grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
         }
         .preview-shell.is-mobile .preview-hero { grid-template-columns: 1fr; }
         .preview-thumbs { display: flex; flex-direction: column; gap: 6px; }
@@ -49,7 +67,8 @@
         .preview-thumb.active { border-color: #E6C068; box-shadow: 0 0 0 2px rgba(230,192,104,0.35); }
         .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .preview-main-img {
-            aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; border: 1px solid #ececec; background: #f7f7f7;
+            aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden;
+            border: 1px solid #ececec; background: #f7f7f7;
         }
         .preview-main-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .preview-btn-gold {
@@ -67,11 +86,14 @@
         .preview-specs { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
         .preview-specs td { padding: 7px 8px; border-bottom: 1px solid #efefef; }
         .edit-fotos-gallery {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
         }
         .edit-foto-card {
-            border: 1px solid #dcdcdc; border-radius: 8px; padding: 6px; background: #fff;
-            display: flex; flex-direction: column; gap: 6px;
+            border: 1px solid #dcdcdc; border-radius: 8px; padding: 6px;
+            background: #fff; display: flex; flex-direction: column; gap: 6px;
         }
         .edit-foto-card.is-cover { border-color: #E6C068; }
         .edit-foto-card img { width: 100%; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
@@ -82,9 +104,7 @@
     </style>
 </head>
 <body>
-    <div class="top-bar">
-        <span>PAINEL ADMINISTRATIVO ACSA DESIGN • EDIÇÃO COMPLETA + PREVIEW</span>
-    </div>
+    <div class="top-bar"><span>PAINEL ADMINISTRATIVO ACSA DESIGN • EDIÇÃO COMPLETA + PREVIEW</span></div>
 
     <header class="header">
         <div class="container header-content">
@@ -135,6 +155,7 @@
                             <option value="rolo">Por Rolo</option>
                             <option value="barra">Por Barra</option>
                             <option value="placa">Por Placa</option>
+                            <option value="caixa">Por Caixa</option>
                             <option value="m2">Por Metro Quadrado (m²)</option>
                             <option value="unidade">Por Unidade</option>
                         </select>
@@ -207,7 +228,6 @@
                             <button type="button" id="vp-mob" onclick="setPreviewVp('mobile')">Mobile</button>
                         </div>
                     </div>
-
                     <div class="preview-hero">
                         <div id="prev-thumbs" class="preview-thumbs"></div>
                         <div class="preview-main-img"><img id="prev-img" src="" alt=""></div>
@@ -217,18 +237,14 @@
                             <div id="prev-preco" style="font-size:22px;font-weight:600;color:#1a1816;"></div>
                             <div id="prev-preco-antigo" style="font-size:11px;color:#888;text-decoration:line-through;margin-bottom:10px;"></div>
                             <button type="button" class="preview-btn-gold">Comprar agora</button>
-                            <div class="preview-calc">
-                                <strong>Metragem:</strong> <span id="prev-calc-txt">3,2 × 2,8 m • 3 un.</span>
-                            </div>
+                            <div class="preview-calc"><strong>Metragem:</strong> <span id="prev-calc-txt">3,2 × 2,8 m • 3 un.</span></div>
                             <button type="button" class="preview-btn-dark">Adicionar ao carrinho</button>
                         </div>
                     </div>
-
                     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #efefef;">
                         <strong style="font-size:13px;">Descrição</strong>
                         <p id="prev-desc" style="font-size:12px;color:#555;line-height:1.6;margin:4px 0 0;"></p>
                     </div>
-
                     <table id="prev-specs" class="preview-specs"></table>
                 </div>
             </aside>
@@ -252,21 +268,17 @@
         }
 
         function obterListaFotosEdicao() {
-            return Array.from(document.querySelectorAll('.edit-foto-input'))
-                .map(el => el.value.trim())
-                .filter(Boolean);
+            return Array.from(document.querySelectorAll('.edit-foto-input')).map(el => el.value.trim()).filter(Boolean);
         }
 
         function renderizarGaleriaFotosEdicao() {
             const galeria = document.getElementById('edit-fotos-galeria');
             const fotos = obterListaFotosEdicao();
             if (!galeria) return;
-
             if (!fotos.length) {
                 galeria.innerHTML = '<span style="font-size:12px;color:#777;">Nenhuma foto adicionada ainda.</span>';
                 return;
             }
-
             galeria.innerHTML = fotos.map((src, idx) => `
                 <div class="edit-foto-card ${idx === 0 ? 'is-cover' : ''}">
                     <img src="${src}" alt="Foto ${idx + 1}">
@@ -284,10 +296,7 @@
             const row = document.createElement('div');
             row.style.display = 'flex';
             row.style.gap = '6px';
-            row.innerHTML = `
-                <input type="text" class="edit-foto-input" value="${escaparHTML(valor)}" placeholder="img/foto.webp ou URL" oninput="renderizarGaleriaFotosEdicao();atualizarPreview()" style="flex:1;padding:8px;">
-                <button type="button" class="btn-outline" style="padding:6px 10px;font-size:11px;margin-top:0;" onclick="this.parentElement.remove();renderizarGaleriaFotosEdicao();atualizarPreview()">✕</button>
-            `;
+            row.innerHTML = `<input type="text" class="edit-foto-input" value="${escaparHTML(valor)}" placeholder="img/foto.webp ou URL" oninput="renderizarGaleriaFotosEdicao();atualizarPreview()" style="flex:1;padding:8px;"><button type="button" class="btn-outline" style="padding:6px 10px;font-size:11px;margin-top:0;" onclick="this.parentElement.remove();renderizarGaleriaFotosEdicao();atualizarPreview()">✕</button>`;
             lista.appendChild(row);
             renderizarGaleriaFotosEdicao();
         }
@@ -321,7 +330,6 @@
             if (!files.length) return;
             arquivoCapaSelecionado = files[0];
             const atuais = obterListaFotosEdicao();
-
             for (const file of files) {
                 const dataUrl = await new Promise((resolve) => {
                     const reader = new FileReader();
@@ -367,9 +375,7 @@
 
             document.getElementById('prev-img').src = lista[thumbIdx];
             document.getElementById('prev-thumbs').innerHTML = lista.map((src, i) => `
-                <button type="button" class="preview-thumb ${i === thumbIdx ? 'active' : ''}" onclick="thumbIdx=${i};atualizarPreview()">
-                    <img src="${src}" alt="">
-                </button>
+                <button type="button" class="preview-thumb ${i === thumbIdx ? 'active' : ''}" onclick="thumbIdx=${i};atualizarPreview()"><img src="${src}" alt=""></button>
             `).join('');
 
             const keys = document.querySelectorAll('.edit-spec-key');
@@ -386,12 +392,12 @@
         async function salvarEdicaoCompleta(event) {
             event.preventDefault();
             const btn = event.submitter || document.querySelector('#form-editar-produto button[type="submit"]');
-            if (btn) { btn.disabled = true; btn.textContent = 'Salvando no banco...'; }
+            if (btn) { btn.disabled = true; btn.textContent = 'Salvando...'; }
 
             try {
                 const catalogo = getCatalogo();
                 const idx = catalogo.findIndex(p => String(p.id) === String(produtoId));
-                if (idx === -1) throw new Error('Produto não encontrado.');
+                if (idx === -1) return;
 
                 const fichaTecnica = {};
                 const keys = document.querySelectorAll('.edit-spec-key');
@@ -419,17 +425,16 @@
                     destaque: document.getElementById('edit-destaque').checked
                 };
 
-                const salvo = await salvarProdutoCompletoNoBanco(atualizado, {
-                    arquivoCapa: arquivoCapaSelecionado,
-                    sincronizarGitHub: false
-                });
+                const salvo = typeof salvarProdutoCompletoNoBanco === 'function'
+                    ? await salvarProdutoCompletoNoBanco(atualizado, { arquivoCapa: arquivoCapaSelecionado, sincronizarGitHub: false })
+                    : atualizado;
 
                 catalogo[idx] = salvo;
                 saveCatalogo(catalogo);
-                alert('Produto salvo no banco de dados e atualizado para todos os usuários!');
+                alert('Produto atualizado com sucesso!');
                 window.location.href = 'admin.html';
             } catch (err) {
-                alert('Erro ao salvar no banco: ' + (err.message || err));
+                alert('Erro ao salvar: ' + (err.message || err));
             } finally {
                 if (btn) { btn.disabled = false; btn.textContent = 'Salvar Alterações'; }
             }
@@ -440,16 +445,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            let user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
-            if (!user && typeof sincronizarSessaoSupabase === 'function') {
-                user = await sincronizarSessaoSupabase();
-            }
+            let user = typeof sincronizarSessaoSupabase === 'function' ? await sincronizarSessaoSupabase() : null;
+            if (!user && typeof getUsuarioLogado === 'function') user = getUsuarioLogado();
             if (!user || user.perfil !== 'admin') { window.location.href = 'login.html'; return; }
             document.getElementById('usuario-logado-badge').textContent = `${user.nome} (Admin)`;
 
-            const catalogo = typeof sincronizarCatalogoGlobal === 'function'
-                ? await sincronizarCatalogoGlobal()
-                : getCatalogo();
+            const catalogo = typeof sincronizarCatalogoGlobal === 'function' ? await sincronizarCatalogoGlobal() : getCatalogo();
             const params = new URLSearchParams(window.location.search);
             produtoId = params.get('id') || localStorage.getItem('acsaEditProdutoId');
             const prod = catalogo.find(p => String(p.id) === String(produtoId)) || catalogo[0];
