@@ -23,42 +23,21 @@
             padding: 18px;
             color: #333;
         }
-        .preview-shell.is-mobile {
-            max-width: 400px;
-            margin: 0 auto;
-        }
+        .preview-shell.is-mobile { max-width: 400px; margin: 0 auto; }
         .preview-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #666;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            margin-bottom: 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #666;
         }
         .preview-vp-btns { display: inline-flex; gap: 6px; }
         .preview-vp-btns button {
-            border: 1px solid #dcdcdc;
-            background: #fff;
-            color: #333;
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 11px;
-            cursor: pointer;
+            border: 1px solid #dcdcdc; background: #fff; color: #333;
+            border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer;
         }
         .preview-vp-btns button.active {
-            background: #1a1816;
-            color: #E6C068;
-            border-color: #1a1816;
-            font-weight: 600;
+            background: #1a1816; color: #E6C068; border-color: #1a1816; font-weight: 600;
         }
         .preview-hero {
-            display: grid;
-            grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr);
-            gap: 12px;
-            align-items: start;
+            display: grid; grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start;
         }
         .preview-shell.is-mobile .preview-hero { grid-template-columns: 1fr; }
         .preview-thumbs { display: flex; flex-direction: column; gap: 6px; }
@@ -70,8 +49,7 @@
         .preview-thumb.active { border-color: #E6C068; box-shadow: 0 0 0 2px rgba(230,192,104,0.35); }
         .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .preview-main-img {
-            aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden;
-            border: 1px solid #ececec; background: #f7f7f7;
+            aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; border: 1px solid #ececec; background: #f7f7f7;
         }
         .preview-main-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .preview-btn-gold {
@@ -89,28 +67,14 @@
         .preview-specs { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
         .preview-specs td { padding: 7px 8px; border-bottom: 1px solid #efefef; }
         .edit-fotos-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-            gap: 10px;
-            margin-bottom: 12px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; margin-bottom: 12px;
         }
         .edit-foto-card {
-            border: 1px solid #dcdcdc;
-            border-radius: 8px;
-            padding: 6px;
-            background: #fff;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            border: 1px solid #dcdcdc; border-radius: 8px; padding: 6px; background: #fff;
+            display: flex; flex-direction: column; gap: 6px;
         }
         .edit-foto-card.is-cover { border-color: #E6C068; }
-        .edit-foto-card img {
-            width: 100%;
-            height: 72px;
-            object-fit: cover;
-            border-radius: 6px;
-            display: block;
-        }
+        .edit-foto-card img { width: 100%; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
         @media (max-width: 1024px) {
             .edit-layout { grid-template-columns: 1fr; }
             .preview-sticky { position: static; }
@@ -277,6 +241,7 @@
     <script>
         let produtoId = null;
         let thumbIdx = 0;
+        let arquivoCapaSelecionado = null;
 
         function addSpecRow(k = '', v = '') {
             const box = document.getElementById('edit-specs-list');
@@ -306,12 +271,8 @@
                 <div class="edit-foto-card ${idx === 0 ? 'is-cover' : ''}">
                     <img src="${src}" alt="Foto ${idx + 1}">
                     <div style="display:flex;justify-content:space-between;gap:4px;">
-                        <button type="button" onclick="definirFotoPrincipal(${idx})" style="font-size:10px;padding:3px 5px;cursor:pointer;border:1px solid #ddd;background:${idx === 0 ? '#E6C068' : '#f7f7f7'};border-radius:4px;">
-                            ${idx === 0 ? 'Capa' : 'Capa'}
-                        </button>
-                        <button type="button" onclick="removerCampoFoto(${idx})" style="font-size:10px;padding:3px 5px;cursor:pointer;border:1px solid #f0c2c2;background:#fff5f5;color:#b54b4b;border-radius:4px;">
-                            Remover
-                        </button>
+                        <button type="button" onclick="definirFotoPrincipal(${idx})" style="font-size:10px;padding:3px 5px;cursor:pointer;border:1px solid #ddd;background:${idx === 0 ? '#E6C068' : '#f7f7f7'};border-radius:4px;">Capa</button>
+                        <button type="button" onclick="removerCampoFoto(${idx})" style="font-size:10px;padding:3px 5px;cursor:pointer;border:1px solid #f0c2c2;background:#fff5f5;color:#b54b4b;border-radius:4px;">Remover</button>
                     </div>
                 </div>
             `).join('');
@@ -358,6 +319,7 @@
         async function adicionarArquivosFotos(input) {
             const files = Array.from(input.files || []);
             if (!files.length) return;
+            arquivoCapaSelecionado = files[0];
             const atuais = obterListaFotosEdicao();
 
             for (const file of files) {
@@ -421,55 +383,75 @@
             document.getElementById('prev-specs').innerHTML = rows.join('');
         }
 
-        function salvarEdicaoCompleta(event) {
+        async function salvarEdicaoCompleta(event) {
             event.preventDefault();
-            const catalogo = getCatalogo();
-            const idx = catalogo.findIndex(p => p.id === produtoId);
-            if (idx === -1) return;
+            const btn = event.submitter || document.querySelector('#form-editar-produto button[type="submit"]');
+            if (btn) { btn.disabled = true; btn.textContent = 'Salvando no banco...'; }
 
-            const fichaTecnica = {};
-            const keys = document.querySelectorAll('.edit-spec-key');
-            const vals = document.querySelectorAll('.edit-spec-val');
-            keys.forEach((k, i) => {
-                if (k.value.trim() && vals[i].value.trim()) fichaTecnica[k.value.trim()] = vals[i].value.trim();
-            });
+            try {
+                const catalogo = getCatalogo();
+                const idx = catalogo.findIndex(p => String(p.id) === String(produtoId));
+                if (idx === -1) throw new Error('Produto não encontrado.');
 
-            const imgs = obterListaFotosEdicao();
+                const fichaTecnica = {};
+                const keys = document.querySelectorAll('.edit-spec-key');
+                const vals = document.querySelectorAll('.edit-spec-val');
+                keys.forEach((k, i) => {
+                    if (k.value.trim() && vals[i].value.trim()) fichaTecnica[k.value.trim()] = vals[i].value.trim();
+                });
 
-            catalogo[idx] = {
-                ...catalogo[idx],
-                nome: document.getElementById('edit-nome').value.trim(),
-                linha: document.getElementById('edit-linha').value,
-                categoria: document.getElementById('edit-categoria').value.trim(),
-                subcategoria: document.getElementById('edit-subcategoria').value.trim(),
-                tipoVenda: document.getElementById('edit-tipo-venda').value,
-                preco: parseFloat(document.getElementById('edit-preco').value) || 0,
-                precoAntigo: parseFloat(document.getElementById('edit-preco-antigo').value) || 0,
-                coberturaRolo: parseFloat(document.getElementById('edit-cobertura').value) || 4.3,
-                estoque: Math.max(0, parseInt(document.getElementById('edit-estoque').value, 10) || 0),
-                descricao: document.getElementById('edit-descricao').value.trim(),
-                imagemPrincipal: imgs[0] || catalogo[idx].imagemPrincipal || '',
-                imagens: imgs.length ? imgs : catalogo[idx].imagens,
-                fichaTecnica,
-                destaque: document.getElementById('edit-destaque').checked
-            };
-            saveCatalogo(catalogo);
-            alert('Produto atualizado com sucesso!');
-            window.location.href = 'admin.html';
+                const imgs = obterListaFotosEdicao();
+                const atualizado = {
+                    ...catalogo[idx],
+                    nome: document.getElementById('edit-nome').value.trim(),
+                    linha: document.getElementById('edit-linha').value,
+                    categoria: document.getElementById('edit-categoria').value.trim(),
+                    subcategoria: document.getElementById('edit-subcategoria').value.trim(),
+                    tipoVenda: document.getElementById('edit-tipo-venda').value,
+                    preco: parseFloat(document.getElementById('edit-preco').value) || 0,
+                    precoAntigo: parseFloat(document.getElementById('edit-preco-antigo').value) || 0,
+                    coberturaRolo: parseFloat(document.getElementById('edit-cobertura').value) || 4.3,
+                    estoque: Math.max(0, parseInt(document.getElementById('edit-estoque').value, 10) || 0),
+                    descricao: document.getElementById('edit-descricao').value.trim(),
+                    imagemPrincipal: imgs[0] || catalogo[idx].imagemPrincipal || '',
+                    imagens: imgs.length ? imgs : catalogo[idx].imagens,
+                    fichaTecnica,
+                    destaque: document.getElementById('edit-destaque').checked
+                };
+
+                const salvo = await salvarProdutoCompletoNoBanco(atualizado, {
+                    arquivoCapa: arquivoCapaSelecionado,
+                    sincronizarGitHub: false
+                });
+
+                catalogo[idx] = salvo;
+                saveCatalogo(catalogo);
+                alert('Produto salvo no banco de dados e atualizado para todos os usuários!');
+                window.location.href = 'admin.html';
+            } catch (err) {
+                alert('Erro ao salvar no banco: ' + (err.message || err));
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Salvar Alterações'; }
+            }
         }
 
         function abrirProdutoNaLoja() {
             if (produtoId) abrirProdutoPorId(produtoId);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
+        document.addEventListener('DOMContentLoaded', async () => {
+            let user = typeof getUsuarioLogado === 'function' ? getUsuarioLogado() : null;
+            if (!user && typeof sincronizarSessaoSupabase === 'function') {
+                user = await sincronizarSessaoSupabase();
+            }
             if (!user || user.perfil !== 'admin') { window.location.href = 'login.html'; return; }
             document.getElementById('usuario-logado-badge').textContent = `${user.nome} (Admin)`;
 
+            const catalogo = typeof sincronizarCatalogoGlobal === 'function'
+                ? await sincronizarCatalogoGlobal()
+                : getCatalogo();
             const params = new URLSearchParams(window.location.search);
             produtoId = params.get('id') || localStorage.getItem('acsaEditProdutoId');
-            const catalogo = getCatalogo();
             const prod = catalogo.find(p => String(p.id) === String(produtoId)) || catalogo[0];
             if (!prod) return;
             produtoId = prod.id;
