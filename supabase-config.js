@@ -53,7 +53,7 @@ async function uploadArquivoStorageSupabase(file, pasta = 'produtos') {
 
 async function salvarProdutoCompletoNoBanco(produto, { arquivoCapa = null, sincronizarGitHub = false } = {}) {
     let produtoFinal = { ...produto };
-    let urlsNovas = [];
+    const urlsNovas = [];
 
     if (arquivoCapa) {
         const base64 = await new Promise((resolve, reject) => {
@@ -127,6 +127,11 @@ async function salvarProdutoCompletoNoBanco(produto, { arquivoCapa = null, sincr
         atualizado_em: new Date().toISOString()
     };
 
+    if (!supabaseClient) {
+        if (typeof saveCatalogoCache === 'function') saveCatalogoCache(produtoFinal);
+        return produtoFinal;
+    }
+
     const { data, error } = await supabaseClient
         .from('produtos')
         .upsert(registroDb, { onConflict: 'id' })
@@ -153,7 +158,6 @@ async function excluirProdutoNoBanco(produtoId) {
     }
 }
 
-// --- LOGIN SOCIAL (Google e Facebook) ---
 async function loginComProvedor(provedor) {
     const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: provedor,
@@ -164,13 +168,19 @@ async function loginComProvedor(provedor) {
 
 async function loginComEmail(email, senha) {
     const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
-    if (error) { alert('E-mail ou senha incorretos: ' + error.message); return null; }
+    if (error) {
+        alert('E-mail ou senha incorretos: ' + error.message);
+        return null;
+    }
     return data.user;
 }
 
 async function cadastrarComEmail(email, senha) {
     const { data, error } = await supabaseClient.auth.signUp({ email, password: senha });
-    if (error) { alert('Erro ao criar conta: ' + error.message); return null; }
+    if (error) {
+        alert('Erro ao criar conta: ' + error.message);
+        return null;
+    }
     alert('Conta criada! Verifique seu e-mail se necessário para confirmar.');
     return data.user;
 }
@@ -192,7 +202,10 @@ async function atualizarHeaderUsuario() {
         const { data: { session } } = await client.auth.getSession();
         if (!session || !session.user) return;
         const supaUser = session.user;
-        let nomeCompleto = supaUser.user_metadata?.full_name || supaUser.user_metadata?.name || (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente');
+        let nomeCompleto =
+            supaUser.user_metadata?.full_name ||
+            supaUser.user_metadata?.name ||
+            (supaUser.email ? supaUser.email.split('@')[0] : 'Cliente');
         const { data: perfilRow } = await client.from('perfis').select('nome').eq('id', supaUser.id).maybeSingle();
         if (perfilRow && perfilRow.nome) nomeCompleto = perfilRow.nome;
         const primeiroNome = nomeCompleto.trim().split(' ')[0];
@@ -205,9 +218,9 @@ async function atualizarHeaderUsuario() {
         console.warn('Erro ao atualizar header do usuário:', err);
     }
 }
+
 document.addEventListener('DOMContentLoaded', atualizarHeaderUsuario);
 
-/* ALTERNADOR DE MODO ESCURO (DARK MODE) */
 function aplicarTemaAcsa(tema) {
     const isDark = tema === 'dark';
     document.body.classList.toggle('dark-mode', isDark);
@@ -220,11 +233,13 @@ function aplicarTemaAcsa(tema) {
             : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
     }
 }
+
 function alternarTemaAcsa() {
     const novoTema = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
     localStorage.setItem('acsaTheme', novoTema);
     aplicarTemaAcsa(novoTema);
 }
+
 function inicializarBotaoTema() {
     const temaSalvo = localStorage.getItem('acsaTheme') || 'light';
     aplicarTemaAcsa(temaSalvo);
@@ -238,6 +253,12 @@ function inicializarBotaoTema() {
         headerActions.insertBefore(btn, headerActions.firstChild);
         aplicarTemaAcsa(temaSalvo);
     }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
+} else {
+    inicializarBotaoTema();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
 else inicializarBotaoTema();
