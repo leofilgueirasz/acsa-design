@@ -4,7 +4,6 @@
 const SUPABASE_URL = 'https://mgrdlpvlrahbhceuewyd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_fkYaV2p9A1cJQS21uWsUYg_QEwwEm7P';
 
-
 window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const supabaseClient = window.supabaseClient;
 
@@ -56,7 +55,6 @@ async function salvarProdutoCompletoNoBanco(produto, { arquivoCapa = null, sincr
     let produtoFinal = { ...produto };
     let urlsNovas = [];
 
-    // Se houver arquivo novo de capa, tenta rota serverless /api/produtos-upload (Storage + DB + GitHub opcional)
     if (arquivoCapa) {
         const base64 = await new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -88,13 +86,11 @@ async function salvarProdutoCompletoNoBanco(produto, { arquivoCapa = null, sincr
                 }
             }
         } catch (_) {
-            // Fallback direto para Supabase Storage + DB se rodar sem /api
             const urlStorage = await uploadArquivoStorageSupabase(arquivoCapa);
             urlsNovas.push(urlStorage);
         }
     }
 
-    // Converte eventuais dataURLs restantes em imagens para URLs públicas no Storage
     const imgsAtualizadas = [];
     const listaImgs = Array.isArray(produtoFinal.imagens) ? produtoFinal.imagens : [];
     for (const src of [...urlsNovas, ...listaImgs]) {
