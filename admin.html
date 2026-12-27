@@ -1642,33 +1642,35 @@ async function salvarNovoProdutoADM(event) {
     };
 
     const client = window.supabaseClient || window._supabase || window.sb;
-    if (client) {
-        const { error } = await client.from('produtos').insert([{
-            id: novoProduto.id,
-            nome: novoProduto.nome,
-            linha: novoProduto.linha,
-            categoria: novoProduto.categoria,
-            subcategoria: novoProduto.subcategoria,
-            preco: novoProduto.preco,
-            preco_antigo: novoProduto.precoAntigo,
-            tipo_venda: novoProduto.tipoVenda,
-            cobertura_rolo: novoProduto.coberturaRolo,
-            estoque: novoProduto.estoque,
-            imagem_principal: novoProduto.imagemPrincipal,
-            imagens: novoProduto.imagens,
-            descricao: novoProduto.descricao,
-            ficha_tecnica: novoProduto.fichaTecnica,
-            destaque: novoProduto.destaque
-        }]);
-
-        if (error) {
-            alert('Erro ao salvar no Supabase: ' + error.message);
-            console.error('Erro Supabase produtos:', error);
-            return;
-        }
+    if (!client) {
+        alert('Erro: cliente Supabase não encontrado nesta página.');
+        return;
     }
 
-    // Atualiza também o cache local com proteção contra limite de espaço
+    const { error } = await client.from('produtos').insert([{
+        id: novoProduto.id,
+        nome: novoProduto.nome,
+        linha: novoProduto.linha,
+        categoria: novoProduto.categoria,
+        subcategoria: novoProduto.subcategoria,
+        preco: novoProduto.preco,
+        preco_antigo: novoProduto.precoAntigo,
+        tipo_venda: novoProduto.tipoVenda,
+        cobertura_rolo: novoProduto.coberturaRolo,
+        estoque: novoProduto.estoque,
+        imagem_principal: novoProduto.imagemPrincipal,
+        imagens: novoProduto.imagens,
+        descricao: novoProduto.descricao,
+        ficha_tecnica: novoProduto.fichaTecnica,
+        destaque: novoProduto.destaque
+    }]);
+
+    if (error) {
+        alert('Erro ao salvar no Supabase: ' + error.message);
+        console.error('Erro Supabase produtos:', error);
+        return;
+    }
+
     try {
         const catalogo = getCatalogo();
         catalogo.unshift(novoProduto);
@@ -1681,6 +1683,7 @@ async function salvarNovoProdutoADM(event) {
     event.target.reset();
     renderListaADM();
 }
+    
 function excluirProdutoADM(id) {
 
 if (!isAdmin || !confirm('Deseja remover este produto do catálogo?')) return;
