@@ -1290,44 +1290,7 @@ body.dark-mode .bag-badge-count {
    ========================================================= */
 @media (max-width: 768px) {
 
-    /* 1. Cabeçalho preto e logo/ícones em branco */
-    .header {
-        background: #000000 !important;
-        border-bottom: 1px solid #222222 !important;
-    }
-
-    .header .logo,
-    .header .logo a,
-    .header .logo span {
-        color: #FFFFFF !important;
-    }
-
-    /* Se a logo no header for uma imagem escura, deixa branca automaticamente */
-    .header .logo img {
-        filter: brightness(0) invert(1) !important;
-    }
-
-    .header .header-actions a,
-    .header .header-actions button,
-    .header .header-actions svg {
-        color: #FFFFFF !important;
-        fill: currentColor;
-    }
-
-    /* 2. Botão "escadinha" (menu hambúrguer) branco, sem azul */
-    #acsa-mobile-menu-btn,
-    .mobile-menu-btn {
-        color: #FFFFFF !important;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        font-size: 24px !important;
-        line-height: 1 !important;
-        padding: 6px 8px !important;
-        cursor: pointer;
-    }
-
-    /* 3. Botão WhatsApp: apenas bolinha com ícone no canto inferior direito */
+    /* 1. Botão WhatsApp: apenas bolinha com ícone no canto inferior direito */
     #acsa-whatsapp-float,
     .whatsapp-float-btn {
         width: 52px !important;
@@ -1356,7 +1319,7 @@ body.dark-mode .bag-badge-count {
         fill: #FFFFFF !important;
     }
 
-    /* 4. Botão Modo Claro/Escuro: flutuando no canto inferior esquerdo */
+    /* 2. Botão Modo Claro/Escuro: flutuando no canto inferior esquerdo */
     #acsa-theme-toggle,
     .theme-toggle-btn {
         position: fixed !important;
@@ -1386,44 +1349,28 @@ body.dark-mode .bag-badge-count {
         border-color: #E0E0E0 !important;
     }
 
-    /* Evita que os botões flutuantes tampem o final do rodapé */
-    body {
-        padding-bottom: 12px;
-    }
-
-    /* 5. Produtos Relacionados: rolagem horizontal lado a lado */
-    .related-products .product-grid,
-    #related-products-grid,
-    .produtos-relacionados .product-grid,
-    #produtos-relacionados-grid {
+    /* 3. Carrossel horizontal dos Produtos Relacionados (arrastar com o dedo) */
+    .acsa-related-carousel {
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
-        gap: 14px !important;
+        gap: 12px !important;
         overflow-x: auto !important;
         overflow-y: hidden !important;
         scroll-snap-type: x mandatory !important;
         -webkit-overflow-scrolling: touch !important;
-        padding-bottom: 12px !important;
-        padding-left: 2px !important;
-        padding-right: 16px !important;
+        padding: 4px 2px 12px 2px !important;
     }
 
-    .related-products .product-grid > *,
-    #related-products-grid > *,
-    .produtos-relacionados .product-grid > *,
-    #produtos-relacionados-grid > * {
-        flex: 0 0 68% !important;
-        min-width: 210px !important;
-        max-width: 250px !important;
+    .acsa-related-carousel > * {
+        flex: 0 0 46% !important;
+        min-width: 165px !important;
+        max-width: 210px !important;
         scroll-snap-align: start !important;
     }
 
-    /* Esconde a barra de rolagem cinza no celular mantendo o deslize suave */
-    .related-products .product-grid::-webkit-scrollbar,
-    #related-products-grid::-webkit-scrollbar,
-    .produtos-relacionados .product-grid::-webkit-scrollbar,
-    #produtos-relacionados-grid::-webkit-scrollbar {
+    /* Esconde a barra de rolagem cinza mantendo o deslize suave */
+    .acsa-related-carousel::-webkit-scrollbar {
         display: none;
     }
 }
