@@ -1675,3 +1675,58 @@ async function sincronizarCatalogoDoSupabase() {
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(sincronizarCatalogoDoSupabase, 200);
 });
+
+async function sincronizarCatalogoDoSupabase() {
+    const client = window.supabaseClient || window._supabase || window.sb;
+    if (!client) return;
+
+    try {
+        const { data, error } = await client
+            .from('produtos')
+            .select('*')
+            .order('criado_em', { ascending: false });
+
+        if (error || !data || data.length === 0) return;
+
+        const produtosBanco = data.map(item => ({
+            id: item.id,
+            nome: item.nome,
+            linha: item.linha || 'home',
+            categoria: item.categoria,
+            subcategoria: item.subcategoria,
+            preco: Number(item.preco),
+            precoAntigo: item.preco_antigo ? Number(item.preco_antigo) : Number(item.preco) * 1.15,
+            tipoVenda: item.tipo_venda || 'rolo',
+            coberturaRolo: Number(item.cobertura_rolo) || 4.3,
+            estoque: item.estoque !== null && item.estoque !== undefined ? Number(item.estoque) : 20,
+            imagemPrincipal: item.imagem_principal || '',
+            imagens: Array.isArray(item.imagens) ? item.imagens : [],
+            descricao: item.descricao || '',
+            fichaTecnica: item.ficha_tecnica || {},
+            destaque: Boolean(item.destaque)
+        }));
+
+        const idsBanco = new Set(produtosBanco.map(p => p.id));
+        const base = produtosIniciais.filter(p => !idsBanco.has(p.id)).map(p => ({
+            ...p,
+            estoque: p.estoque !== undefined ? p.estoque : 25
+        }));
+
+        const catalogoFinal = [...produtosBanco, ...base];
+
+        try {
+            localStorage.setItem('acsaCatalogo', JSON.stringify(catalogoFinal));
+            localStorage.setItem('acsaCatalogoVersao', CATALOGO_VERSAO);
+        } catch (_) {}
+
+        if (typeof renderVitrineDestaques === 'function') renderVitrineDestaques();
+        if (typeof renderPaginaCatalogoCompleto === 'function') renderPaginaCatalogoCompleto();
+        if (typeof renderListaADM === 'function') renderListaADM();
+    } catch (err) {
+        console.warn('Erro ao sincronizar catálogo do Supabase:', err);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(sincronizarCatalogoDoSupabase, 200);
+});
