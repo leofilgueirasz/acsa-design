@@ -1284,3 +1284,146 @@ body.dark-mode .bag-badge-count {
 .bag-badge-count.is-visible {
     display: inline-block;
 }
+
+/* =========================================================
+   AJUSTES EXCLUSIVOS MOBILE (ANDROID & iOS - até 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+
+    /* 1. Cabeçalho preto e logo/ícones em branco */
+    .header {
+        background: #000000 !important;
+        border-bottom: 1px solid #222222 !important;
+    }
+
+    .header .logo,
+    .header .logo a,
+    .header .logo span {
+        color: #FFFFFF !important;
+    }
+
+    /* Se a logo no header for uma imagem escura, deixa branca automaticamente */
+    .header .logo img {
+        filter: brightness(0) invert(1) !important;
+    }
+
+    .header .header-actions a,
+    .header .header-actions button,
+    .header .header-actions svg {
+        color: #FFFFFF !important;
+        fill: currentColor;
+    }
+
+    /* 2. Botão "escadinha" (menu hambúrguer) branco, sem azul */
+    #acsa-mobile-menu-btn,
+    .mobile-menu-btn {
+        color: #FFFFFF !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        font-size: 24px !important;
+        line-height: 1 !important;
+        padding: 6px 8px !important;
+        cursor: pointer;
+    }
+
+    /* 3. Botão WhatsApp: apenas bolinha com ícone no canto inferior direito */
+    #acsa-whatsapp-float,
+    .whatsapp-float-btn {
+        width: 52px !important;
+        height: 52px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        right: 16px !important;
+        bottom: 18px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0 !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    #acsa-whatsapp-float .whatsapp-float-text,
+    .whatsapp-float-btn .whatsapp-float-text {
+        display: none !important;
+    }
+
+    #acsa-whatsapp-float .whatsapp-float-icon,
+    .whatsapp-float-btn .whatsapp-float-icon {
+        width: 26px !important;
+        height: 26px !important;
+        margin: 0 !important;
+        fill: #FFFFFF !important;
+    }
+
+    /* 4. Botão Modo Claro/Escuro: flutuando no canto inferior esquerdo */
+    #acsa-theme-toggle,
+    .theme-toggle-btn {
+        position: fixed !important;
+        left: 16px !important;
+        bottom: 18px !important;
+        right: auto !important;
+        top: auto !important;
+        z-index: 996 !important;
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 50% !important;
+        background: #111111 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #333333 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 20px !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+        padding: 0 !important;
+    }
+
+    body.dark-mode #acsa-theme-toggle,
+    body.dark-mode .theme-toggle-btn {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        border-color: #E0E0E0 !important;
+    }
+
+    /* Evita que os botões flutuantes tampem o final do rodapé */
+    body {
+        padding-bottom: 12px;
+    }
+
+    /* 5. Produtos Relacionados: rolagem horizontal lado a lado */
+    .related-products .product-grid,
+    #related-products-grid,
+    .produtos-relacionados .product-grid,
+    #produtos-relacionados-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 14px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 12px !important;
+        padding-left: 2px !important;
+        padding-right: 16px !important;
+    }
+
+    .related-products .product-grid > *,
+    #related-products-grid > *,
+    .produtos-relacionados .product-grid > *,
+    #produtos-relacionados-grid > * {
+        flex: 0 0 68% !important;
+        min-width: 210px !important;
+        max-width: 250px !important;
+        scroll-snap-align: start !important;
+    }
+
+    /* Esconde a barra de rolagem cinza no celular mantendo o deslize suave */
+    .related-products .product-grid::-webkit-scrollbar,
+    #related-products-grid::-webkit-scrollbar,
+    .produtos-relacionados .product-grid::-webkit-scrollbar,
+    #produtos-relacionados-grid::-webkit-scrollbar {
+        display: none;
+    }
+}
