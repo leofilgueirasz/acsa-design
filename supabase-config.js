@@ -147,3 +147,58 @@ if (document.readyState === 'loading') {
 } else {
     inicializarBotaoTema();
 }
+
+function inicializarIconesHeader() {
+    const headerActions = document.querySelector('.header-actions');
+    if (!headerActions) return;
+
+    // 1. Transforma o botão "Buscar" em ícone de lupa
+    const btnBuscar = headerActions.querySelector('button[onclick*="toggleSearch"]');
+    if (btnBuscar && !btnBuscar.dataset.iconReady) {
+        btnBuscar.dataset.iconReady = '1';
+        btnBuscar.className = 'header-icon-btn';
+        btnBuscar.setAttribute('aria-label', 'Buscar produtos');
+        btnBuscar.title = 'Buscar';
+        btnBuscar.innerHTML = `
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+        `;
+    }
+
+    // 2. Transforma o botão "Sacola (0)" em ícone de sacola com badge em cima
+    const btnSacola = headerActions.querySelector('button[onclick*="toggleCart"]');
+    if (btnSacola && !btnSacola.dataset.iconReady) {
+        btnSacola.dataset.iconReady = '1';
+        btnSacola.className = 'header-icon-btn';
+        btnSacola.setAttribute('aria-label', 'Abrir sacola');
+        btnSacola.title = 'Sacola';
+        btnSacola.innerHTML = `
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7a3 3 0 0 1 6 0"></path>
+            </svg>
+            <span id="cart-count" class="bag-badge-count"></span>
+        `;
+    }
+
+    if (typeof atualizarBadgeCarrinho === 'function') {
+        atualizarBadgeCarrinho();
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarIconesHeader);
+} else {
+    inicializarIconesHeader();
+}
+
+// Atualiza o badge imediatamente se o usuário logar ou deslogar
+if (window.supabaseClient && window.supabaseClient.auth) {
+    window.supabaseClient.auth.onAuthStateChange(() => {
+        if (typeof atualizarBadgeCarrinho === 'function') {
+            atualizarBadgeCarrinho();
+        }
+    });
+}
