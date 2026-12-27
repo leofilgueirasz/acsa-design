@@ -1,7 +1,7 @@
 // ==========================================
 // 1. CATÁLOGO OFICIAL ACSA DESIGN (PRODUTOS REAIS)
 // ==========================================
-const CATALOGO_VERSAO = "v3.4";
+const CATALOGO_VERSAO = "v3.5";
 
 const produtosIniciais = [
     {
@@ -759,19 +759,6 @@ function renderCartUI() {
 }
 
 // ==========================================
-// INICIALIZAÇÃO AUTOMÁTICA
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-    renderCartUI();
-    renderVitrineDestaques();
-    atualizarHeaderUsuario();
-    const searchInput = document.getElementById('global-search-input');
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
-    }
-});
-
-// ==========================================
 // 6. CONTROLE DE ACESSO (SUPABASE AUTH) & DROPDOWN SOCIAL
 // ==========================================
 const GOOGLE_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.77z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.94H1.28v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.28A7.2 7.2 0 0 1 4.91 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4.01-3.11z"/><path fill="#EA4335" d="M12 4.78c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.94 1.21 15.23 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.11c.94-2.83 3.59-4.94 6.71-4.94z"/></svg>`;
@@ -1061,24 +1048,6 @@ document.addEventListener('click', (e) => {
     }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-    const client = getSupabaseClientSeguro();
-    if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
-        client.auth.onAuthStateChange(async (event) => {
-            if (event === 'SIGNED_OUT') {
-                localStorage.removeItem('acsaUsuarioLogado');
-                renderCartUI();
-                await atualizarHeaderUsuario();
-            } else {
-                await atualizarHeaderUsuario();
-                if (document.getElementById('favorites-page-root')) {
-                    renderFavoritesPage();
-                }
-            }
-        });
-    }
-});
-
 // ==========================================
 // 7. COTAÇÃO MULTI-TRANSPORTADORAS
 // ==========================================
@@ -1260,8 +1229,6 @@ function ativarSwipeCarrossel() {
     }, { passive: true });
 }
 
-document.addEventListener('DOMContentLoaded', () => { carregarHeroBannersDoBanco().finally(() => { iniciarCarrossel(); ativarSwipeCarrossel(); }); });
-
 // ==========================================
 // 9. BOTÃO FLUTUANTE WHATSAPP CONSULTIVO
 // ==========================================
@@ -1283,7 +1250,6 @@ function inicializarBotaoWhatsApp() {
     link.innerHTML = `<svg class="whatsapp-float-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.09 29.04l6.814-1.788A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.434a10.6 10.6 0 0 1-5.406-1.48l-.388-.23-4.044 1.06 1.08-3.942-.252-.404a10.58 10.58 0 0 1-1.624-5.638c0-5.864 4.772-10.634 10.634-10.634 2.84 0 5.51 1.106 7.518 3.116a10.56 10.56 0 0 1 3.116 7.518c0 5.864-4.77 10.634-10.634 10.634zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.214.32-.826 1.04-1.012 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.294-.214-.614-.374z"/></svg><span class="whatsapp-float-text">Consultoria WhatsApp</span>`;
     document.body.appendChild(link);
 }
-document.addEventListener('DOMContentLoaded', inicializarBotaoWhatsApp);
 
 // ==========================================
 // 10. MENU MOBILE AUTOMÁTICO
@@ -1306,7 +1272,6 @@ function inicializarMenuMobile() {
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
     headerContent.insertBefore(btn, navLinks);
 }
-document.addEventListener('DOMContentLoaded', inicializarMenuMobile);
 
 // ==========================================
 // 11. CALCULADORA DE MÃO DE OBRA (ADM & VENDEDOR)
@@ -1362,7 +1327,6 @@ function calcularMaoDeObraInterna() {
     box.innerHTML = `<strong>Valor a Cobrar: R$ ${finalCobrar.toFixed(2).replace('.', ',')}</strong>`;
 }
 function copiarOrcamentoMaoDeObra() { navigator.clipboard.writeText(document.getElementById('mo-resultado-box')?.dataset?.resumoCopiar || '').then(() => alert('Copiado!')); }
-document.addEventListener('DOMContentLoaded', inicializarCalculadoraMaoDeObra);
 
 // ==========================================
 // 12. OFERTAS RELÂMPAGO
@@ -1402,7 +1366,6 @@ function iniciarCronometroOfertasRelampago() {
     atualizarRelogio();
     setInterval(atualizarRelogio, 1000);
 }
-document.addEventListener('DOMContentLoaded', iniciarCronometroOfertasRelampago);
 
 // ==========================================
 // 13. FAVORITOS & MINHAS LISTAS
@@ -1477,7 +1440,6 @@ async function renderFavoritesPage(userOverride = null) {
     const listProducts = getCatalogo().filter(p => (data.lists[activeList] || []).includes(String(p.id)));
     root.innerHTML = `<div class="fav-toolbar"><div class="fav-lists-tabs">${listNames.map(name => `<button type="button" class="cat-btn ${name === activeList ? 'active' : ''}" onclick="selectFavoriteList('${name.replace(/'/g, "\\'")}')">${name} (${data.lists[name].length})</button>`).join('')}</div><form class="fav-new-list-form" onsubmit="createFavoriteList(event)"><input type="text" id="new-fav-list-name" placeholder="Nova lista" required><button type="submit" class="btn-outline">+ Criar Lista</button></form></div>${listProducts.length ? `<div class="product-grid">${listProducts.map(p => criarCardProdutoHTML(p)).join('')}</div>` : '<p style="text-align:center;color:#888;">Nenhum produto salvo nesta lista.</p>'}`;
 }
-document.addEventListener('DOMContentLoaded', () => { injectFavoriteButtonsOnCards(); renderFavoritesPage(); });
 
 // ==========================================
 // 14. PÁGINA DO CATÁLOGO COMPLETO
@@ -1492,7 +1454,6 @@ function renderPaginaCatalogoCompleto() {
     if (totalEl) totalEl.innerText = `${filtrados.length} ${filtrados.length === 1 ? 'produto' : 'produtos'}`;
     grid.innerHTML = filtrados.length ? filtrados.map(p => criarCardProdutoHTML(p)).join('') : '<p style="grid-column:1/-1;text-align:center;color:#888;">Nenhum produto encontrado.</p>';
 }
-document.addEventListener('DOMContentLoaded', () => { redirecionarLinksCatalogo(); renderPaginaCatalogoCompleto(); });
 
 // ==========================================
 // 15. VISIBILIDADE ORÇAMENTO PDF (ADMIN & VENDEDOR)
@@ -1505,7 +1466,6 @@ function controlarVisibilidadeBotaoOrcamentoPDF() {
         if (t.includes('ORÇAMENTO EM PDF') || t.includes('ORCAMENTO EM PDF')) el.style.display = pode ? '' : 'none';
     });
 }
-document.addEventListener('DOMContentLoaded', controlarVisibilidadeBotaoOrcamentoPDF);
 
 // ==========================================
 // 16. DARK MODE
@@ -1537,7 +1497,6 @@ function inicializarBotaoTema() {
     }
     aplicarTemaAcsa(temaSalvo);
 }
-document.addEventListener('DOMContentLoaded', inicializarBotaoTema);
 
 // ==========================================
 // 17. RODAPÉ INSTITUCIONAL GLOBAL (TODAS AS PÁGINAS)
@@ -1575,12 +1534,6 @@ function inicializarRodapeInstitucionalGlobal() {
     }
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inicializarRodapeInstitucionalGlobal);
-} else {
-    inicializarRodapeInstitucionalGlobal();
-}
-
 // ==========================================
 // 18. CARROSSEL HORIZONTAL PRODUTOS RELACIONADOS (MOBILE)
 // ==========================================
@@ -1591,7 +1544,6 @@ function ativarCarrosselProdutosRelacionados() {
             const container = el.closest('section, div');
             if (!container) return;
 
-            // Procura a grade que contém os cards dos produtos relacionados
             const candidatos = [
                 container.nextElementSibling,
                 container.parentElement?.querySelector('.related-grid, .related-products-grid, .produtos-relacionados-grid, #related-grid, #related-products-grid, #produtos-relacionados-grid, .product-grid')
@@ -1605,12 +1557,6 @@ function ativarCarrosselProdutosRelacionados() {
             }
         }
     });
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(ativarCarrosselProdutosRelacionados, 300));
-} else {
-    setTimeout(ativarCarrosselProdutosRelacionados, 300);
 }
 
 // ==========================================
@@ -1664,8 +1610,70 @@ async function sincronizarCatalogoDoSupabase() {
 
         if (typeof renderVitrineDestaques === 'function') renderVitrineDestaques();
         if (typeof renderPaginaCatalogoCompleto === 'function') renderPaginaCatalogoCompleto();
+        if (typeof renderOfertasRelampagoLote === 'function' && indiceLoteFlashAtual >= 0) {
+            renderOfertasRelampagoLote(indiceLoteFlashAtual);
+        }
+        if (typeof filtrarProdutosPagina === 'function' && document.getElementById('dynamic-product-grid')) {
+            const linha = document.body.dataset.linha || (window.location.pathname.includes('baby.html') ? 'baby' : 'home');
+            filtrarProdutosPagina(linha, categoriaAtiva, subcategoriaAtiva);
+        }
         if (typeof renderListaADM === 'function') renderListaADM();
+        if (typeof injectFavoriteButtonsOnCards === 'function') injectFavoriteButtonsOnCards();
     } catch (err) {
         console.warn('Erro ao sincronizar catálogo do Supabase:', err);
     }
 }
+
+// ==========================================
+// 20. BOOTSTRAP ÚNICO DE INICIALIZAÇÃO
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    renderCartUI();
+    renderVitrineDestaques();
+    atualizarHeaderUsuario();
+
+    const searchInput = document.getElementById('global-search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+    }
+
+    carregarHeroBannersDoBanco().finally(() => {
+        iniciarCarrossel();
+        ativarSwipeCarrossel();
+    });
+
+    inicializarBotaoWhatsApp();
+    inicializarMenuMobile();
+    inicializarCalculadoraMaoDeObra();
+    iniciarCronometroOfertasRelampago();
+    injectFavoriteButtonsOnCards();
+    renderFavoritesPage();
+    redirecionarLinksCatalogo();
+    renderPaginaCatalogoCompleto();
+    controlarVisibilidadeBotaoOrcamentoPDF();
+    inicializarBotaoTema();
+    inicializarRodapeInstitucionalGlobal();
+
+    setTimeout(ativarCarrosselProdutosRelacionados, 300);
+    setTimeout(sincronizarCatalogoDoSupabase, 150);
+
+    const client = getSupabaseClientSeguro();
+    if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
+        client.auth.onAuthStateChange(async (event) => {
+            if (event === 'SIGNED_OUT') {
+                localStorage.removeItem('acsaUsuarioLogado');
+                renderCartUI();
+                await atualizarHeaderUsuario();
+            } else {
+                await atualizarHeaderUsuario();
+                if (document.getElementById('favorites-page-root')) {
+                    renderFavoritesPage();
+                }
+            }
+        });
+    }
+});
+
+window.addEventListener('load', () => {
+    sincronizarCatalogoDoSupabase();
+});
