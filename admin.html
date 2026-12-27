@@ -1602,72 +1602,85 @@ reader.readAsDataURL(file);
 
 
 
-function salvarNovoProdutoADM(event) {
+async function salvarNovoProdutoADM(event) {
+    event.preventDefault();
+    if (!isAdmin) return;
 
-event.preventDefault();
+    const nome = document.getElementById('adm-nome').value.trim();
+    const preco = parseFloat(document.getElementById('adm-preco').value);
+    const precoAntigo = parseFloat(document.getElementById('adm-preco-antigo').value) || (preco * 1.15);
+    const f1 = document.getElementById('img-url-1').value.trim();
+    const f2 = document.getElementById('img-url-2').value.trim() || f1;
+    const f3 = document.getElementById('img-url-3').value.trim() || f1;
+    const imagens = [f1, f2, f3].filter(Boolean);
 
-if (!isAdmin) return;
+    const fichaTecnica = {};
+    const keys = document.querySelectorAll('.spec-key');
+    const vals = document.querySelectorAll('.spec-val');
+    keys.forEach((k, idx) => {
+        const chave = k.value.trim();
+        const valor = vals[idx].value.trim();
+        if (chave && valor) fichaTecnica[chave] = valor;
+    });
 
-const nome = document.getElementById('adm-nome').value.trim();
+    const novoProduto = {
+        id: 'prod-' + Date.now(),
+        nome,
+        linha: document.getElementById('adm-linha').value,
+        categoria: document.getElementById('adm-categoria').value.trim(),
+        subcategoria: document.getElementById('adm-subcategoria').value.trim(),
+        preco,
+        precoAntigo,
+        tipoVenda: document.getElementById('adm-tipo-venda').value,
+        coberturaRolo: parseFloat(document.getElementById('adm-cobertura').value) || 4.3,
+        estoque: parseInt(document.getElementById('adm-estoque').value) || 0,
+        imagemPrincipal: imagens[0] || "",
+        imagens,
+        descricao: document.getElementById('adm-descricao').value.trim(),
+        fichaTecnica,
+        destaque: document.getElementById('adm-destaque').checked
+    };
 
-const preco = parseFloat(document.getElementById('adm-preco').value);
+    const client = window.supabaseClient || window._supabase || window.sb;
+    if (client) {
+        const { error } = await client.from('produtos').insert([{
+            id: novoProduto.id,
+            nome: novoProduto.nome,
+            linha: novoProduto.linha,
+            categoria: novoProduto.categoria,
+            subcategoria: novoProduto.subcategoria,
+            preco: novoProduto.preco,
+            preco_antigo: novoProduto.precoAntigo,
+            tipo_venda: novoProduto.tipoVenda,
+            cobertura_rolo: novoProduto.coberturaRolo,
+            estoque: novoProduto.estoque,
+            imagem_principal: novoProduto.imagemPrincipal,
+            imagens: novoProduto.imagens,
+            descricao: novoProduto.descricao,
+            ficha_tecnica: novoProduto.fichaTecnica,
+            destaque: novoProduto.destaque
+        }]);
 
-const precoAntigo = parseFloat(document.getElementById('adm-preco-antigo').value) || (preco * 1.15);
+        if (error) {
+            alert('Erro ao salvar no Supabase: ' + error.message);
+            console.error('Erro Supabase produtos:', error);
+            return;
+        }
+    }
 
-const f1 = document.getElementById('img-url-1').value.trim();
+    // Atualiza também o cache local com proteção contra limite de espaço
+    try {
+        const catalogo = getCatalogo();
+        catalogo.unshift(novoProduto);
+        saveCatalogo(catalogo);
+    } catch (e) {
+        console.warn('Cache local cheio, mas produto foi salvo no Supabase:', e);
+    }
 
-const f2 = document.getElementById('img-url-2').value.trim() || f1;
-
-const f3 = document.getElementById('img-url-3').value.trim() || f1;
-
-const imagens = [f1, f2, f3].filter(Boolean);
-
-const fichaTecnica = {};
-
-const keys = document.querySelectorAll('.spec-key');
-
-const vals = document.querySelectorAll('.spec-val');
-
-keys.forEach((k, idx) => {
-
-const chave = k.value.trim(); const valor = vals[idx].value.trim();
-
-if (chave && valor) fichaTecnica[chave] = valor;
-
-});
-
-const novoProduto = {
-
-id: 'prod-' + Date.now(), nome, linha: document.getElementById('adm-linha').value,
-
-categoria: document.getElementById('adm-categoria').value.trim(),
-
-subcategoria: document.getElementById('adm-subcategoria').value.trim(),
-
-preco, precoAntigo, tipoVenda: document.getElementById('adm-tipo-venda').value,
-
-coberturaRolo: parseFloat(document.getElementById('adm-cobertura').value) || 4.3,
-
-estoque: parseInt(document.getElementById('adm-estoque').value) || 0,
-
-imagemPrincipal: imagens[0] || "", imagens,
-
-descricao: document.getElementById('adm-descricao').value.trim(),
-
-fichaTecnica, destaque: document.getElementById('adm-destaque').checked
-
-};
-
-const catalogo = getCatalogo(); catalogo.unshift(novoProduto); saveCatalogo(catalogo);
-
-alert(`Produto "${nome}" cadastrado com sucesso!`);
-
-event.target.reset(); renderListaADM();
-
+    alert(`Produto "${nome}" salvo no Supabase com sucesso!`);
+    event.target.reset();
+    renderListaADM();
 }
-
-
-
 function excluirProdutoADM(id) {
 
 if (!isAdmin || !confirm('Deseja remover este produto do catálogo?')) return;
