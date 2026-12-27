@@ -1562,43 +1562,62 @@ function ativarCarrosselProdutosRelacionados() {
 // ==========================================
 // 19. SINCRONIZAÇÃO DO CATÁLOGO COM SUPABASE
 // ==========================================
+// ==========================================
+// 19. SINCRONIZAÇÃO DO CATÁLOGO COM SUPABASE
+// ==========================================
 async function sincronizarCatalogoDoSupabase() {
     const client = getSupabaseClientSeguro();
     if (!client) return;
 
     try {
-        const { data, error } = await client
+        let resposta = await client
             .from('produtos')
             .select('*')
             .order('criado_em', { ascending: false });
 
-        if (error) {
-            console.warn('Erro ao consultar Supabase:', error);
+        if (resposta.error) {
+            resposta = await client.from('produtos').select('*');
+        }
+
+        if (resposta.error) {
+            console.warn('Erro ao consultar Supabase:', resposta.error);
             return;
         }
 
-        const bancoLista = Array.isArray(data) ? data : [];
-        const produtosBanco = bancoLista.map(item => ({
-            id: item.id,
-            nome: item.nome,
-            linha: item.linha || 'home',
-            categoria: item.categoria,
-            subcategoria: item.subcategoria,
-            preco: Number(item.preco),
-            precoAntigo: item.preco_antigo ? Number(item.preco_antigo) : Number(item.preco) * 1.15,
-            tipoVenda: item.tipo_venda || 'rolo',
-            coberturaRolo: Number(item.cobertura_rolo) || 4.3,
-            estoque: item.estoque !== null && item.estoque !== undefined ? Number(item.estoque) : 20,
-            imagemPrincipal: item.imagem_principal || '',
-            imagens: Array.isArray(item.imagens) ? item.imagens : [],
-            descricao: item.descricao || '',
-            fichaTecnica: item.ficha_tecnica || {},
-            destaque: Boolean(item.destaque)
-        }));
+        const bancoLista = Array.isArray(resposta.data) ? resposta.data : [];
+        const produtosBanco = bancoLista
+            .filter(item => item && item.id && item.nome)
+            .map(item => {
+                const imgUnica = item.imagem_principal || item.imagem_url || '';
+                const galeria = Array.isArray(item.imagens) && item.imagens.length
+                    ? item.imagens
+                    : (imgUnica ? [imgUnica] : []);
 
-        const idsBanco = new Set(produtosBanco.map(p => p.id));
-        const base = produtosIniciais
-            .filter(p => !idsBanco.has(p.id))
+                const precoNum = Number(item.preco);
+                const precoValido = Number.isFinite(precoNum) ? precoNum : 0;
+
+                return {
+                    id: String(item.id),
+                    nome: String(item.nome),
+                    linha: item.linha || 'home',
+                    categoria: item.categoria || 'Geral',
+                    subcategoria: item.subcategoria || 'Padrão',
+                    preco: precoValido,
+                    precoAntigo: item.preco_antigo ? Number(item.preco_antigo) : Number((precoValido * 1.15).toFixed(2)),
+                    tipoVenda: item.tipo_venda || 'unidade',
+                    coberturaRolo: Number(item.cobertura_rolo) || 4.3,
+                    estoque: item.estoque !== null && item.estoque !== undefined ? Number(item.estoque) : 20,
+                    imagemPrincipal: imgUnica,
+                    imagens: galeria,
+                    descricao: item.descricao || '',
+                    fichaTecnica: (item.ficha_tecnica && typeof item.ficha_tecnica === 'object') ? item.ficha_tecnica : {},
+                    destaque: Boolean(item.destaque)
+                };
+            });
+
+        const idsBanco = new Set(produtosBanco.map(p => String(p.id)));
+        const base = (Array.isArray(produtosIniciais) ? produtosIniciais : [])
+            .filter(p => !idsBanco.has(String(p.id)))
             .map(p => ({ ...p, estoque: p.estoque !== undefined ? p.estoque : 25 }));
 
         const catalogoFinal = [...produtosBanco, ...base];
@@ -1610,7 +1629,7 @@ async function sincronizarCatalogoDoSupabase() {
 
         if (typeof renderVitrineDestaques === 'function') renderVitrineDestaques();
         if (typeof renderPaginaCatalogoCompleto === 'function') renderPaginaCatalogoCompleto();
-        if (typeof renderOfertasRelampagoLote === 'function' && indiceLoteFlashAtual >= 0) {
+        if (typeof renderOfertasRelampagoLote === 'function' && typeof indiceLoteFlashAtual === 'number' && indiceLoteFlashAtual >= 0) {
             renderOfertasRelampagoLote(indiceLoteFlashAtual);
         }
         if (typeof filtrarProdutosPagina === 'function' && document.getElementById('dynamic-product-grid')) {
