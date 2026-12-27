@@ -1580,3 +1580,35 @@ if (document.readyState === 'loading') {
 } else {
     inicializarRodapeInstitucionalGlobal();
 }
+
+// ==========================================
+// 18. CARROSSEL HORIZONTAL PRODUTOS RELACIONADOS (MOBILE)
+// ==========================================
+function ativarCarrosselProdutosRelacionados() {
+    const titulos = document.querySelectorAll('h1, h2, h3, h4');
+    titulos.forEach(el => {
+        if ((el.textContent || '').trim().toLowerCase().includes('produtos relacionados')) {
+            const container = el.closest('section, div');
+            if (!container) return;
+
+            // Procura a grade que contém os cards dos produtos relacionados
+            const candidatos = [
+                container.nextElementSibling,
+                container.parentElement?.querySelector('.related-grid, .related-products-grid, .produtos-relacionados-grid, #related-grid, #related-products-grid, #produtos-relacionados-grid, .product-grid')
+            ];
+
+            for (const grid of candidatos) {
+                if (grid && grid.children.length >= 2) {
+                    grid.classList.add('acsa-related-carousel');
+                    return;
+                }
+            }
+        }
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(ativarCarrosselProdutosRelacionados, 300));
+} else {
+    setTimeout(ativarCarrosselProdutosRelacionados, 300);
+}
