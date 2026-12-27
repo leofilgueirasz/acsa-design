@@ -323,7 +323,10 @@
                     <button type="button" class="btn-primary" style="border: none; cursor: pointer; padding: 10px 16px;" onclick="alternarAbaPainel('novo-produto')">
                         + Adicionar Novo Produto
                     </button>
-                    <button type="button" class="btn-outline" style="margin-top: 0; font-size: 12px; padding: 8px 14px;" onclick="if(confirm('Restaurar produtos originais no cache local?')) { localStorage.removeItem('acsaCatalogo'); location.reload(); }">
+                    <button type="button" class="btn-outline" style="margin-top: 0; font-size: 12px; padding: 8px 14px;" onclick="forcarSincronizacaoSupabaseADM()">
+                        Sincronizar Supabase
+                    </button>
+                    <button type="button" class="btn-outline" style="margin-top: 0; font-size: 12px; padding: 8px 14px;" onclick="if(confirm('Restaurar produtos originais no cache local?')) { localStorage.removeItem('acsaCatalogo'); localStorage.removeItem('acsaCatalogoVersao'); location.reload(); }">
                         Recarregar Cache
                     </button>
                 </div>
@@ -723,13 +726,21 @@ let bannersEditorMapa = null;
 let bannerPaginaAtiva = 'inicio';
 let bannerSlideAtivo = 0;
 
+function getSupabaseClientADM() {
+    if (typeof getSupabaseClientSeguro === 'function') {
+        const c = getSupabaseClientSeguro();
+        if (c) return c;
+    }
+    return window.supabaseClient || window._supabase || window.sb || null;
+}
+
 function abrirEdicaoCompletaProduto(id) {
     localStorage.setItem('acsaEditProdutoId', id);
     window.location.href = `editar-produto.html?id=${encodeURIComponent(id)}`;
 }
 
 async function encerrarSessaoAdmin() {
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     if (client && client.auth) {
         try { await client.auth.signOut(); } catch (_) {}
     }
@@ -737,8 +748,18 @@ async function encerrarSessaoAdmin() {
     else window.location.href = 'login.html';
 }
 
+async function forcarSincronizacaoSupabaseADM() {
+    try {
+        localStorage.removeItem('acsaCatalogoVersao');
+    } catch (_) {}
+    if (typeof sincronizarCatalogoDoSupabase === 'function') {
+        await sincronizarCatalogoDoSupabase();
+    }
+    renderListaADM();
+}
+
 async function inicializarPainelAdmin() {
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     if (client && client.auth) {
         try {
             const { data: { session } } = await client.auth.getSession();
@@ -776,15 +797,14 @@ async function inicializarPainelAdmin() {
 
     isAdmin = true;
     document.getElementById('usuario-logado-badge').innerText = `${usuarioAtual.nome} (Admin)`;
-    if (typeof sincronizarCatalogoDoSupabase === 'function') await sincronizarCatalogoDoSupabase();
-    renderListaADM();
+    await forcarSincronizacaoSupabaseADM();
     renderListaEquipe();
     atualizarPreviewProduto();
     bannersEditorMapa = await carregarHeroBannersDoBanco();
     renderEditorBanners();
 }
 
-function alternarAbaPainel(aba) {
+async function alternarAbaPainel(aba) {
     const secoes = ['catalogo', 'novo-produto', 'banners', 'vendedores', 'pedidos'];
     secoes.forEach(s => {
         const secEl = document.getElementById(`secao-aba-${s}`);
@@ -794,6 +814,9 @@ function alternarAbaPainel(aba) {
     });
 
     if (aba === 'catalogo') {
+        if (typeof sincronizarCatalogoDoSupabase === 'function') {
+            await sincronizarCatalogoDoSupabase();
+        }
         renderListaADM();
     } else if (aba === 'novo-produto') {
         atualizarPreviewProduto();
@@ -825,7 +848,7 @@ async function uploadFotoProduto(inputFile, slot) {
     const statusEl = document.getElementById('adm-foto-status');
     if (statusEl) statusEl.textContent = `Carregando foto ${slot}...`;
 
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     let urlFinal = '';
 
     if (client && client.storage) {
@@ -1002,14 +1025,14 @@ async function salvarNovoProdutoADM(event) {
         destaque: document.getElementById('adm-destaque').checked
     };
 
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     if (!client) {
         alert('Erro: cliente Supabase não encontrado nesta página.');
         if (btn) { btn.disabled = false; btn.textContent = 'Salvar Produto no Supabase'; }
         return;
     }
 
-    const { error } = await client.from('produtos').insert([{
+    const payloadInsert = {
         id: novoProduto.id,
         nome: novoProduto.nome,
         linha: novoProduto.linha,
@@ -1021,11 +1044,22 @@ async function salvarNovoProdutoADM(event) {
         cobertura_rolo: novoProduto.coberturaRolo,
         estoque: novoProduto.estoque,
         imagem_principal: novoProduto.imagemPrincipal,
+        imagem_url: novoProduto.imagemPrincipal || null,
         imagens: novoProduto.imagens,
         descricao: novoProduto.descricao,
         ficha_tecnica: novoProduto.fichaTecnica,
-        destaque: novoProduto.destaque
-    }]);
+        destaque: novoProduto.destaque,
+        ativo: true
+    };
+
+    let { error } = await client.from('produtos').insert([payloadInsert]);
+
+    if (error && /column .* does not exist/i.test(error.message || '')) {
+        delete payloadInsert.imagem_url;
+        delete payloadInsert.ativo;
+        const retry = await client.from('produtos').insert([payloadInsert]);
+        error = retry.error;
+    }
 
     if (btn) { btn.disabled = false; btn.textContent = 'Salvar Produto no Supabase'; }
 
@@ -1045,13 +1079,13 @@ async function salvarNovoProdutoADM(event) {
     event.target.reset();
     [1, 2, 3].forEach(slot => atualizarThumbFoto(slot));
     atualizarPreviewProduto();
-    alternarAbaPainel('catalogo');
+    await alternarAbaPainel('catalogo');
 }
 
 async function excluirProdutoADM(id) {
     if (!isAdmin || !confirm('Deseja remover este produto do catálogo e do Supabase?')) return;
 
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     if (client) {
         const { error } = await client.from('produtos').delete().eq('id', id);
         if (error) {
@@ -1084,7 +1118,7 @@ async function salvarEdicaoRapidaProduto(id) {
     if (!isNaN(novoEstoque) && novoEstoque >= 0) { catalogo[index].estoque = novoEstoque; payload.estoque = novoEstoque; }
     if (!isNaN(novaMetragem) && novaMetragem > 0) { catalogo[index].coberturaRolo = novaMetragem; payload.cobertura_rolo = novaMetragem; }
 
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     if (client && Object.keys(payload).length > 0) {
         const { error } = await client.from('produtos').update(payload).eq('id', id);
         if (error) {
@@ -1242,7 +1276,7 @@ async function uploadSlideBannerArquivo(inputFile) {
     if (!file) return;
     const statusEl = document.getElementById('banner-status-msg');
     if (statusEl) statusEl.textContent = 'Enviando imagem...';
-    const client = window.supabaseClient || window._supabase || window.sb;
+    const client = getSupabaseClientADM();
     let urlFinal = '';
     if (client && client.storage) {
         try {
