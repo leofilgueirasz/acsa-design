@@ -749,13 +749,70 @@ async function encerrarSessaoAdmin() {
 }
 
 async function forcarSincronizacaoSupabaseADM() {
+    const btn = event?.currentTarget || null;
+    const textoOriginal = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Sincronizando...'; }
+
     try {
         localStorage.removeItem('acsaCatalogoVersao');
-    } catch (_) {}
-    if (typeof sincronizarCatalogoDoSupabase === 'function') {
-        await sincronizarCatalogoDoSupabase();
+
+        if (typeof sincronizarCatalogoDoSupabase === 'function') {
+            await sincronizarCatalogoDoSupabase();
+        }
+
+        let catalogoAtual = typeof getCatalogo === 'function' ? getCatalogo() : [];
+        const client = getSupabaseClientADM();
+
+        if (client) {
+            let res = await client.from('produtos').select('*').order('criado_em', { ascending: false });
+            if (res.error) res = await client.from('produtos').select('*');
+
+            if (!res.error && Array.isArray(res.data)) {
+                const doBanco = res.data
+                    .filter(item => item && item.id && item.nome)
+                    .map(item => {
+                        const img = item.imagem_principal || item.imagem_url || '';
+                        const preco = Number(item.preco) || 0;
+                        return {
+                            id: String(item.id),
+                            nome: String(item.nome),
+                            linha: (item.linha || 'home').toLowerCase(),
+                            categoria: item.categoria || 'Geral',
+                            subcategoria: item.subcategoria || 'Padrão',
+                            preco,
+                            precoAntigo: item.preco_antigo ? Number(item.preco_antigo) : Number((preco * 1.15).toFixed(2)),
+                            tipoVenda: item.tipo_venda || 'unidade',
+                            coberturaRolo: Number(item.cobertura_rolo) || 4.3,
+                            estoque: item.estoque ?? 20,
+                            imagemPrincipal: img,
+                            imagens: Array.isArray(item.imagens) && item.imagens.length ? item.imagens : (img ? [img] : []),
+                            descricao: item.descricao || '',
+                            fichaTecnica: (item.ficha_tecnica && typeof item.ficha_tecnica === 'object') ? item.ficha_tecnica : {},
+                            destaque: Boolean(item.destaque)
+                        };
+                    });
+
+                const idsBanco = new Set(doBanco.map(p => String(p.id)));
+                const base = (Array.isArray(produtosIniciais) ? produtosIniciais : [])
+                    .filter(p => !idsBanco.has(String(p.id)));
+
+                catalogoAtual = [...doBanco, ...base];
+                localStorage.setItem('acsaCatalogo', JSON.stringify(catalogoAtual));
+                if (typeof saveCatalogo === 'function') saveCatalogo(catalogoAtual);
+            }
+        }
+
+        filtroLinhaADM = 'todos';
+        document.querySelectorAll('[data-filtro-linha]').forEach(b => {
+            b.classList.toggle('active', b.dataset.filtroLinha === 'todos');
+        });
+        renderListaADM();
+    } catch (err) {
+        console.error('Falha ao sincronizar no admin:', err);
+        alert('Erro ao sincronizar com o Supabase: ' + (err.message || err));
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = textoOriginal || 'Sincronizar Supabase'; }
     }
-    renderListaADM();
 }
 
 async function inicializarPainelAdmin() {
