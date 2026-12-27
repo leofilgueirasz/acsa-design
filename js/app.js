@@ -1562,85 +1562,94 @@ function ativarCarrosselProdutosRelacionados() {
 // ==========================================
 // 19. SINCRONIZAÇÃO DO CATÁLOGO COM SUPABASE
 // ==========================================
-// ==========================================
-// 19. SINCRONIZAÇÃO DO CATÁLOGO COM SUPABASE
-// ==========================================
+let _syncCatalogoEmAndamento = null;
+
 async function sincronizarCatalogoDoSupabase() {
+    if (_syncCatalogoEmAndamento) return _syncCatalogoEmAndamento;
+
     const client = getSupabaseClientSeguro();
     if (!client) return;
 
-    try {
-        let resposta = await client
-            .from('produtos')
-            .select('*')
-            .order('criado_em', { ascending: false });
-
-        if (resposta.error) {
-            resposta = await client.from('produtos').select('*');
-        }
-
-        if (resposta.error) {
-            console.warn('Erro ao consultar Supabase:', resposta.error);
-            return;
-        }
-
-        const bancoLista = Array.isArray(resposta.data) ? resposta.data : [];
-        const produtosBanco = bancoLista
-            .filter(item => item && item.id && item.nome)
-            .map(item => {
-                const imgUnica = item.imagem_principal || item.imagem_url || '';
-                const galeria = Array.isArray(item.imagens) && item.imagens.length
-                    ? item.imagens
-                    : (imgUnica ? [imgUnica] : []);
-
-                const precoNum = Number(item.preco);
-                const precoValido = Number.isFinite(precoNum) ? precoNum : 0;
-
-                return {
-                    id: String(item.id),
-                    nome: String(item.nome),
-                    linha: item.linha || 'home',
-                    categoria: item.categoria || 'Geral',
-                    subcategoria: item.subcategoria || 'Padrão',
-                    preco: precoValido,
-                    precoAntigo: item.preco_antigo ? Number(item.preco_antigo) : Number((precoValido * 1.15).toFixed(2)),
-                    tipoVenda: item.tipo_venda || 'unidade',
-                    coberturaRolo: Number(item.cobertura_rolo) || 4.3,
-                    estoque: item.estoque !== null && item.estoque !== undefined ? Number(item.estoque) : 20,
-                    imagemPrincipal: imgUnica,
-                    imagens: galeria,
-                    descricao: item.descricao || '',
-                    fichaTecnica: (item.ficha_tecnica && typeof item.ficha_tecnica === 'object') ? item.ficha_tecnica : {},
-                    destaque: Boolean(item.destaque)
-                };
-            });
-
-        const idsBanco = new Set(produtosBanco.map(p => String(p.id)));
-        const base = (Array.isArray(produtosIniciais) ? produtosIniciais : [])
-            .filter(p => !idsBanco.has(String(p.id)))
-            .map(p => ({ ...p, estoque: p.estoque !== undefined ? p.estoque : 25 }));
-
-        const catalogoFinal = [...produtosBanco, ...base];
-
+    _syncCatalogoEmAndamento = (async () => {
         try {
-            localStorage.setItem('acsaCatalogo', JSON.stringify(catalogoFinal));
-            localStorage.setItem('acsaCatalogoVersao', CATALOGO_VERSAO);
-        } catch (_) {}
+            let resposta = await client
+                .from('produtos')
+                .select('*')
+                .order('criado_em', { ascending: false });
 
-        if (typeof renderVitrineDestaques === 'function') renderVitrineDestaques();
-        if (typeof renderPaginaCatalogoCompleto === 'function') renderPaginaCatalogoCompleto();
-        if (typeof renderOfertasRelampagoLote === 'function' && typeof indiceLoteFlashAtual === 'number' && indiceLoteFlashAtual >= 0) {
-            renderOfertasRelampagoLote(indiceLoteFlashAtual);
+            if (resposta.error) {
+                resposta = await client.from('produtos').select('*');
+            }
+
+            if (resposta.error) {
+                console.warn('Erro ao consultar Supabase:', resposta.error);
+                return;
+            }
+
+            const bancoLista = Array.isArray(resposta.data) ? resposta.data : [];
+            const produtosBanco = bancoLista
+                .filter(item => item && item.id && item.nome)
+                .map(item => {
+                    const imgUnica = item.imagem_principal || item.imagem_url || '';
+                    const galeria = Array.isArray(item.imagens) && item.imagens.length
+                        ? item.imagens
+                        : (imgUnica ? [imgUnica] : []);
+
+                    const precoNum = Number(item.preco);
+                    const precoValido = Number.isFinite(precoNum) ? precoNum : 0;
+
+                    return {
+                        id: String(item.id),
+                        nome: String(item.nome),
+                        linha: item.linha || 'home',
+                        categoria: item.categoria || 'Geral',
+                        subcategoria: item.subcategoria || 'Padrão',
+                        preco: precoValido,
+                        precoAntigo: item.preco_antigo ? Number(item.preco_antigo) : Number((precoValido * 1.15).toFixed(2)),
+                        tipoVenda: item.tipo_venda || 'unidade',
+                        coberturaRolo: Number(item.cobertura_rolo) || 4.3,
+                        estoque: item.estoque !== null && item.estoque !== undefined ? Number(item.estoque) : 20,
+                        imagemPrincipal: imgUnica,
+                        imagens: galeria,
+                        descricao: item.descricao || '',
+                        fichaTecnica: (item.ficha_tecnica && typeof item.ficha_tecnica === 'object') ? item.ficha_tecnica : {},
+                        destaque: Boolean(item.destaque)
+                    };
+                });
+
+            const idsBanco = new Set(produtosBanco.map(p => String(p.id)));
+            const base = (Array.isArray(produtosIniciais) ? produtosIniciais : [])
+                .filter(p => !idsBanco.has(String(p.id)))
+                .map(p => ({ ...p, estoque: p.estoque !== undefined ? p.estoque : 25 }));
+
+            const catalogoFinal = [...produtosBanco, ...base];
+
+            try {
+                localStorage.setItem('acsaCatalogo', JSON.stringify(catalogoFinal));
+                if (typeof CATALOGO_VERSAO !== 'undefined') {
+                    localStorage.setItem('acsaCatalogoVersao', CATALOGO_VERSAO);
+                }
+            } catch (_) {}
+
+            if (typeof renderVitrineDestaques === 'function') renderVitrineDestaques();
+            if (typeof renderPaginaCatalogoCompleto === 'function') renderPaginaCatalogoCompleto();
+            if (typeof renderOfertasRelampagoLote === 'function' && typeof indiceLoteFlashAtual === 'number' && indiceLoteFlashAtual >= 0) {
+                renderOfertasRelampagoLote(indiceLoteFlashAtual);
+            }
+            if (typeof filtrarProdutosPagina === 'function' && document.getElementById('dynamic-product-grid')) {
+                const linha = document.body.dataset.linha || (window.location.pathname.includes('baby.html') ? 'baby' : 'home');
+                filtrarProdutosPagina(linha, categoriaAtiva, subcategoriaAtiva);
+            }
+            if (typeof renderListaADM === 'function') renderListaADM();
+            if (typeof injectFavoriteButtonsOnCards === 'function') injectFavoriteButtonsOnCards();
+        } catch (err) {
+            console.warn('Erro ao sincronizar catálogo do Supabase:', err);
+        } finally {
+            _syncCatalogoEmAndamento = null;
         }
-        if (typeof filtrarProdutosPagina === 'function' && document.getElementById('dynamic-product-grid')) {
-            const linha = document.body.dataset.linha || (window.location.pathname.includes('baby.html') ? 'baby' : 'home');
-            filtrarProdutosPagina(linha, categoriaAtiva, subcategoriaAtiva);
-        }
-        if (typeof renderListaADM === 'function') renderListaADM();
-        if (typeof injectFavoriteButtonsOnCards === 'function') injectFavoriteButtonsOnCards();
-    } catch (err) {
-        console.warn('Erro ao sincronizar catálogo do Supabase:', err);
-    }
+    })();
+
+    return _syncCatalogoEmAndamento;
 }
 
 // ==========================================
@@ -1674,7 +1683,7 @@ document.addEventListener('DOMContentLoaded', () => {
     inicializarRodapeInstitucionalGlobal();
 
     setTimeout(ativarCarrosselProdutosRelacionados, 300);
-    setTimeout(sincronizarCatalogoDoSupabase, 150);
+    sincronizarCatalogoDoSupabase();
 
     const client = getSupabaseClientSeguro();
     if (client && client.auth && typeof client.auth.onAuthStateChange === 'function') {
